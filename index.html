@@ -233,6 +233,8 @@ select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;backgro
         <li>M-Pesa, chama and side-hustle tracking</li>
         <li>30/60/90-day cash-flow forecasting</li>
         <li>Automatic P&amp;L and cash-flow reports, plus savings suggestions</li>
+        <li><strong>New:</strong> quotations, invoices and receipts, plus business card generator</li>
+        <li><strong>New:</strong> client CRM with WhatsApp updates, to turn one-time customers into regular clients</li>
         <li>Fully offline on Android, iOS, Windows and Mac: no cloud, no bank login, data stays on the device</li>
       </ul>
       <div class="links" style="margin-top:12px"><a href="https://trv.co.ke" target="_blank" rel="noopener">Open the app: trv.co.ke</a><span aria-hidden="true">·</span><a href="https://travisguardian.vercel.app" target="_blank" rel="noopener">Company site</a></div>
@@ -1320,6 +1322,29 @@ const FIN_SAYS=[
  ["Free mode user gone quiet","Low-pressure check-in that shows what they're missing.",["Negative Reverse","Automated Follow-Up","Data-Driven Personalization"]],
  ["Monthly user thinking of cancelling","Review the value delivered, then offer the one-time switch.",["Renewal","Milestone","Feedback"]]
 ];
+/* ---- update: documents + CRM ---- */
+Object.assign(FIN,{
+"Demo":["Any first meeting with a business owner.","“You told me your big three are knowing your real profit, sending professional invoices, and keeping in touch with customers. Let me show all three: I'll write a quotation, turn it into an invoice, issue the receipt, and send the client a WhatsApp update from the CRM, and you'll see the sale land in your P&L.”"],
+"Value Stack":["A business owner thinks KES 250 a month is a lot for an app.","“For KES 250 a month, about KES 8 a day, you get quotations, invoices and receipts, business cards, a CRM that sends your clients WhatsApp updates, M-Pesa tracking, a P&L, cash-flow reports and a 30/60/90-day forecast. Pay separately for an invoicing app, a designer for your cards and a bookkeeper, and you'd spend far more.”"],
+"Bundle":["Business owners using several separate tools: an invoicing app, a notebook, WhatsApp, a designer for cards.","“Right now your invoices are in one app, your clients are in WhatsApp, and your accounts are in a notebook. TRAVIS puts quotations, invoices, receipts, business cards, your client list and your books in one place, so every invoice you send shows up in your profit automatically.”"],
+"Gratification":["Business owners who need a quick, visible win.","“Let's send your first proper invoice right now. Put in the client and the amount, and in two minutes you have a professional invoice with your business details, ready to share on WhatsApp. Your client sees a real business today.”"],
+"Visualisation":["During a demo, using the buyer's own business.","“Give me your business name and one client you served this week. … There's your quotation with your name on it, and there's the matching business card. That's what your clients will see from you starting today.”"],
+"FOMO":["Business owners who want to look more established or win bigger clients.","“Bigger clients expect a proper quotation, a numbered invoice and a receipt. The small businesses that send them win those jobs; the ones who send an M-Pesa number on WhatsApp often don't. Do you want to be in the first group?”"],
+"Competitor-Fear":["Business owners whose competitors look more professional.","“When a customer compares you with the shop down the road, and they send a branded quotation while you send a price by SMS, who looks safer to pay? TRAVIS gives you the same professional paperwork, plus a CRM to follow up the client afterwards.”"],
+"Customization":["“My business is different.”","“TRAVIS lets you set your own categories, and your quotations, invoices, receipts and business cards carry your own business name and details. Let's set up your categories and your first invoice now.”"],
+"Upsell":["Personal users who start a side hustle or business.","“You've started selling on the side. With the business features you can send clients proper quotations and invoices, keep them in the CRM with WhatsApp updates, and see the hustle's own P&L, for just KES 50 more a month. Want to switch?”"],
+"Data-Driven Personalization":["Users whose activity shows they're running a business.","“You've recorded over 100 sales this month. Are you still writing receipts by hand? TRAVIS can issue the receipt, log the client in the CRM and update your P&L in one step. Want me to show you?”"],
+"Follow-up placeholder":null
+});
+delete FIN["Follow-up placeholder"];
+Object.assign(FIN,{
+"Automated Follow-Up":["Business owners who lose customers after the first sale, and your own WhatsApp follow-ups after a free mode download.","“For your customers: TRAVIS's CRM lets you send clients WhatsApp updates, such as an order ready, a payment reminder or a new offer, so one-time buyers become regular clients. Want me to set up your first client list now?”"],
+"Next Step":["Every conversation.","“Next step: I'll send your activation code on WhatsApp now. Tonight, add three of your regular clients to the CRM and send one invoice. On Friday we'll look at it together. Okay?”"]
+});
+FIN_SAYS.splice(4,0,
+ ["“I already use another app for invoices.”","Show what one app does that two can't: every invoice lands in the books automatically.",["Bundle","Value Stack","Demo","Ben Franklin"]],
+ ["“I handle my clients on WhatsApp already.”","Keep WhatsApp, add memory: a client list, follow-ups and updates that turn one-time buyers into regular clients.",["Automated Follow-Up","FOMO","Gratification","Visualisation"]]
+);
 
 const STAGES=[["D","Discovery"],["M","Demo"],["T","Trial / POC"],["P","Proposal"],["N","Negotiation"],["C","Contract & IT"],["R","Renewal & growth"]];
 const STAGE=Object.fromEntries(STAGES);
