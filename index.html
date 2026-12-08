@@ -1,59 +1,1310 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>The Human Closing Playbook</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The SaaS Closing Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--ink:#172033;--muted:#64748b;--paper:#f7f9fc;--card:#fff;--line:#e5eaf2;--brand:#635bff;--brand2:#08a88a;--warm:#ffb547;--danger:#e45b78;--shadow:0 16px 45px rgba(35,45,75,.10);--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef1ff 0,#f8fafc 340px);}
-button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1240px;margin:auto;padding:0 22px}
-.hero{padding:50px 0 34px;position:relative;overflow:hidden}.hero:after{content:'?';position:absolute;right:7%;top:4px;font-size:260px;font-weight:900;color:#fff;opacity:.42;transform:rotate(14deg);pointer-events:none}.eyebrow{color:var(--brand);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.02;max-width:760px;margin:12px 0 15px;letter-spacing:-.055em}.hero p{max-width:720px;color:#536176;font-size:18px;margin:0}.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700}.notice{margin:25px 0 5px;background:#172033;color:#eef2ff;border-radius:18px;padding:15px 18px;max-width:850px;box-shadow:var(--shadow)}
-.toolbar{position:sticky;top:0;z-index:10;background:rgba(247,249,252,.90);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,234,242,.9);padding:15px 0}.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.search{flex:1 1 280px;position:relative}.search input{width:100%;padding:13px 16px 13px 43px;border:1px solid var(--line);border-radius:13px;background:#fff;outline:0}.search span{position:absolute;left:15px;top:9px;font-size:20px}.select,.btn{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:700}.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}.btn.ghost{background:transparent}.btn:hover,.select:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(30,40,80,.1)}
-.layout{display:grid;grid-template-columns:280px 1fr;gap:27px;padding:32px 0 70px}.side{position:sticky;top:82px;height:max-content}.sidebox,.card,.lesson,.quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebox{padding:20px}.side h3{margin:0 0 15px}.stat{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:8px 0}.bar{height:9px;background:#edf0f6;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0}.category{display:flex;gap:10px;align-items:center;width:100%;padding:9px 8px;border-radius:10px;text-align:left;background:transparent;color:var(--muted)}.category:hover,.category.active{background:#f0efff;color:var(--brand);font-weight:800}.dot{width:10px;height:10px;border-radius:50%;background:var(--brand);display:inline-block}.resultshead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:17px}.resultshead h2{margin:0;font-size:25px;letter-spacing:-.03em}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:17px}.card{padding:21px;display:flex;flex-direction:column;min-height:305px;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 20px 45px rgba(35,45,75,.15)}.card.done{border-color:#9ce2d3;background:linear-gradient(180deg,#fff,#f3fffb)}.tag{display:inline-block;color:var(--brand);background:#f0efff;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.07em}.card h3{font-size:21px;line-height:1.2;margin:15px 0 7px}.card p{color:var(--muted);margin:0 0 16px}.micro{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-top:auto}.micro strong{color:var(--ink)}.cardfoot{display:flex;gap:8px;margin-top:17px}.cardfoot button{flex:1}.empty{text-align:center;padding:55px;color:var(--muted);grid-column:1/-1}
-.lesson{padding:27px;margin-top:30px;background:linear-gradient(135deg,#fff 0,#f8f7ff 100%)}.lesson h2{margin:0 0 5px;font-size:28px}.lesson p{color:var(--muted)}.lessongrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.step b{display:block;color:var(--brand);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.humour{border-left:4px solid var(--warm);background:#fff9ed;padding:13px 16px;border-radius:10px;color:#725321;margin-top:18px}.quiz{margin-top:22px;padding:22px}.quiz h3{margin:0}.quiz label{display:block;margin:8px 0;color:var(--muted)}.quiz textarea{width:100%;min-height:85px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}.footer{padding:25px 0 55px;color:var(--muted);text-align:center;font-size:13px}.modal{position:fixed;inset:0;background:rgba(20,27,45,.58);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalbox{background:#fff;max-width:720px;width:100%;max-height:90vh;overflow:auto;border-radius:24px;padding:29px;box-shadow:0 25px 80px #0b102455}.modalhead{display:flex;justify-content:space-between;gap:15px}.close{background:#f1f3f8;border-radius:50%;width:35px;height:35px;font-size:20px}.detail h2{font-size:34px;margin:9px 0}.detail h3{margin:23px 0 5px}.detail ul{padding-left:22px}.script{background:#172033;color:#f1f5ff;border-radius:13px;padding:17px;margin:12px 0;white-space:pre-wrap}.warn{background:#fff0f2;color:#8f3049;padding:13px;border-radius:12px}.check{display:flex;gap:8px;align-items:center;margin-top:15px;color:var(--muted)}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.lessongrid{grid-template-columns:1fr 1fr}.hero:after{font-size:150px}}@media(max-width:520px){.wrap{padding:0 15px}.lessongrid{grid-template-columns:1fr}.hero{padding-top:34px}.resultshead{align-items:flex-start;flex-direction:column}}
+/* Layout: pipeline strip of deal stages on top, a "buyer just said" finder, then a practice board (cards) or a read-through book, with a slide-in lesson panel. */
+:root{
+  --bg:#F3F4EF;--surface:#FFFFFF;--ink:#16201C;--muted:#59665F;--line:#DCE1DA;
+  --accent:#0E7A56;--accent-soft:#E2F1EA;--signal:#A65F00;--signal-soft:#FBF0DC;
+  --stop:#B4233C;--stop-soft:#FBE8EB;--code-bg:#16201C;--code-fg:#EAF2ED;--overlay:rgba(14,20,18,.55);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1412;--surface:#171E1B;--ink:#E5ECE8;--muted:#9AA8A1;--line:#2A3430;
+  --accent:#4BCB97;--accent-soft:#173629;--signal:#E9A740;--signal-soft:#382A12;
+  --stop:#F07A8E;--stop-soft:#3A1B21;--code-bg:#0A0F0D;--code-fg:#E5ECE8;--overlay:rgba(0,0,0,.65);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1412;--surface:#171E1B;--ink:#E5ECE8;--muted:#9AA8A1;--line:#2A3430;
+  --accent:#4BCB97;--accent-soft:#173629;--signal:#E9A740;--signal-soft:#382A12;
+  --stop:#F07A8E;--stop-soft:#3A1B21;--code-bg:#0A0F0D;--code-fg:#E5ECE8;--overlay:rgba(0,0,0,.65);color-scheme:dark}
+
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;letter-spacing:-.02em;margin:0}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+/* hero */
+.hero{padding-block:44px 28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1;font-weight:800;margin-top:10px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);font-size:17px;max-width:58ch;margin:16px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.facts div{padding:14px 16px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font-family:var(--f-display);font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+
+/* pipeline */
+.pipe-wrap{overflow-x:auto;padding-bottom:4px}
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:0;min-width:830px}
+.stage{position:relative;border:1px solid var(--line);background:var(--surface);padding:12px 14px 12px 22px;text-align:left;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);margin-left:-6px;transition:background .15s}
+.stage:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);margin-left:0;padding-left:14px}
+.stage .label{display:block}
+.stage strong{display:block;font-family:var(--f-display);font-size:16px;font-weight:700;line-height:1.2}
+.stage small{color:var(--muted);font-variant-numeric:tabular-nums}
+.stage:hover{background:var(--accent-soft)}
+.stage.on{background:var(--accent);color:var(--bg)}
+.stage.on .label,.stage.on small{color:var(--bg);opacity:.85}
+
+/* finder */
+.finder{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.finder h2{font-size:22px}
+.finder p{color:var(--muted);margin:6px 0 0}
+.says{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.say{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;font-size:14px}
+.say:hover{border-color:var(--accent)}
+.say.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.answer{border-left:1px solid var(--line);padding-left:20px;min-width:0}
+.answer .quote{font-family:var(--f-display);font-size:22px;font-weight:700;line-height:1.25;margin:6px 0 8px}
+.answer p{color:var(--muted);margin:0 0 12px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:6px 11px;font-weight:600;font-size:14px}
+.pick:hover{background:var(--accent);color:var(--bg)}
+
+/* toolbar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);margin-top:28px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+.search{flex:1 1 240px;min-width:0}
+.search input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:10px 14px;font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px 14px;font-weight:600}
+
+/* main */
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding-block:24px 60px}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);align-self:start;display:grid;gap:18px}
+.progress b{font-family:var(--f-display);font-size:26px;font-variant-numeric:tabular-nums}
+.meter{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.fam{display:grid;gap:2px}
+.fam button{display:flex;justify-content:space-between;gap:8px;border:0;background:transparent;padding:7px 10px;border-radius:8px;text-align:left;color:var(--muted);font-size:14px}
+.fam button span:last-child{font-family:var(--f-mono);font-size:12px}
+.fam button:hover{background:var(--surface);color:var(--ink)}
+.fam button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font-size:26px}
+.count{color:var(--muted);font-family:var(--f-mono);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card h3{font-size:20px;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.lvl{font-family:var(--f-mono);font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.lvl.S{color:var(--accent);border-color:var(--accent)}
+.lvl.A{color:var(--signal);border-color:var(--signal)}
+.stg{display:flex;gap:4px;flex-wrap:wrap}
+.stg span{font-family:var(--f-mono);font-size:11px;font-weight:700;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.stg span.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.done-mark{font-size:12px;font-weight:600;color:var(--accent)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted)}
+
+/* lesson */
+.lesson{display:grid;gap:18px}
+.lesson .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lesson h2{font-size:clamp(28px,4vw,38px);line-height:1.05}
+.lesson .what{font-size:18px;line-height:1.5;margin:0;max-width:62ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border-radius:12px;padding:14px 16px}
+.box p{margin:6px 0 0}
+.box.go{background:var(--accent-soft)}
+.box.go .label{color:var(--accent)}
+.box.no{background:var(--stop-soft)}
+.box.no .label{color:var(--stop)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-weight:700;font-size:13px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
+.script{position:relative;background:var(--code-bg);color:var(--code-fg);border-radius:12px;padding:18px 18px 16px;white-space:pre-wrap;font-size:15.5px;line-height:1.6;margin-top:6px}
+.copy{position:absolute;top:10px;right:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--code-fg);border-radius:7px;padding:3px 9px;font-size:12px;font-family:var(--f-mono)}
+.script-text{padding-right:56px;display:block}
+.tip{background:var(--signal-soft);border-radius:12px;padding:14px 16px}
+.tip .label{color:var(--signal)}
+.tip p{margin:6px 0 0}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.notes textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);resize:vertical;margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chk{display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.saved{font-size:12px;color:var(--muted);font-family:var(--f-mono)}
+
+/* book */
+.book{display:grid;gap:0;max-width:780px}
+.book .chapter{padding-block:28px 8px;border-top:2px solid var(--ink);margin-top:20px}
+.book .chapter:first-child{margin-top:0}
+.book .chapter h2{font-size:30px}
+.book .chapter p{color:var(--muted);margin:6px 0 0}
+.book article{padding-block:28px;border-bottom:1px solid var(--line)}
+
+/* panel */
+.overlay{position:fixed;inset:0;background:var(--overlay);z-index:30;display:flex;justify-content:flex-end}
+.panel{background:var(--surface);width:min(720px,100%);height:100%;overflow-y:auto;padding:22px max(20px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 24px;padding-top:calc(22px + env(safe-area-inset-top,0px));box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.panel-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.x{border:1px solid var(--line);background:var(--bg);border-radius:50%;width:36px;height:36px;font-size:20px;line-height:1}
+.navbtns{display:flex;gap:6px}
+
+/* rules */
+.rules{border-top:1px solid var(--line);padding-block:36px 56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.rules h3{font-size:17px;margin:6px 0 4px}
+.rules p{margin:0;color:var(--muted);font-size:14px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .side{position:static;grid-template-columns:1fr}
+  .fam{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finder{grid-template-columns:1fr}
+  .answer{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+  .rules{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .split{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr}
+  .fam{grid-template-columns:1fr}
+  .facts b{font-size:24px}
+  .seg button{padding:10px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero wrap"><span class="pill">A practical, human-first field guide</span><div class="eyebrow">Sales skill lab · 2026 edition</div><h1>Close with clarity.<br><span style="color:var(--brand)">Not pressure.</span></h1><p>A step-by-step practice space for 80+ closing techniques. Learn the idea, use the right moment, say it naturally, and let the buyer make an informed decision.</p><div class="notice">💡 <b>Golden rule:</b> a close is not a trapdoor. It is a clear bridge from “this may help” to “here is the next sensible step.” If the fit is wrong, recommend “not yet” or “no.” Your future referrals will thank you.</div></header>
-<nav class="toolbar"><div class="wrap tools"><div class="search"><span>⌕</span><input id="search" placeholder="Search a close, use case, or script…" /></div><select id="group" class="select"><option value="all">All categories</option></select><select id="difficulty" class="select"><option value="all">All levels</option><option>Starter</option><option>Skilled</option><option>Advanced</option></select><button class="btn" id="reset">Reset</button></div></nav>
-<main class="wrap layout"><aside class="side"><div class="sidebox"><h3>Your practice board</h3><div class="stat"><span>Completed</span><b id="count">0 / 0</b></div><div class="bar"><i id="progress"></i></div><p style="color:var(--muted);font-size:13px">Open a card, practise the script, then mark it complete. Tiny reps beat heroic bookmarking.</p><hr style="border:0;border-top:1px solid var(--line)"><h3 style="font-size:15px">Browse by family</h3><div id="cats"></div></div></aside><section><div class="resultshead"><h2 id="heading">All techniques</h2><span class="pill" id="resultCount"></span></div><div class="grid" id="cards"></div><section class="lesson"><span class="tag">How to use this playbook</span><h2>The four-beat close</h2><p>Every technique becomes more useful when you slow it down into four repeatable beats. Think less “magic phrase,” more “good conversation with a next step.”</p><div class="lessongrid"><div class="step"><b>01 · Diagnose</b>Confirm the need, desired outcome, decision process, and urgency.</div><div class="step"><b>02 · Connect</b>Link the solution to what the buyer actually said—not what your quota calendar whispered.</div><div class="step"><b>03 · Invite</b>Ask for a specific, low-friction next step. Then pause.</div><div class="step"><b>04 · Respect</b>Welcome questions, objections, “no,” and “not yet.” Record the learning.</div></div><div class="humour">A useful sales superstition: after asking for the next step, count to five. If you panic at “three,” remember—the buyer is not legally required to rescue the silence.</div></section><section class="quiz"><h3>Reflection checkpoint</h3><p style="color:var(--muted);margin-top:5px">Choose the healthiest default before you practise.</p><label><input type="radio" name="ethic" value="yes"> I will only create urgency when the deadline or constraint is real.</label><label><input type="radio" name="ethic" value="yes"> I will make the next step and price easy to understand.</label><label><input type="radio" name="ethic" value="yes"> I will treat a clear “no” as useful information, not a personal insult.</label><textarea id="reflection" placeholder="Write one closing situation you want to practise…"></textarea><button class="btn primary" style="margin-top:10px" id="saveReflection">Save reflection</button><span id="saved" style="margin-left:10px;color:var(--brand2);font-weight:700"></span></section></section></main>
-<footer class="footer wrap">Built for thoughtful selling. Use social proof truthfully, scarcity honestly, and humour only when the room can enjoy it.</footer>
-<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><div id="detail"></div><button class="close" id="close">×</button></div></div></div>
+
+
+<header class="wrap hero">
+  <div>
+    <div class="label">Field notes for software sellers</div>
+    <h1>The SaaS Closing Playbook. <em>Ask well, close clean.</em></h1>
+    <p class="lede">Every close, written for selling software: what it is, the moment in a SaaS deal where it works, when to skip it, how to run it, and a script you can say out loud. Practise with the cards, or read it straight through as a book.</p>
+  </div>
+  <div class="facts" aria-label="Playbook at a glance">
+    <div><b id="fCount">99</b><span class="label">Closes</span></div>
+    <div><b>10</b><span class="label">Families</span></div>
+    <div><b>7</b><span class="label">Deal stages</span></div>
+  </div>
+</header>
+
+<section class="wrap" aria-label="Filter by deal stage">
+  <div class="label" style="margin-bottom:8px">Where is your deal? Tap a stage</div>
+  <div class="pipe-wrap"><div class="pipe" id="pipe"></div></div>
+</section>
+
+<section class="wrap">
+  <div class="finder">
+    <div>
+      <h2>The buyer just said…</h2>
+      <p>Pick what you're hearing and get the closes that answer it.</p>
+      <div class="says" id="says"></div>
+    </div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+  </div>
+</section>
+
+<nav class="bar" aria-label="Search and filters">
+  <div class="wrap tools">
+    <div class="search"><input id="q" type="search" placeholder="Search closes, scripts or situations, e.g. “discount”, “trial”, “CFO”" aria-label="Search"></div>
+    <select id="fam" aria-label="Family"><option value="all">All families</option></select>
+    <select id="lvl" aria-label="Level"><option value="all">All levels</option><option value="S">Starter</option><option value="K">Skilled</option><option value="A">Advanced</option></select>
+    <div class="seg" role="group" aria-label="View"><button id="vCards" class="on">Cards</button><button id="vBook">Book</button></div>
+    <button class="ghost" id="reset">Reset</button>
+  </div>
+</nav>
+
+<main class="wrap layout">
+  <aside class="side">
+    <div class="progress">
+      <div class="label">Practised</div>
+      <b id="pCount">0 / 99</b>
+      <div class="meter"><i id="pBar"></i></div>
+    </div>
+    <div>
+      <div class="label" style="margin-bottom:6px">Families</div>
+      <div class="fam" id="famList"></div>
+    </div>
+  </aside>
+  <section style="min-width:0">
+    <div class="head"><h2 id="title">All closes</h2><span class="count" id="shown"></span></div>
+    <div id="out"></div>
+  </section>
+</main>
+
+<section class="wrap" aria-label="Ground rules">
+  <div class="rules">
+    <div><div class="label">Rule 1</div><h3>Earn the ask</h3><p>No close fixes weak discovery. If you can't name their problem, metric and decision process, go back and ask.</p></div>
+    <div><div class="label">Rule 2</div><h3>Real urgency only</h3><p>Deadlines, price rises and scarcity must be true and in writing. Buyers compare notes.</p></div>
+    <div><div class="label">Rule 3</div><h3>Ask, then stop talking</h3><p>The first person to fill the silence after the ask usually gives something away.</p></div>
+    <div><div class="label">Rule 4</div><h3>Always leave with a date</h3><p>Every call ends with a next step, an owner and a calendar invite. Even a “no” gets a follow-up date.</p></div>
+  </div>
+</section>
+
+<div class="overlay" id="ov" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle" id="panel"></div></div>
+
 <script>
-const groups={
-"Classic":['Assumptive','Alternative','Now-or-Never','Summary','Sharp Angle','Takeaway','Columbo','Ben Franklin','Puppy Dog','Porcupine'],
-"Question-Based":['Trial','Open-Ended','Negative Reverse','Socratic','Feel-Felt-Found','Objection-Based','What Would It Take','If I Could, Would You','When Would Be a Good Time','Does This Make Sense'],
-"Urgency & Scarcity":['Limited-Time Offer','Exclusive Deal','Inventory Scarcity','Price Increase','Event-Based','Competitor-Fear','Seasonal','First-Time Buyer','Last Chance','Early-Bird'],
-"Emotional & Storytelling":['Empathy','Success Story','Future-Pacing','FOMO','Pain–Agitation–Solution','Dream Outcome','Personal Story','Visualisation','Gratification'],
-"Authority & Social Proof":['Expert Recommendation','Celebrity Endorsement','Data-Driven','Case Study','Media Mention','Analyst Report','User Review','Best Seller','Industry Leader','Seal of Approval'],
-"Negotiation & Incentive":['Discount','Bundle','Freebie','Flexible Payment','Money-Back Guarantee','Value Stack','Cost of Waiting','ROI','Customization','Barter'],
-"Consultative & Relationship":['Consultative','Relationship','Partnership','Trust-Based','Long-Term Value','Education','Needs-Based','Collaborative','Referral','Empowerment'],
-"Technology & Modern":['Demo','Free Trial','Automated Follow-Up','Chatbot','Video','Social Media Proof','Interactive','Data-Driven Personalization','Gamification','Algorithmic'],
-"Bold & Unconventional":['Silent','Challenger','Reverse','Humorous','Direct','No-Nonsense','Contrarian','Provocative','Candid','Let’s Make History'],
-"Post-Close & Follow-Up":['Next Step','Referral Ask','Upsell','Renewal','Feedback','Thank You','Handwritten Note','Milestone','Loyalty','Legacy']};
-const all=[];Object.entries(groups).forEach(([group,names])=>names.forEach((name,i)=>all.push({name,group,level:i%4===0?'Starter':i%3===0?'Advanced':'Skilled'})));
-const descriptions={
-'Assumptive':'Proceed as though the agreed next step is the natural continuation of a confirmed fit.','Alternative':'Offer two acceptable next steps instead of an intimidating blank page.','Now-or-Never':'Invite a decision now only when a real deadline makes delay meaningful.','Summary':'Recap agreed needs, value, and terms, then ask for the decision.','Sharp Angle':'When a buyer offers a clear condition, respond by resolving it and asking for commitment.','Takeaway':'Remove or reduce an option to clarify its true priority—never as a fake threat.','Columbo':'Use a gentle “one last thing” question to surface a final concern.','Ben Franklin':'Balance benefits and trade-offs together so the buyer can decide rationally.','Puppy Dog':'Let the buyer experience the solution in a bounded, reversible trial.','Porcupine':'Return a question with a question to learn what the buyer really means.',
-'Trial':'Ask for a small commitment that tests readiness before the final ask.','Open-Ended':'Use a question that lets the buyer articulate their own buying case.','Negative Reverse':'Invite the buyer to explain why the solution may not be right; defensiveness often drops.','Socratic':'Guide discovery with sequenced questions rather than declarations.','Feel-Felt-Found':'Acknowledge a concern, normalise it, then share a relevant outcome.','Objection-Based':'Turn the specific objection into the agenda for the close.','What Would It Take':'Ask what conditions would make a decision comfortable and concrete.','If I Could, Would You':'Test whether the stated objection is genuinely the decision blocker.','When Would Be a Good Time':'Convert vague future intent into a mutually understood date or milestone.','Does This Make Sense':'Check comprehension and fit before asking for action.',
-'Limited-Time Offer':'Use a genuine time boundary tied to an actual commercial or operational constraint.','Exclusive Deal':'Frame a genuinely tailored offer for a defined audience or account.','Inventory Scarcity':'Explain a real capacity or stock limit, including when replenishment is expected.','Price Increase':'State a confirmed future pricing change with its effective date and terms.','Event-Based':'Connect a decision to a real event, launch, season, or implementation window.','Competitor-Fear':'Discuss credible market consequences without inventing threats or insulting competitors.','Seasonal':'Use a predictable seasonal window to help the buyer plan.','First-Time Buyer':'Reduce first-purchase friction with clear onboarding and expectations.','Last Chance':'Give a truthful final reminder before an offer or window actually ends.','Early-Bird':'Reward earlier action with a real benefit, not a disappearing carrot.',
-'Empathy':'Name the buyer’s situation accurately before suggesting a next step.','Success Story':'Use a relevant, permissioned customer story to make the outcome tangible.','Future-Pacing':'Help the buyer imagine the practical result after implementation.','FOMO':'Show the cost of missing a relevant opportunity without manufacturing anxiety.','Pain–Agitation–Solution':'Clarify the impact of a problem, then present a proportionate solution.','Dream Outcome':'Connect the offer to the buyer’s desired future state.','Personal Story':'Share a brief, relevant experience that builds understanding—not attention theft.','Visualisation':'Invite the buyer to picture using or benefiting from the solution.','Gratification':'Highlight an immediate, legitimate win alongside the longer-term value.',
-'Expert Recommendation':'Use a qualified expert’s relevant recommendation with context and permission.','Celebrity Endorsement':'Use endorsement only when authentic, disclosed, and relevant.','Data-Driven':'Use clear, sourced numbers to support—not replace—judgement.','Case Study':'Show a comparable customer’s starting point, actions, and measurable result.','Media Mention':'Use reputable coverage as context, not as proof that every buyer should buy.','Analyst Report':'Explain the methodology, date, and limitations of the report.','User Review':'Share representative, verified feedback including realistic expectations.','Best Seller':'State the scope and timeframe behind a bestseller claim.','Industry Leader':'Substantiate leadership with a defined category and evidence.','Seal of Approval':'Explain who granted the approval and what exactly it certifies.',
-'Discount':'Reduce price only with a clear reason, boundary, and no hidden conditions.','Bundle':'Combine complementary items to increase usefulness and simplify choice.','Freebie':'Add a genuinely useful extra without disguising its cost elsewhere.','Flexible Payment':'Match payment timing to value delivery while making total cost clear.','Money-Back Guarantee':'Reduce perceived risk with a plain-language, workable guarantee.','Value Stack':'Make the whole value visible by grouping outcomes, support, and inclusions.','Cost of Waiting':'Compare the cost of delay with action using evidence and assumptions.','ROI':'Connect investment to a measurable return model with sensitivity checks.','Customization':'Show how the offer adapts to the buyer’s needs without promising unlimited scope.','Barter':'Explore a fair exchange where both sides understand value, terms, and boundaries.',
-'Consultative':'Recommend only after diagnosing context, constraints, and desired outcomes.','Relationship':'Build the decision around continuity, respect, and mutual fit.','Partnership':'Position implementation as shared work with explicit responsibilities.','Trust-Based':'Earn commitment through transparency, consistency, and follow-through.','Long-Term Value':'Show total value over the relationship, not just the first transaction.','Education':'Teach the buyer enough to make an informed decision.','Needs-Based':'Map each proposed feature to a stated need and remove irrelevant extras.','Collaborative':'Co-create the plan, success criteria, and next step.','Referral':'Ask a satisfied customer for a relevant introduction without pressure.','Empowerment':'Give the buyer tools and confidence to choose well—even if that means waiting.',
-'Demo':'Demonstrate the specific workflow tied to the buyer’s problem, then ask what they noticed.','Free Trial':'Define success, time box, support, and conversion terms before starting.','Automated Follow-Up':'Use helpful, consent-based reminders that add information rather than noise.','Chatbot':'Let automation answer simple questions and provide a clear human handoff.','Video':'Use a short, personalised video to clarify value or next steps.','Social Media Proof':'Use authentic, contextual social proof and respect privacy.','Interactive':'Let the buyer explore options or outcomes and discuss what they learned.','Data-Driven Personalization':'Tailor evidence to the buyer’s role and context without being creepy.','Gamification':'Make progress visible with ethical milestones, not pressure mechanics.','Algorithmic':'Use recommendations transparently and allow the buyer to inspect or override them.',
-'Silent':'Ask clearly, then give the buyer room to think.','Challenger':'Offer a useful perspective that challenges assumptions respectfully.','Reverse':'Release pressure by making it acceptable not to proceed.','Humorous':'Use a light, relevant joke to lower tension—never to belittle a concern.','Direct':'State the recommendation and ask plainly.','No-Nonsense':'Remove jargon, theatrics, and unnecessary steps.','Contrarian':'Present a reasoned alternative to the obvious approach.','Provocative':'Ask a sharp question that reveals a costly assumption.','Candid':'Name trade-offs and limitations before the buyer discovers them.','Let’s Make History':'Use an inspiring shared ambition grounded in a realistic plan.',
-'Next Step':'Confirm the immediate action, owner, date, and definition of done.','Referral Ask':'Ask for a specific introduction after delivering value.','Upsell':'Offer a higher-tier or adjacent option only when it improves the stated outcome.','Renewal':'Review delivered value and future needs before discussing continuation.','Feedback':'Invite specific feedback that can improve the experience.','Thank You':'Close the loop with genuine appreciation and a useful recap.','Handwritten Note':'Add a personal, proportionate thank-you after meaningful support or progress.','Milestone':'Celebrate progress and use it to plan the next stage.','Loyalty':'Reward continued trust transparently without creating lock-in.','Legacy':'Connect sustained use to the impact the buyer wants to leave behind.'};
-const humour=['If your close needs a smoke machine, it may need a clearer value proposition.','The buyer is allowed to think. Revolutionary, we know.','No one has ever said, “I loved being ambushed into a subscription.”','A deadline that disappears after the call is not urgency; it is theatre.','Your CRM can remember the follow-up. Your buyer should not have to.'];
-function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
-const state=JSON.parse(localStorage.getItem('closingPlaybook')||'{}');let active='all',query='',level='all';
-const cards=document.querySelector('#cards'),catBox=document.querySelector('#cats'),groupSel=document.querySelector('#group');Object.keys(groups).forEach(g=>{groupSel.insertAdjacentHTML('beforeend',`<option>${g}</option>`);catBox.insertAdjacentHTML('beforeend',`<button class="category" data-group="${g}"><i class="dot"></i>${g}</button>`)});
-function filtered(){return all.filter(x=>(active==='all'||x.group===active)&&(level==='all'||x.level===level)&&(`${x.name} ${x.group} ${descriptions[x.name]||''}`.toLowerCase().includes(query.toLowerCase())))}
-function render(){let arr=filtered();document.querySelector('#heading').textContent=active==='all'?'All techniques':active;document.querySelector('#resultCount').textContent=`${arr.length} shown · ${all.length} total`;cards.innerHTML=arr.length?arr.map((x,i)=>{let done=!!state[slug(x.name)];return `<article class="card ${done?'done':''}"><div><span class="tag">${x.group}</span><h3>${x.name} close</h3><p>${descriptions[x.name]||'A practical way to invite a clear next step.'}</p></div><div class="micro"><span>Level: <strong>${x.level}</strong></span><span>·</span><span>${done?'✓ Practised':'Ready to practise'}</span></div><div class="cardfoot"><button class="btn primary" onclick="openDetail('${x.name.replace(/'/g,"\\'")}')">Open lesson</button><button class="btn" onclick="toggleDone('${slug(x.name)}')">${done?'Undo':'Done'}</button></div></article>`}).join(''):`<div class="empty"><div style="font-size:35px">🧐</div><h3>No close found</h3><p>Try a shorter search. The buyer probably did not hide it in the glove compartment.</p></div>`;updateProgress();document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.group===active));}
-function updateProgress(){let n=Object.keys(state).filter(k=>state[k]).length;document.querySelector('#count').textContent=`${n} / ${all.length}`;document.querySelector('#progress').style.width=`${n/all.length*100}%`}
-window.toggleDone=(key)=>{state[key]=!state[key];localStorage.setItem('closingPlaybook',JSON.stringify(state));render()};
-window.openDetail=(name)=>{let x=all.find(a=>a.name===name),num=all.indexOf(x)+1;let purpose=descriptions[name]||'Invite a clear, respectful next step.';let script=`“Based on what you told me about [need], I’d recommend [offer] because [reason]. Would you prefer [next step A] or [next step B]?”`;if(name==='Assumptive')script=`“We’ve confirmed [need], [fit], and [success measure]. I’ll prepare the [plan/order] for [date], and we can review the first milestone on [date]. Does that work?”`;document.querySelector('#detail').innerHTML=`<div class="detail"><span class="tag">${x.group} · ${x.level} · lesson ${num}</span><h2>${name} close</h2><p>${purpose}</p><h3>1. Guide the conversation</h3><p>Start from something the buyer has already confirmed. Name the desired outcome and make the next action concrete.</p><h3>2. How it works</h3><ol><li>Reflect the buyer’s need or goal.</li><li>Connect the offer to that need with one evidence-based reason.</li><li>Ask for one specific next step.</li><li>Pause, listen, and answer the actual response.</li></ol><h3>3. When to use it</h3><p>Use it when the buyer has shown fit, understanding, and enough information to make this decision. If those are missing, return to discovery instead of forcing the finale.</p><h3>4. Why it works</h3><p>It reduces ambiguity, lowers cognitive load, and gives the buyer a clear decision path. The ethical version preserves choice and makes assumptions visible.</p><h3>5. A natural script</h3><div class="script">${script}</div><h3>6. Advanced practice</h3><ul><li>Replace generic claims with the buyer’s exact words.</li><li>Ask for the smallest meaningful commitment first.</li><li>State constraints plainly; never invent scarcity, proof, or certainty.</li><li>After the ask, keep quiet long enough for a real answer.</li></ul><div class="humour">${humour[num%humour.length]}</div><div class="warn"><b>Ethical guardrail:</b> Never use this technique to conceal price, terms, risk, cancellation rules, or a poor fit. A clean “no” is a successful outcome when “yes” would hurt the buyer.</div><label class="check"><input type="checkbox" ${state[slug(name)]?'checked':''} onchange="toggleDone('${slug(name)}')"> Mark this lesson practised</label></div>`;document.querySelector('#modal').classList.add('open')};
-document.querySelector('#search').oninput=e=>{query=e.target.value;render()};groupSel.onchange=e=>{active=e.target.value==='all'?'all':e.target.value;render()};document.querySelector('#difficulty').onchange=e=>{level=e.target.value;render()};document.querySelector('#reset').onclick=()=>{query='';active='all';level='all';document.querySelector('#search').value='';groupSel.value='all';document.querySelector('#difficulty').value='all';render()};document.querySelectorAll('.category').forEach(b=>b.onclick=()=>{active=b.dataset.group;groupSel.value=active;render()});document.querySelector('#close').onclick=()=>document.querySelector('#modal').classList.remove('open');document.querySelector('#modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')};document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('#modal').classList.remove('open')});document.querySelector('#saveReflection').onclick=()=>{localStorage.setItem('reflection',document.querySelector('#reflection').value);document.querySelector('#saved').textContent='Saved locally ✓'};document.querySelector('#reflection').value=localStorage.getItem('reflection')||'';render();
+const CL=[];
+function C(n,g,lv,st,w,u,x,h,s,t,p){CL.push({n,g,lv,st,w,u,x,h,s,t,p});}
+const G1="Classic",G2="Question-Based",G3="Urgency & Scarcity",G4="Emotional & Storytelling",G5="Authority & Social Proof",G6="Negotiation & Incentive",G7="Consultative & Relationship",G8="Technology & Modern",G9="Bold & Unconventional",G10="Post-Close & Follow-Up";
+
+/* ---------- CLASSIC ---------- */
+C("Assumptive",G1,"S","MPN",
+"Talk and act as if the deal is going ahead, because the buyer's own answers have already shown it fits.",
+"After a strong demo where they confirmed the pain, the users and a budget range. You move straight to implementation logistics instead of asking “so, do you want it?”",
+"You don't yet know who signs, or the champion still sounds unsure. Assuming too early feels presumptuous and gets you politely ghosted.",
+["Recap the three things they confirmed: the problem, the fit, the success metric.","Shift to logistics: kickoff date, admin user, SSO, data import.","Ask a logistics question rather than a yes/no question, then stop talking."],
+"“So we've agreed the main win is cutting manual reporting from two days to two hours. For onboarding, who should be the admin on your side, and does a kickoff on the 14th work for your team?”",
+"Send a calendar hold for kickoff while you're still on the call. A real date in the calendar makes the deal feel underway.",
+["Next Step","Summary","Alternative"]);
+
+C("Alternative",G1,"S","PN",
+"Offer two ways to say yes instead of one yes-or-no question.",
+"Plan, billing or seat choices: Growth vs Pro, monthly vs annual, 25 seats vs 40. The buyer is weighing how to buy, not whether to buy.",
+"Either option is a poor fit for them, or you're using the choice to dodge a question they actually asked.",
+["Narrow it to two options that both match what they told you.","Name the trade-off of each in one line.","Ask which suits them, and have a recommendation ready if they ask for one."],
+"“For 30 users you've got two sensible routes: Pro billed annually, which saves about 18%, or Pro monthly so you can prove it out for a quarter first. Which fits how your finance team likes to buy?”",
+"Buyers often reply “which would you pick?” Have an honest answer with a reason ready.",
+["Assumptive","Bundle","Flexible Payment"]);
+
+C("Now-or-Never",G1,"K","PN",
+"Ask for a decision now because a real deadline makes waiting costly.",
+"End-of-quarter pricing that genuinely expires, a promo with a fixed end date, or an onboarding slot that has to start before their busy season.",
+"The “deadline” would quietly be extended next week. SaaS buyers talk to each other; fake deadlines kill your credibility and teach buyers to wait for the next offer.",
+["State the deadline and the real reason behind it.","Show what changes after the date, in money or time.","Ask for the decision and offer to help clear any blocker so they can meet it."],
+"“The 20% founding-customer rate is approved until 31 December, when our new pricing goes live. If you want it locked for three years, we'd need the order form signed by the 30th. Is there anything that would stop that?”",
+"Put the expiry date in the written proposal. A deadline mentioned only on a call sounds like pressure; one in writing reads as policy.",
+["Price Increase","Limited-Time Offer","Last Chance"]);
+
+C("Summary",G1,"S","TPN",
+"Play back everything agreed so far, then ask for the decision.",
+"The end of a long cycle with several stakeholders, after a successful trial or POC, or right before sending the order form.",
+"You haven't actually confirmed the points you're summarising. Then it turns into a monologue the buyer has to correct.",
+["List their needs in their own words.","Match each need to what solves it, plus the agreed price and terms.","Ask “Anything I've missed?” and, if not, “Shall we move forward?”"],
+"“Let me play back what I've heard. You need HubSpot sync, role-based access for three regions, and reporting your CFO can read without Excel. We showed all three in the trial, and pricing lands at $1,450 a month for 40 seats with onboarding included. Have I missed anything? If not, shall I send the order form today?”",
+"Email the same summary after the call. It becomes the document your champion forwards to the economic buyer you'll never meet.",
+["Ben Franklin","Next Step","Does This Make Sense"]);
+
+C("Sharp Angle",G1,"K","N",
+"When the buyer asks for something, agree to it on the condition that they commit.",
+"Late-stage requests: “Can you include SSO?”, “Can we start next month?”, “Can you do 10% off?”",
+"You can't actually give it, or you use it on every small request and the whole deal turns into haggling.",
+["Check you can give it (get your manager's approval first if needed).","Answer with a condition: “If I can get X, are you ready to sign by Y?”","If they say yes, deliver it fast and send the paperwork the same day."],
+"Buyer: “Could you throw in the SSO add-on?”\nYou: “If I can get SSO included at no extra cost, are you in a position to sign this week?”",
+"Never give a concession without getting something back: a signature date, an annual term, a case study or a reference call.",
+["If I Could, Would You","Discount","Barter"]);
+
+C("Takeaway",G1,"A","N",
+"Remove part of the offer so the buyer shows what they really value.",
+"The buyer pushes on price. Stripping a module or support tier to meet their budget often makes them realise they want it.",
+"It's a fake threat (“this offer disappears tomorrow”). Only take away real scope, and only scope you'd genuinely remove.",
+["Acknowledge the budget concern.","Offer a lower price by removing something real: a module, seats or a support tier.","Let them choose between the full package and the reduced one."],
+"“I hear you on budget. One option: we drop the analytics module and the price comes down to $900 a month. You'd lose the board-ready dashboards you liked in the demo, though. Would you rather go lean for now or keep them?”",
+"Change price only by changing scope. Cutting price without cutting scope teaches the buyer that your list price was made up.",
+["Value Stack","Discount","Reverse"]);
+
+C("Columbo",G1,"K","MTP",
+"Just as the call is ending, ask “one more thing” to surface the real concern.",
+"After a vague “we'll think about it”, or while you're wrapping up a call that felt too polite.",
+"You use it to restart the pitch. The question has to be genuinely curious.",
+["Wind the call down warmly.","Then say “one last thing before I go” and ask an honest question.","Listen. The real objection often comes out here."],
+"“Thanks, I'll send the recap today. Oh, one last thing before I let you go: if you were in my shoes, what do you think would actually stop this from going ahead?”",
+"Buyers relax once they think the selling is over. The most honest answers often arrive in the last two minutes of a call.",
+["Open-Ended","Objection-Based"]);
+
+C("Ben Franklin",G1,"S","PN",
+"List the pros and cons together so the decision feels rational and fair.",
+"Analytical buyers (finance, IT, operations) deciding between buying your tool and staying on spreadsheets or the old system.",
+"The cons list is genuinely longer. Then it isn't a fit, and you should say so.",
+["Suggest listing the reasons for and against, together.","Let them name the cons first; build the pros from their own words.","Review the list and ask what it tells them."],
+"“Let's be practical. Reasons to stay on spreadsheets: no new cost, no migration. Reasons to switch: the 15 hours a week your team said they lose, last quarter's audit errors, and real-time reporting. Looking at that, what's your read?”",
+"Put the real cons in honestly. Buyers trust a list that includes the downsides.",
+["ROI","Cost of Waiting","Candid"]);
+
+C("Puppy Dog",G1,"K","MT",
+"Let them use the product so it becomes part of their routine and is hard to give back.",
+"Free trials, sandboxes and pilots with the customer's real data and real users.",
+"Onboarding is heavy and they'll struggle alone. An unsupported trial loses more deals than it wins.",
+["Agree on what success looks like before the trial starts.","Get their real data and real users in during week one.","Check in mid-trial and book the decision call before the trial ends."],
+"“Rather than more slides, let's get your team using it. I'll set up a 14-day workspace with your actual pipeline imported. If by day 14 your reps are logging calls in under a minute, we talk about rolling it out. Fair?”",
+"The puppy dog close works through habit. Track activation (logins, workflows built, teammates invited), not trial sign-ups.",
+["Free Trial","Demo","Milestone"]);
+
+C("Porcupine",G1,"S","DM",
+"Answer a question with a question to find out what's behind it.",
+"Feature questions during a demo: “Does it integrate with Salesforce?”, “Can we cancel anytime?”",
+"You overuse it and seem evasive. If the answer is simple, give it first.",
+["Hear the question fully.","Answer briefly, then ask why it matters to them.","Turn their answer into a next step."],
+"Buyer: “Do you have a Salesforce integration?”\nYou: “Yes, two-way sync. Is Salesforce where your team wants this data to live day to day?”\nBuyer: “Yes, that's essential.”\nYou: “Then let's put the integration setup into your onboarding plan.”",
+"Answer first, then ask. “Yes, and why do you ask?” feels helpful; a question with no answer feels like a dodge.",
+["Trial","Socratic"]);
+
+/* ---------- QUESTION-BASED ---------- */
+C("Trial",G2,"S","MT",
+"Ask a small temperature-check question to see how close the buyer is to yes.",
+"Mid-demo, right after you show a feature that maps to their pain.",
+"You ask so many that it sounds scripted, or you ask about your product instead of their world.",
+["After showing a key feature, ask how it would land in their day.","Listen for buying signals: who would use it, when, how many.","Go deeper if they're lukewarm; move toward the close if they're warm."],
+"“If your team had this dashboard on Monday mornings, would that replace the report you're building by hand now?”",
+"Good trial closes ask about their world. “How would your team use this?” beats “Do you like it?”",
+["Does This Make Sense","Open-Ended","Demo"]);
+
+C("Open-Ended",G2,"S","DM",
+"Ask a question that can't be answered yes or no, so the buyer makes the case in their own words.",
+"Discovery and the end of a demo: “What would change for you if this worked?”",
+"You actually need a decision. At that point, ask a direct question.",
+["Ask “what” and “how” questions.","Let them talk and write down their exact words.","Use those words later in the proposal and the close."],
+"“Walk me through your quarter-end if this is running smoothly. What's different?”",
+"People believe what they say more than what you say. Quote their answers back in the proposal.",
+["Future-Pacing","Socratic","Columbo"]);
+
+C("Negative Reverse",G2,"A","TPN",
+"Suggest it might not be right for them; buyers who want it will argue for it.",
+"The buyer is lukewarm, feels over-sold, or you've been chasing them for weeks.",
+"You're bluffing. Use it only if you'd honestly accept “yes, let's park it.”",
+["Lower the pressure: suggest it may not be a priority right now.","Pause and let them respond.","If they push back with reasons, explore them; if they agree, ask permission to close the file."],
+"“I've been thinking about our last call. I'm not sure this is a priority for you this quarter, and that's fine. Should we park it until Q2?”",
+"Mean it. The technique works because buyers can tell you're genuinely okay with either answer.",
+["Reverse","Takeaway","Empowerment"]);
+
+C("Socratic",G2,"K","D",
+"Lead the buyer to the conclusion through a chain of questions.",
+"The buyer doesn't see the problem yet and is comfortable with the status quo.",
+"It starts to feel like an interrogation. Keep it a conversation.",
+["Ask how the current process works.","Ask what it costs them in time, money or missed deals.","Ask what fixing it would be worth, then present your product as the answer to their own conclusion."],
+"“How do new leads get assigned today?” … “How long does that usually take?” … “What happens to a lead that waits a day?” … “So if assignment were instant, what would that be worth to the team?”",
+"Plan the question chain before the call: three to five questions, each answer setting up the next.",
+["Open-Ended","Provocative","Pain–Agitation–Solution"]);
+
+C("Feel-Felt-Found",G2,"S","MTPN",
+"Acknowledge a concern, show that others felt it too, and share what they found.",
+"“Migration sounds painful”, “It's too expensive”, “My team won't adopt another tool.”",
+"You don't have a real customer who “found” it, or the buyer is experienced and will recognise the formula.",
+["Feel: validate the concern sincerely.","Felt: mention a similar customer who had the same worry.","Found: share their specific outcome, with a number if you can."],
+"“I understand the worry about migration; it's a real job. The ops team at a logistics company we work with felt the same, they'd been burned by a bad switch before. What they found was our team moved their 40,000 records in six days, and they ran both systems side by side for two weeks with no downtime.”",
+"Drop the literal words “feel, felt, found”. Keep the structure and use your own words.",
+["Success Story","Case Study","Empathy"]);
+
+C("Objection-Based",G2,"K","PN",
+"Isolate the last objection, solve it, and close on it.",
+"The deal is close and one clear concern remains: security, a missing integration, contract terms.",
+"There are still several unresolved objections. This works when one is left.",
+["Isolate it: “Apart from X, is there anything else?”","Resolve X concretely.","Ask for the commitment as soon as X is handled."],
+"“So if your IT team reviews our SOC 2 report and signs off on security, is there anything else stopping us from going ahead?”",
+"Always isolate before you solve. Otherwise you fix the first objection and a second one appears.",
+["If I Could, Would You","What Would It Take","Seal of Approval"]);
+
+C("What Would It Take",G2,"K","PN",
+"Ask the buyer directly what conditions they need to move forward.",
+"Stalled deals, or after “we need to think about it.”",
+"You open with it before any value is shown, so it simply invites a big discount request.",
+["Ask the question openly.","Write down every condition they mention.","Agree which ones you can meet and close on that plan."],
+"“Let me ask you straight: what would it take for you to feel confident signing this month?”",
+"If the answer is “a lower price”, ask “what else?” Price is rarely the only condition.",
+["Sharp Angle","Collaborative","Objection-Based"]);
+
+C("If I Could, Would You",G2,"K","N",
+"Test whether an objection is the real blocker by offering to solve it on condition.",
+"“We need it to work with Xero”, “We need net-60 payment terms.”",
+"You offer something you can't deliver.",
+["Restate the objection.","Ask: if I solve this, would you go ahead?","If yes, solve it. If no, there's another objection; find it."],
+"“If I can get finance to approve quarterly billing instead of annual upfront, would you be ready to sign the 12-month agreement?”",
+"A “no” here is valuable. It tells you the stated objection wasn't the real one.",
+["Sharp Angle","Objection-Based","Flexible Payment"]);
+
+C("When Would Be a Good Time",G2,"S","DPR",
+"Turn vague future interest into a specific date.",
+"“Not now, maybe next quarter.” The interest is real but the timing isn't.",
+"They've clearly said no.",
+["Accept their timing.","Ask what happens between now and then: budget, a hire, a migration.","Book the date in the calendar before the call ends."],
+"“Makes sense to wait until the new budget opens. Is that early January? Let's put 30 minutes in for the 12th so you're not starting from scratch.”",
+"“Call me next quarter” without a calendar invite is a lost deal. Book it before you hang up.",
+["Next Step","Event-Based","Seasonal"]);
+
+C("Does This Make Sense",G2,"S","MP",
+"Check understanding and fit before you ask for action.",
+"After explaining pricing, a technical setup or contract terms.",
+"You use it after every sentence; it starts to sound condescending.",
+["Explain one thing at a time.","Check that it matches what they need.","Move on only when they agree in their own words."],
+"“So you pay per active user, not per seat, which means contractors who log in twice a year don't cost a full licence. Does that model fit how your team is structured?”",
+"“How does that fit your situation?” works better than “Does that make sense?”, which can sound like a teacher.",
+["Trial","Summary"]);
+/* ---------- URGENCY & SCARCITY ---------- */
+C("Limited-Time Offer",G3,"S","PN",
+"A genuine offer that ends on a specific date for a real reason.",
+"A launch promo, a year-end annual-plan campaign, or a quarter-end deal desk approval.",
+"The offer “ends Friday” every Friday. Rolling deadlines train buyers to ignore you.",
+["State the offer, its end date and the reason for it.","Show the saving in money for their seat count.","Offer to prepare the paperwork so they can make the date."],
+"“We're running two months free on annual plans for teams that sign before 15 December, as part of our year-end campaign. For your 25 seats that's about $2,400 back. Shall I prepare the annual order form?”",
+"Get the offer approved in writing before you mention it. Withdrawing an offer you made by mistake damages trust.",
+["Now-or-Never","Last Chance"]);
+
+C("Exclusive Deal",G3,"K","PN",
+"Offer terms reserved for a defined group, such as design partners, startups or nonprofits.",
+"A startup programme, a design-partner programme, or the first customers in a new industry.",
+"Everyone qualifies. Then it isn't exclusive and buyers will notice.",
+["Explain the programme and why they qualify.","Spell out what they give (feedback, a case study) and what they get.","Ask if they'd like to join."],
+"“We take five design partners a quarter in healthcare. Partners get 40% off year one and direct input on the roadmap; in return we ask for a monthly feedback call and a case study if it works. Your use case is a great fit. Shall I put you forward?”",
+"Base exclusivity on fit and a fair exchange, not just a discount with a fancy label.",
+["Barter","Partnership","Early-Bird"]);
+
+C("Inventory Scarcity",G3,"K","PN",
+"In SaaS the scarce thing is capacity, not licences: onboarding slots, implementation team time, beta seats.",
+"Your implementation team is booked up, a beta is capped, or a go-live window is closing.",
+"You pretend licences can run out. Software isn't scarce, and buyers know it.",
+["Name the real constraint.","Show how it affects their timeline.","Offer to reserve the slot with a signed agreement."],
+"“Our implementation team has two onboarding slots left in January. After that the next opening is mid-February, which pushes your go-live past your March board meeting. Want me to hold a January slot?”",
+"Tie scarcity to their deadline, not yours. “You'll miss your go-live” is more persuasive than “we're nearly full.”",
+["Event-Based","Cost of Waiting"]);
+
+C("Price Increase",G3,"S","PNR",
+"Close now because list pricing is genuinely going up.",
+"An announced pricing change, or a renewal before a planned uplift.",
+"You invent a price rise. If it isn't real and public, don't say it.",
+["Share the effective date and the amount.","Show what they save by locking current pricing, ideally for multiple years.","Offer a written price-lock clause."],
+"“Our pricing goes from $49 to $59 per user on 1 February; it's on our site. If you sign before then we can lock $49 for 24 months in your contract. For 25 users that saves you $6,000 over two years.”",
+"The price-lock clause is the real value. Mention it by name and put it in the contract.",
+["Now-or-Never","Long-Term Value"]);
+
+C("Event-Based",G3,"S","DPN",
+"Tie the decision to a real event in the buyer's calendar.",
+"Go-live before peak season, an audit, a new hire class starting, a board meeting, fiscal year end.",
+"The event is yours (your quarter end), not theirs.",
+["Find their key dates during discovery.","Work backwards: implementation time, then signature date.","Present the timeline and ask them to commit to the first date."],
+"“You want the new sales team using it when they start on 1 March. Onboarding takes about four weeks, so we'd kick off by 1 February and need paperwork done by 25 January. Does that timeline work?”",
+"Build a mutual action plan from their event back to today. A shared timeline creates urgency without pressure.",
+["Collaborative","Next Step","Cost of Waiting"]);
+
+C("Competitor-Fear",G3,"A","DM",
+"Show what others in their market are already doing and what falling behind costs.",
+"Their peers have adopted similar tools, or customer expectations in their market are shifting.",
+"You trash a named competitor or reveal another customer's confidential details.",
+["Share a market trend with a source.","Ask how they see themselves against it.","Connect your product to closing the gap."],
+"“Across the 30 mid-size agencies we spoke to this year, most now give clients live reporting dashboards. When clients compare agencies, it's becoming a basic expectation. How are your clients reacting to monthly PDF reports?”",
+"Never name a buyer's competitor as your customer unless it's public. Use trends and anonymised numbers.",
+["FOMO","Data-Driven","Challenger"]);
+
+C("Seasonal",G3,"S","DPN",
+"In SaaS the seasons are budget cycles: fiscal year end, use-it-or-lose-it budgets, annual planning.",
+"December budgets that must be committed or lost, or January planning when new budgets open.",
+"You assume their fiscal year matches the calendar. Many don't; ask.",
+["Ask when their fiscal year ends and whether unspent budget rolls over.","Align the proposal to that cycle.","Offer billing that fits, for example committing this year's budget for a January start."],
+"“You mentioned this year's budget has to be committed by 31 December or it goes back. If we sign now with a January start, you use this year's budget and the team starts fresh in Q1. Would that help?”",
+"Ask “When does your fiscal year end?” in every discovery call. It's one of the most useful dates in SaaS sales.",
+["Event-Based","Flexible Payment"]);
+
+C("First-Time Buyer",G3,"S","PC",
+"Make the first purchase easy and safe for someone who has never bought software like this.",
+"A small business buying its first CRM, or a buyer who has never run a procurement process.",
+"The buyer is experienced. Over-explaining feels patronising.",
+["Ask if they've bought a tool like this before.","Walk through exactly what happens after signing: day one, week one, month one.","Offer a small starting package with room to grow."],
+"“Since this is your first platform like this, here's exactly what happens: you sign today, tomorrow you get your login, on Thursday we do a one-hour setup call, and by next week your team is live. You start with 10 seats and add more whenever you're ready.”",
+"First-time buyers fear the unknown more than the price. A clear onboarding timeline removes most of that fear.",
+["Money-Back Guarantee","Free Trial","Education"]);
+
+C("Last Chance",G3,"S","PN",
+"A single honest reminder before an offer or window actually ends.",
+"The day before a promo ends, or a final follow-up on a proposal with an expiry date.",
+"You send “last chance” three times. After the first, it's noise.",
+["Send one clear reminder with the date.","Restate the value in one line.","Make action easy: a direct link to the order form."],
+"“Hi Sarah, quick note: the annual-plan rate we discussed ends tomorrow at midnight. The order form is ready with your 25 seats and takes two minutes to sign. If the timing doesn't work, no problem, I'll quote standard pricing in January.”",
+"End with a graceful exit. “No problem if not” makes the reminder feel like a service.",
+["Limited-Time Offer","Automated Follow-Up"]);
+
+C("Early-Bird",G3,"S","PR",
+"Reward customers who commit early, before a launch, a new module or a new tier.",
+"Pre-launch of a new product or module, or early access to a beta.",
+"The early-bird benefit quietly disappears or turns out to be standard pricing.",
+["Explain what's launching and when.","Offer a concrete early benefit: a price lock, free months or early access.","Ask for a commitment by a date."],
+"“Our forecasting module launches in March. Customers who add it before launch get 30% off for the first year and early access in February to shape the setup. Want me to add it to your renewal?”",
+"Early-bird offers work best with existing customers adding modules, because they already trust you.",
+["Upsell","Exclusive Deal"]);
+
+/* ---------- EMOTIONAL & STORYTELLING ---------- */
+C("Empathy",G4,"S","DMP",
+"Show you understand the buyer's situation before you suggest anything.",
+"A stressed champion, a team in chaos, or a buyer burned by a previous vendor.",
+"The empathy is performed. Buyers can tell.",
+["Describe their situation in specific words.","Acknowledge the personal cost: late nights, taking the blame.","Suggest a next step sized to their stress."],
+"“It sounds like you're the one stitching the reports together every Friday night, and you also take the blame when the numbers don't match. That's a rough spot. What if we start with just the reporting piece so you get your Fridays back first?”",
+"Your champion is a person with a career. Ask what success would mean for them personally, not just for the company.",
+["Feel-Felt-Found","Trust-Based"]);
+
+C("Success Story",G4,"S","MP",
+"Tell a short story about a similar customer who got results.",
+"The buyer can't picture the outcome yet.",
+"The story doesn't match: an enterprise story told to a five-person startup.",
+["Pick a customer similar in size, industry and problem.","Tell it in three parts: before, what changed, the result in numbers.","Ask what that would look like for them."],
+"“A 12-person accounting firm came to us drowning in client emails. They set up the client portal in a week, and within two months email volume dropped 60%. Their managing partner said it gave them back a full day a week. What would a day a week mean for your team?”",
+"Keep three stories ready: one by industry, one by company size, one by role. Match the story to the buyer.",
+["Case Study","Feel-Felt-Found"]);
+
+C("Future-Pacing",G4,"S","MP",
+"Help the buyer picture life after go-live.",
+"After the demo, before the proposal.",
+"The picture is vague or unrealistic. Keep it specific and believable.",
+["Pick a specific moment: “It's Monday at 9am, three months from now.”","Describe it with their workflows, report names and team names.","Ask what's different and how it feels."],
+"“Picture the end of March. Your board meeting is tomorrow, and instead of pulling numbers from five tools you open one dashboard that's already up to date. What do you do with the evening you got back?”",
+"Use their own nouns: their report names, their meetings, their people. Specifics make the picture believable.",
+["Visualisation","Dream Outcome","Open-Ended"]);
+
+C("FOMO",G4,"K","DM",
+"Show the opportunity the buyer would miss by not acting.",
+"A market opportunity, or a capability that peers are already using.",
+"You manufacture anxiety, or the opportunity doesn't apply to them.",
+["Name the opportunity concretely.","Show who is already capturing it, anonymised.","Connect it to the timeline for capturing it."],
+"“The support teams that moved to AI-assisted ticket routing this year cut first response times roughly in half. Customers notice that. If your renewal season is in Q2, the gap would show right when clients are deciding whether to stay.”",
+"FOMO lands best with peer data. “Teams like yours” beats “everyone.”",
+["Competitor-Fear","Cost of Waiting"]);
+
+C("Pain–Agitation–Solution",G4,"K","DMP",
+"Name the problem, show its real impact, then present the fix.",
+"The buyer is understating their pain. Also a strong structure for proposals and outbound emails.",
+"You exaggerate. The agitation must come from facts the buyer gave you.",
+["Problem: restate the problem they described.","Agitate: quantify what it costs in time, money, churn or risk.","Solution: show how you fix it, in proportion."],
+"“You said invoices go out about 10 days late. With $400k billed a month, that's roughly $130k sitting uncollected at any time, and your finance lead spending evenings chasing it. Automated invoicing sends each invoice the day the project closes.”",
+"Agitate with their numbers, not drama. Calm arithmetic is more persuasive than alarm.",
+["Cost of Waiting","ROI","Socratic"]);
+
+C("Dream Outcome",G4,"K","DP",
+"Connect your product to the big goal the buyer is chasing.",
+"Ambitious founders and leaders with a clear target: a funding round, doubling revenue, expansion.",
+"You promise outcomes your product can't influence.",
+["Ask what the big goal is.","Show how your product removes one blocker on the way.","Ask for the step that moves them closer."],
+"“You want to be ready for the Series B in 18 months, and investors will want clean, audit-ready revenue metrics. That's exactly what this gives you from day one. Shall we get your finance data connected this month?”",
+"Don't claim to deliver the dream. Claim to remove one obstacle on the way to it.",
+["Future-Pacing","Legacy"]);
+
+C("Personal Story",G4,"S","DM",
+"Share a short, true experience of your own that builds trust.",
+"You've done the buyer's job before, or lived the exact problem.",
+"The story runs long or makes the call about you.",
+["Keep it under 30 seconds.","Make it directly relevant to their problem.","End by handing the conversation back to them."],
+"“Before joining here I was a support lead, and I spent every Monday building the weekly ticket report in Excel. That's honestly why I believe in this product. How are you handling that report now?”",
+"True stories only. If you don't have one, tell a customer's story instead.",
+["Trust-Based","Empathy"]);
+
+C("Visualisation",G4,"K","MT",
+"Let the buyer see themselves using it: their data, their logo, their workflow.",
+"A personalised demo or a sandbox loaded with their sample data.",
+"The mockup is so polished it promises things the real product can't do.",
+["Before the demo, load their logo, sample data and real workflows.","Walk through a day in their role.","Hand them control and let them click through."],
+"“I've set this up with your company name and three of your real projects from the spreadsheet you shared. Go ahead and click ‘Create invoice’ on the Henderson project; that's exactly what your team would do on day one.”",
+"Ask them to drive the screen. Ownership starts when their hand is on the mouse.",
+["Demo","Future-Pacing","Interactive"]);
+
+C("Gratification",G4,"S","MT",
+"Highlight a quick win they get right away, not only the long-term value.",
+"Buyers who worry about time-to-value or long implementations.",
+"You overpromise day-one results that depend on a long setup.",
+["Find one win that's possible in the first week.","Make it concrete and visible.","Close on the first step that unlocks it."],
+"“The long-term value is better forecasting, but here's the quick win: once your inbox is connected, which takes about 10 minutes, every email to a prospect logs itself. Your reps stop manual logging this week. Want to connect it now?”",
+"Promise a week-one win and deliver it. It carries the deal through procurement and protects the renewal later.",
+["Milestone","Puppy Dog"]);
+/* ---------- AUTHORITY & SOCIAL PROOF ---------- */
+C("Expert Recommendation",G5,"K","MP",
+"Use the recommendation of someone the buyer already trusts: a consultant, implementation partner or adviser.",
+"Partners such as accountants, agencies or consultants already recommend you, or the buyer relies on an outside adviser.",
+"The endorsement is paid and undisclosed, or the expert isn't relevant to the buyer.",
+["Find out who the buyer trusts for advice.","Bring in a relevant partner or expert view.","Offer an intro call with that expert."],
+"“Your accountants at [Firm] are one of our certified partners; they've set us up for 20 of their clients. Would it help if I introduced you to the partner who'd handle your setup?”",
+"Partner ecosystems are some of the strongest closers in SaaS. Know which partners serve your buyers.",
+["Referral","Seal of Approval"]);
+
+C("Celebrity Endorsement",G5,"K","MP",
+"The SaaS version is recognisable customer logos and well-known names using the product publicly.",
+"Risk-averse or enterprise buyers asking “Who else uses this?”",
+"You show logos without permission, or logos from industries that don't matter to this buyer.",
+["Pick names the buyer will recognise and respect in their space.","Use only public or permitted references.","Explain why that company chose you."],
+"“[Known Brand] and [Known Brand] both run this exact workflow on our platform; their case studies are public on our site. What they had in common was the compliance requirements you described.”",
+"Relevance beats fame. A respected name in their niche beats a household name from another industry.",
+["Industry Leader","Case Study"]);
+
+C("Data-Driven",G5,"S","MP",
+"Back your recommendation with clear, sourced numbers.",
+"Analytical buyers, finance teams and anyone building a business case.",
+"The data comes from unrelated customers, or you cherry-pick the best result.",
+["Pick one to three numbers tied to their goal.","Give the source and sample size.","Translate the number into their situation."],
+"“Across our 300 e-commerce customers, median cart recovery went from 5% to 11% in the first 90 days. For your 4,000 abandoned carts a month at a $60 average, even half that lift is worth about $7,000 a month.”",
+"Translate every stat into their numbers. A percentage is interesting; their revenue is persuasive.",
+["ROI","Case Study"]);
+
+C("Case Study",G5,"S","PN",
+"Show a documented customer story: where they started, what they did, the measurable result.",
+"Proposal stage, especially when your champion has to sell internally.",
+"The case study is old or from a very different company.",
+["Send one that matches their industry and size.","Highlight the metric they care about.","Offer a reference call with that customer."],
+"“I'm attaching the case study from a 200-person logistics firm. They had the same three-tool reporting mess and cut month-end close from nine days to four. Their ops director is happy to take a 20-minute call if you'd like to ask them directly.”",
+"A live reference call is the strongest version. Protect your references and use them only for serious, late-stage deals.",
+["Success Story","Referral"]);
+
+C("Media Mention",G5,"S","DM",
+"Use credible press coverage or awards as supporting evidence.",
+"An early-stage company establishing credibility, or a buyer worried you won't be around next year.",
+"Coverage becomes the main argument instead of support.",
+["Mention only reputable, relevant coverage.","Use it to reassure, not to sell.","Bring the conversation back to their needs."],
+"“[Publication] covered our funding round in September, so we're well funded for the next few years. What matters more for you is that the funding is going into the accounting integrations you need.”",
+"For startups, funding news answers the buyer's real worry: will this vendor still exist next year? Address that directly.",
+["Industry Leader","Trust-Based"]);
+
+C("Analyst Report",G5,"A","PC",
+"Use reports from analysts or review platforms (Gartner, Forrester, G2 Grid) with context.",
+"Enterprise procurement and shortlisting.",
+"You misstate your position or share an outdated report.",
+["Share the report with its date and category.","Explain what it measures and its limits.","Connect the criteria to their priorities."],
+"“In this year's G2 Grid for mid-market help desks we're rated a Leader, mainly on ease of setup and quality of support. Given your team is small and needs to be live fast, those are the two scores I'd focus on.”",
+"Point to the criteria in the report that match the buyer's priorities. Nobody cares about a ranking in general.",
+["Data-Driven","Seal of Approval"]);
+
+C("User Review",G5,"S","MT",
+"Share real reviews from verified users, including the critical ones.",
+"SMB buyers who will read G2 or Capterra anyway.",
+"You cherry-pick or, worse, plant reviews.",
+["Point them to your review page.","Highlight reviews from people in similar roles.","Address any negative review before they find it."],
+"“You'll probably read our G2 reviews anyway, so here are the ones from finance managers at companies your size. You'll also see complaints about the mobile app. That's fair; the March release fixed the offline issue.”",
+"Addressing a bad review upfront builds more trust than ten five-star reviews.",
+["Candid","Social Media Proof"]);
+
+C("Best Seller",G5,"S","P",
+"Point to the plan most similar customers choose, to guide the decision.",
+"Plan selection, especially for buyers afraid of choosing wrong.",
+"The claim isn't true for companies like theirs.",
+["Say which plan most similar companies pick.","Explain why they pick it.","Recommend it while respecting their choice."],
+"“About 70% of teams your size choose Pro, mainly for the automation rules, which you said you'd need. Want me to start you there?”",
+"“Most popular” is a safety signal for nervous buyers, so make sure it's accurate.",
+["Alternative","Industry Leader"]);
+
+C("Industry Leader",G5,"K","MP",
+"Use proven leadership in a clearly defined category.",
+"“Why should we pick you over X?”",
+"You say “we're the leader” without defining the category or proving it.",
+["Define the category precisely.","Back it with evidence: customer count, rankings, market share.","Explain what leadership means for them: stability, integrations, a community."],
+"“We're the most-used scheduling platform for physiotherapy clinics in East Africa, with over 400 clinics. For you that means every integration with the local insurers is already built.”",
+"Translate leadership into a benefit. “Most customers” means more integrations, more stability, more people who already know the tool.",
+["Celebrity Endorsement","Data-Driven"]);
+
+C("Seal of Approval",G5,"K","C",
+"Use certifications and approvals: SOC 2, ISO 27001, GDPR, marketplace listings, partner badges.",
+"Security reviews and procurement.",
+"You imply certifications you don't have. “In progress” is not “certified.”",
+["Share certifications early, before the security questionnaire arrives.","Explain what each one certifies.","Offer your trust centre or security pack to speed up IT review."],
+"“Since IT will review security, here's our trust centre: SOC 2 Type II report, ISO 27001 certificate and our standard DPA. Most IT teams finish review in under a week with these. Shall I send them to your security lead directly?”",
+"Security review is where SaaS deals die slowly. Send the security pack proactively and ask for the IT contact early.",
+["Expert Recommendation","Trust-Based","Objection-Based"]);
+
+/* ---------- NEGOTIATION & INCENTIVE ---------- */
+C("Discount",G6,"K","N",
+"Lower the price with a clear reason, a limit, and something in return.",
+"An annual prepayment, a multi-year term, a larger seat count, or a case study.",
+"It's your reflex answer to “too expensive”, or the first concession you make.",
+["Check that price is really the blocker.","Trade: discount in exchange for term, volume, timing or a reference.","Put the condition and the expiry in writing."],
+"“I can't reduce the monthly price, but if you commit to an annual plan paid upfront I can offer 15% off, which brings it to $10,200 for the year. That's in return for the annual commitment. Would that work?”",
+"Discount for something, never for nothing. Give-and-get keeps your pricing credible.",
+["Sharp Angle","Value Stack","Barter"]);
+
+C("Bundle",G6,"K","PN",
+"Package complementary modules at a better combined price.",
+"The buyer needs two or more of your products, or would benefit from a suite.",
+"You bundle things they don't need to inflate the deal.",
+["Spot adjacent needs from discovery.","Show the bundle price against buying separately.","Recommend it only if it fits their stated needs."],
+"“You mentioned needing both the help desk and the knowledge base. Separately they're $60 and $25 per agent; in the Service Suite it's $72, and you manage one contract.”",
+"Customers using several modules cancel less, so bundles help retention as well as deal size.",
+["Upsell","Value Stack"]);
+
+C("Freebie",G6,"S","N",
+"Add something genuinely useful at no extra cost to tip the decision.",
+"Free onboarding, extra training, data migration or an extra month.",
+"The “free” item is paid for somewhere else in the deal.",
+["Pick something worth a lot to them and little to you.","Tie it to the decision.","State its normal value."],
+"“If you go ahead this month, we'll include data migration from your old system at no charge. It's normally a $1,500 service, and it means your team starts with all their history.”",
+"Services (migration, onboarding, training) make the best freebies. They protect your price and improve adoption.",
+["Value Stack","Sharp Angle"]);
+
+C("Flexible Payment",G6,"S","NC",
+"Change when and how they pay while keeping the total price clear.",
+"Cash-flow-sensitive SMBs and startups: annual pricing billed quarterly or monthly.",
+"The structure hides the total cost.",
+["Find out what's blocking: the total or the timing?","Offer payment structures that fit.","State the total clearly."],
+"“The annual price is $14,400. Rather than paying upfront, we can bill quarterly at $3,600, still at the annual rate. Would that suit your cash flow better?”",
+"Ask “Is it the total or the timing?” The answer tells you whether to negotiate price or payment terms.",
+["Alternative","Seasonal"]);
+
+C("Money-Back Guarantee",G6,"S","NC",
+"Reduce perceived risk with a clear, simple guarantee or exit clause.",
+"Risk-averse buyers, or a buyer choosing a new or smaller vendor.",
+"The guarantee is buried in conditions nobody can meet.",
+["Name the risk they fear.","Offer a specific guarantee: a 60-day refund or an exit clause tied to milestones.","Write it into the order form."],
+"“If after 60 days your team isn't using it the way we agreed, you can cancel and we'll refund the remaining months. That's written into the order form.”",
+"Tie the guarantee to agreed success criteria. It shows confidence and focuses both sides on adoption.",
+["First-Time Buyer","Puppy Dog"]);
+
+C("Value Stack",G6,"S","PN",
+"Lay out everything they get so the price is judged against the total value.",
+"Price objections, and the pricing section of a proposal.",
+"You inflate the value of each item.",
+["List the software, services, support and integrations.","Tie each item to an outcome they care about.","Compare total value to the price."],
+"“For $2,000 a month you get the platform for 50 users, unlimited integrations, a dedicated onboarding manager for 60 days, 24/7 support and quarterly business reviews. Compared with the $5,000-a-month analyst you'd otherwise hire, it pays for itself.”",
+"Lead with outcomes, not features. “Month-end in three days” is worth more than “automated reconciliation.”",
+["ROI","Bundle","Takeaway"]);
+
+C("Cost of Waiting",G6,"K","DPN",
+"Show what each month of delay costs.",
+"“Let's revisit next quarter.”",
+"You inflate the numbers. Use only what the buyer told you.",
+["Use numbers from discovery.","Calculate the monthly cost of the problem.","Compare it with the cost of the solution and ask."],
+"“You estimated the team loses about 40 hours a month to manual data entry. At roughly $30 an hour that's $1,200 a month, so waiting until Q2 costs about $3,600, more than the first three months of the subscription.”",
+"Let the buyer give you the inputs. They won't argue with their own numbers.",
+["ROI","Pain–Agitation–Solution"]);
+
+C("ROI",G6,"K","PN",
+"Build a return-on-investment model with the buyer's own numbers.",
+"CFO approval and the internal business case.",
+"The assumptions are unrealistic. Show a conservative case too.",
+["Gather inputs: hours saved, revenue impact, tools replaced.","Build a simple model with a conservative and an expected case.","Show the payback period and ask for approval."],
+"“Using your numbers: five people each save six hours a week. At $35 an hour that's about $54,000 a year. The software is $18,000 a year. Even if we're 50% wrong, payback is under eight months. Shall I put this into a one-page business case for your CFO?”",
+"Write the business case for your champion. They have to sell it in a meeting you won't attend.",
+["Cost of Waiting","Data-Driven","Interactive"]);
+
+C("Customization",G6,"K","MP",
+"Show how the offer adapts to their needs through configuration, plan or terms.",
+"“It doesn't fit our process.”",
+"You promise custom development to close the deal.",
+["Clarify the exact gap.","Show the configuration or tailored package that covers it.","Define the scope clearly in writing."],
+"“Your approval flow needs two sign-offs above $10,000. That's configuration, not custom code; we set it up during onboarding. Anything beyond that we'd scope separately.”",
+"Separate configuration from custom development. Custom work promised to close a deal often becomes the reason the customer churns.",
+["Needs-Based","Consultative"]);
+
+C("Barter",G6,"A","N",
+"Trade non-cash value, such as a case study, logo rights, references or feedback, for better terms.",
+"Startups and notable logos, or a new market where you need proof.",
+"The obligations are vague, or the person agreeing can't actually approve them.",
+["Work out what's valuable to you from them.","Propose a clear exchange.","Write it into the agreement."],
+"“Here's a fair trade: if you agree to a published case study after six months and two reference calls a year, we can reduce the first-year price by 20%. All of it written into the agreement.”",
+"Check they have authority to agree. Case studies and logo use often need marketing or legal sign-off on their side.",
+["Exclusive Deal","Sharp Angle"]);
+/* ---------- CONSULTATIVE & RELATIONSHIP ---------- */
+C("Consultative",G7,"K","DMP",
+"Diagnose deeply first, then prescribe like an adviser.",
+"Complex B2B deals with several possible solutions.",
+"It's a low-touch, self-serve deal where the buyer just wants pricing.",
+["Spend most of discovery asking, not presenting.","Summarise your diagnosis before recommending anything.","Recommend, including what they don't need."],
+"“From what you've told me, the problem isn't really the CRM; it's that leads aren't qualified before they reach sales. I'd start with our lead-scoring module only, not the full suite. Shall I scope that?”",
+"Recommending less than you could sell builds strong trust, and the expansion comes later.",
+["Needs-Based","Education","Contrarian"]);
+
+C("Relationship",G7,"S","PNR",
+"Close on the trust and rapport you've built over the cycle.",
+"Long sales cycles and existing customer relationships.",
+"Friendliness is standing in for value.",
+["Keep every promise during the cycle.","Be honest about fit.","Ask directly, as a colleague would."],
+"“We've worked on this together for three months, and I think you know I'll be straight with you. I believe this is right for your team. Are you comfortable moving forward?”",
+"A good relationship earns you the right to be direct. Use it.",
+["Trust-Based","Direct"]);
+
+C("Partnership",G7,"K","PC",
+"Frame the purchase as a partnership with shared goals and responsibilities.",
+"Enterprise deals and implementation-heavy products.",
+"It's a small self-serve deal; partnership language feels overblown.",
+["Define success together.","List responsibilities on both sides.","Close on a joint success plan."],
+"“Here's how I see us working: we own setup, training and a weekly check-in for 90 days; your team owns data access and getting managers on board. We both measure success as 80% weekly active users by April. Does that sound like a partnership you'd want?”",
+"A shared success plan with named owners on both sides doubles as your onboarding plan.",
+["Collaborative","Next Step"]);
+
+C("Trust-Based",G7,"S","PNC",
+"Earn the commitment through transparency.",
+"Skeptical buyers, especially those burned by a previous vendor.",
+"Rarely a wrong time. It's the foundation for every other close.",
+["Share pricing, terms and limitations openly.","Do what you say, when you say it.","Ask for the decision once trust is in place."],
+"“Everything is in the proposal, including the cancellation terms and the two features we don't have yet. No surprises. Based on that, how do you feel about moving forward?”",
+"Trust is built in small promises: sending the recap when you said you would, starting calls on time. Each one is a mini-close.",
+["Candid","Relationship"]);
+
+C("Long-Term Value",G7,"K","PNR",
+"Show the value over the whole relationship, including the 3-year total cost of ownership.",
+"Comparisons with a cheaper competitor, and multi-year deals.",
+"You hide first-year costs inside a long-term average.",
+["Compare total cost of ownership over three years.","Include hidden costs: admin time, integrations, switching.","Present a multi-year option."],
+"“The other tool is $10 cheaper per user, but you'd need a paid integration platform and an admin to maintain it. Over three years our total cost comes out about $18,000 lower. Would a three-year agreement with locked pricing make sense?”",
+"Cheaper competitors are rarely cheaper in total. Build the three-year TCO with the buyer.",
+["ROI","Price Increase"]);
+
+C("Education",G7,"S","DM",
+"Teach the buyer enough to make a good decision.",
+"A new category, or a buyer unsure how to evaluate vendors.",
+"It turns into a long lecture.",
+["Share a buyer's guide or evaluation checklist.","Teach them how to evaluate vendors, including you.","Close on the next step in their evaluation."],
+"“If you're comparing tools, here's the checklist we'd use: data ownership, integration depth, admin effort and pricing at twice your current users. Use it on us and the others. Want to go through it for us now?”",
+"Teaching buyers how to buy makes you the trusted guide, and you help shape the criteria.",
+["Consultative","Challenger"]);
+
+C("Needs-Based",G7,"S","P",
+"Map each part of your offer to a stated need, and cut the rest.",
+"Proposals, and buyers overwhelmed by features.",
+"Rarely a wrong time.",
+["List the needs from discovery.","Map each need to the feature that covers it.","Remove anything that doesn't map, then ask for the decision."],
+"“You told me three things matter: faster onboarding, fewer support tickets and visibility for managers. Here's how each one is covered. I've left out the AI module because you don't need it yet. Does that match what you need?”",
+"A one-page needs-to-features table makes a proposal easy to approve.",
+["Consultative","Summary"]);
+
+C("Collaborative",G7,"K","PNC",
+"Build the plan and the decision together in a mutual action plan.",
+"Multi-stakeholder deals with security, legal and procurement steps.",
+"The buyer wants to move fast alone; a heavy plan would slow them down.",
+["Propose building a mutual action plan.","List steps, owners and dates: security, legal, signature, kickoff.","Agree on it and track it together."],
+"“Shall we map the remaining steps together? Security review by the 10th, legal on the 15th, signature by the 20th, kickoff on the 3rd. Who owns legal on your side?”",
+"Keep the mutual action plan in a shared doc. Deals with one tend to slip less.",
+["Partnership","Event-Based","Next Step"]);
+
+C("Referral",G7,"S","DM",
+"Close a referred prospect by using the trust of the person who referred them.",
+"The lead came through a customer, partner or friend.",
+"You name the referrer without their permission.",
+["Mention the referrer and their results (with permission).","Offer a call with the referrer.","Ask for the next step."],
+"“James at Coastline mentioned you're facing the same scheduling headaches they had. They've been with us two years now. Would it help to hear from him how the rollout went before we talk pricing?”",
+"Referred deals close faster and churn less. Thank the referrer whether or not it closes.",
+["Referral Ask","Case Study"]);
+
+C("Empowerment",G7,"S","PN",
+"Give the buyer the tools and confidence to decide well, even if that means waiting.",
+"An overwhelmed buyer or a decision committee.",
+"Rarely a wrong time.",
+["Give clear comparison and evaluation materials.","Say honestly what you'd do in their place.","Let them decide and agree on a follow-up date."],
+"“You've got everything: the trial results, pricing and security docs. If I were in your seat I'd check one thing with your IT lead, then decide. Whatever you choose, I'll support it. When should we reconnect?”",
+"Empowered buyers become strong champions because they can sell it internally with confidence.",
+["Education","Negative Reverse"]);
+
+/* ---------- TECHNOLOGY & MODERN ---------- */
+C("Demo",G8,"S","M",
+"Show the exact workflows that solve their problem, then ask.",
+"After discovery, once you know their top problems.",
+"You give a generic feature tour.",
+["Open by restating their top three problems.","Show only those workflows, with their data if possible.","Trial-close after each one and end with a next step."],
+"“You told me the three pains were approvals, reporting and mobile access. Let me show you those three and nothing else; stop me any time. … Of those three, which would make the biggest difference first?”",
+"Show the strongest moment in the first five minutes. Demos that save the best for last lose people.",
+["Trial","Visualisation"]);
+
+C("Free Trial",G8,"S","T",
+"Run a structured trial with clear success criteria and a planned decision date.",
+"Self-serve and product-led sales, or a buyer who wants proof before paying.",
+"The trial has no goals, so it ends with “we didn't really get to test it.”",
+["Before it starts, agree the success criteria.","Plan check-ins during the trial.","Book the decision meeting before the trial ends."],
+"“Before we start the 14-day trial, let's agree what success looks like: 10 reps logging calls daily and the weekly report building itself. If both happen, are you comfortable moving to a paid plan?”",
+"Get the success criteria and the decision date agreed before the trial begins.",
+["Puppy Dog","Milestone","Gamification"]);
+
+C("Automated Follow-Up",G8,"S","MTP",
+"Use automated, helpful sequences to keep deals moving.",
+"After a demo, during a trial, or after sending a proposal.",
+"The messages are spam: “just checking in” with nothing new.",
+["Make each message add something: a tip, a case study, an answer.","Personalise it with their context.","End each one with a single clear next step."],
+"Email 2 of 4: “Hi Amina, since your team uses QuickBooks, here's a two-minute video of the sync you asked about. If it looks right, want to pick a time to switch it on in your trial?”",
+"Trigger follow-ups on behaviour (invited teammates, hit a usage limit), not just on the calendar.",
+["Last Chance","Video"]);
+
+C("Chatbot",G8,"S","DT",
+"Let a bot answer simple questions and hand the buyer to a human when they're ready.",
+"Website and in-app conversations, pricing questions and demo booking.",
+"Buyers get trapped in bot loops when they want a person.",
+["Answer common questions instantly.","Detect buying signals: pricing, security, team size.","Hand off to a human with the context attached."],
+"Bot: “Looks like you're comparing plans for 20+ users. Want me to connect you with Daniel on our sales team? He's online now and can set up a team trial.”",
+"Route high-intent pages (pricing, security, integrations) straight to a human. Speed to lead wins deals.",
+["Automated Follow-Up","Interactive"]);
+
+C("Video",G8,"S","MTP",
+"Send a short personalised video to recap, explain or nudge.",
+"After a demo, to reach the economic buyer, or to restart a stalled deal.",
+"It's long and generic.",
+["Keep it under two minutes.","Use their name and their account on screen.","End with one ask."],
+"“Hi Peter, 90 seconds from me: here's the dashboard your team built in the trial and the three numbers I think your CFO will care about. If it helps, forward it to her and let's book 20 minutes together.”",
+"Video is ideal for reaching the economic buyer you can't meet. Make it easy to forward.",
+["Automated Follow-Up","Summary"]);
+
+C("Social Media Proof",G8,"S","DM",
+"Use public posts, LinkedIn testimonials and community activity.",
+"Buyers who research online before they talk to sales.",
+"The posts are staged or paid without disclosure.",
+["Collect authentic public posts.","Share the ones relevant to the buyer's role.","Invite them into your user community."],
+"“A few ops leads posted about their rollout on LinkedIn last month; here's one from a firm your size. We also have a Slack community of 3,000 admins. You're welcome to join and ask them directly before you decide.”",
+"An open community where prospects can ask customers anything is a strong closer. It signals confidence.",
+["User Review","Referral"]);
+
+C("Interactive",G8,"S","MT",
+"Let the buyer explore with an ROI calculator, interactive demo or sandbox.",
+"Self-serve buyers and technical evaluators.",
+"The tool's defaults produce misleading results.",
+["Offer the tool.","Go through it together the first time.","Discuss the result and agree a next step."],
+"“Let's put your numbers into the ROI calculator together: team size, hours on reporting, average hourly cost. … It's showing about $40,000 a year. Does that match your gut feeling?”",
+"When the buyer types the numbers, they own the result.",
+["ROI","Visualisation"]);
+
+C("Data-Driven Personalization",G8,"K","TR",
+"Tailor the pitch with data the buyer knowingly shares, such as product usage.",
+"Product-led growth: free users hitting limits, teams growing in the product.",
+"It feels creepy, for example mentioning someone's personal browsing.",
+["Use data the buyer would expect you to have, like product usage.","Mention it helpfully.","Make a relevant offer."],
+"“I noticed your workspace hit the five-project limit on the free plan this week, and eight people on your team are active. That usually means it's time for the Team plan. Want me to unlock a 14-day upgrade trial so nothing gets blocked?”",
+"Ask yourself: would they be surprised I know this? If yes, don't mention it.",
+["Automated Follow-Up","Upsell"]);
+
+C("Gamification",G8,"S","T",
+"Make progress visible with onboarding checklists and milestones.",
+"Trials and onboarding.",
+"It relies on manipulative streaks or fake progress bars.",
+["Set a checklist: connect data, invite team, build the first report.","Celebrate progress as it happens.","Close when the checklist is complete."],
+"“You've completed four of the five setup steps, nice work. Once the team invite is done you'll see the full value. After that, shall we talk about moving to the paid plan?”",
+"Track checklist completion in your CRM. Accounts that finish onboarding steps convert far more often, so focus your time there.",
+["Free Trial","Milestone"]);
+
+C("Algorithmic",G8,"A","TR",
+"Use data-based recommendations, such as a plan recommender or lead scoring, and explain them.",
+"Recommending a plan from usage, or prioritising which deals to close using lead scores.",
+"The recommendation is a black box the buyer can't question.",
+["Explain how the recommendation was made.","Let the buyer adjust the inputs.","Close on the option that fits."],
+"“Based on your 35 active users and last month's API usage, our plan calculator recommends Business. The reasoning: you're about 20% over the Team API limit. If you expect usage to drop, Team still works. Which feels right?”",
+"Show your reasoning. A transparent recommendation feels like advice; a hidden one feels like an upsell.",
+["Data-Driven Personalization","Best Seller"]);
+
+/* ---------- BOLD & UNCONVENTIONAL ---------- */
+C("Silent",G9,"S","PN",
+"Ask for the decision, then stay quiet until the buyer speaks.",
+"Right after you state the price or ask for the deal.",
+"The connection is bad on a video call and silence could be a dropped line; check, then wait.",
+["Ask one clear closing question.","Stop talking and count in your head.","Respond to what they say, not to the silence."],
+"“The total is $24,000 for the year, including onboarding. Are you ready to move forward?”\n[Silence. Wait.]",
+"Many reps lose deals by talking after the ask, often by offering a discount nobody requested.",
+["Direct","Summary"]);
+
+C("Challenger",G9,"A","DM",
+"Teach the buyer something new about their business, tailor it, and take control of the next step.",
+"Status-quo buyers and complex sales.",
+"It comes across as arrogant, or the insight is really about your product.",
+["Share an insight that reframes their problem.","Tailor it to their situation.","Take control by proposing a clear next step."],
+"“Most teams think churn starts with the product. Across our customer base, the strongest early warning sign is slow first response in the first 30 days. Your average first response is 19 hours. I'd start there. Can we review your onboarding tickets next week?”",
+"The insight must be about their business. Bring something they didn't know.",
+["Provocative","Education"]);
+
+C("Reverse",G9,"K","PN",
+"Release pressure by making it fully acceptable not to buy.",
+"The buyer feels pushed or keeps giving polite non-answers.",
+"You use rejection as a trick.",
+["Say it's fine if this isn't a fit.","Ask where they really stand.","Respect the answer."],
+"“Honestly, it's completely fine if this isn't the right time or the right tool. I'd rather you tell me no now than feel stuck later. Where do you really stand?”",
+"Buyers can't relax while they're being sold to. Removing pressure often brings out the truth.",
+["Negative Reverse","Empowerment"]);
+
+C("Humorous",G9,"K","PN",
+"Use light humour to ease tension before the ask.",
+"Long negotiations, and buyers you've built rapport with.",
+"There's a serious concern on the table, or the humour may not land across cultures.",
+["Read the room.","Use a light, self-deprecating line.","Return to the decision."],
+"“I promise our contract is shorter than your phone's terms and conditions. Ten pages, and three of them are the signature page. Shall we go through it?”",
+"Self-deprecating humour is safe. Humour about the buyer or a competitor isn't.",
+["Direct","Trust-Based"]);
+
+C("Direct",G9,"S","PN",
+"Ask for the deal plainly.",
+"Clear buying signals, or a direct personality who values straight talk.",
+"You haven't qualified the deal yet.",
+["State your recommendation.","Ask plainly.","Wait for the answer."],
+"“I think we're a strong fit for what you need. Can we get the agreement signed this week?”",
+"Many deals don't close simply because nobody asked. If the signals are there, ask.",
+["Silent","Assumptive"]);
+
+C("No-Nonsense",G9,"S","PC",
+"Strip out jargon and steps so buying is simple.",
+"Busy executives and founders.",
+"Rarely a wrong time.",
+["Put the proposal on one page.","State the price and terms clearly.","Make signing a single click."],
+"“Here it is on one page: 30 seats, $1,200 a month, cancel with 30 days' notice, live in a week. The e-signature link is in the email. Anything unclear?”",
+"Every extra step in the buying process loses buyers. Count the clicks from “yes” to “signed” and cut them.",
+["Direct","First-Time Buyer"]);
+
+C("Contrarian",G9,"A","MP",
+"Suggest an unexpected path, such as starting smaller or skipping the expensive plan.",
+"The buyer expects a hard upsell.",
+"Rarely a wrong time, as long as your reasoning is genuine.",
+["Point out the obvious choice.","Suggest a reasoned alternative.","Explain why, then ask."],
+"“Most people in your position buy the Enterprise plan. I don't think you need it yet. Start with Pro for your 20 users, prove the value, and upgrade when you add the second region. Does that feel more comfortable?”",
+"Land small, then expand. A right-sized first deal often grows bigger than a large one that stalls.",
+["Consultative","Upsell"]);
+
+C("Provocative",G9,"A","D",
+"Ask a sharp question that exposes a costly assumption.",
+"Complacent buyers who don't see the risk in the status quo.",
+"It tips into rudeness.",
+["Identify the assumption.","Ask the question respectfully.","Pause and let them think."],
+"“If your top rep left tomorrow, how much of their pipeline knowledge would leave with them?”",
+"Ask with curiosity, not a smirk. The question does the work.",
+["Challenger","Socratic"]);
+
+C("Candid",G9,"S","MTP",
+"Name the limitations and trade-offs before the buyer finds them.",
+"Technical evaluations and head-to-head comparisons.",
+"Rarely a wrong time.",
+["Name the gap.","Explain the workaround or what's on the roadmap.","Ask whether it's a deal-breaker."],
+"“To be upfront: we don't have a native Android app yet. It's on the roadmap for Q3 but not guaranteed. The mobile web version covers most tasks. Is native Android a deal-breaker for your field team?”",
+"Never present roadmap dates as commitments. Say clearly what's planned and what's guaranteed.",
+["Trust-Based","User Review"]);
+
+C("Let’s Make History",G9,"A","P",
+"Rally the buyer around a bold shared goal, grounded in a realistic plan.",
+"Transformational deals and visionary founders.",
+"There's hype but no plan behind it.",
+["Name the ambition.","Show the plan to get there.","Invite them to take the first step."],
+"“You want to be the first firm in the region giving clients real-time project tracking. We can make that real by April: pilot with two clients in February, roll out in March. Shall we make it happen?”",
+"Big-vision closes need a small first step. Inspire with the goal, close on the pilot.",
+["Dream Outcome","Partnership"]);
+
+/* ---------- POST-CLOSE & FOLLOW-UP ---------- */
+C("Next Step",G10,"S","DMTPNCR",
+"End every meeting with a specific next action, an owner and a date.",
+"Every single call.",
+"Never.",
+["Summarise the meeting.","Propose the next step with a date.","Send the calendar invite before the call ends."],
+"“Next step: you send me the security questionnaire by Thursday, and we meet on the 15th at 2pm with your IT lead. I'll send the invite now. Sound right?”",
+"Deals rarely die from a “no”. They die from having no next step.",
+["Assumptive","Collaborative"]);
+
+C("Referral Ask",G10,"S","R",
+"Ask happy customers for introductions.",
+"After a win: a milestone, a great QBR, a thank-you email.",
+"You ask before you've delivered value.",
+["Wait for proof of value.","Ask for a specific type of person.","Make it easy by writing the intro for them."],
+"“I'm really glad the team got month-end down to three days. Is there anyone in your network, maybe another finance lead, dealing with the same mess? I'll write a short intro you can just forward.”",
+"Ask for a specific type of person. “Anyone?” gets “I'll think about it”; “another CFO at a growing agency?” gets names.",
+["Referral","Milestone"]);
+
+C("Upsell",G10,"K","R",
+"Offer more capacity or a higher tier when it improves their outcome.",
+"The customer is hitting limits, adding a team or taking on a new need.",
+"The upgrade doesn't serve a goal they've mentioned.",
+["Watch usage signals.","Tie the upgrade to a goal they've stated.","Offer it with a clear cost."],
+"“Your support team has grown from 8 to 15 agents since spring, and you're still routing tickets by hand. Pro's auto-routing would handle that for $15 more per agent. Want to try it free for two weeks?”",
+"Net revenue retention is where SaaS companies win. Time upsells to the customer's growth.",
+["Data-Driven Personalization","Bundle","Early-Bird"]);
+
+C("Renewal",G10,"K","R",
+"Review the value delivered before talking about renewal terms.",
+"90 to 60 days before the renewal date.",
+"You start 30 days out, when procurement surprises can't be handled.",
+["Prepare a value review: usage, outcomes, ROI.","Discuss next year's goals.","Propose a renewal shaped around those goals."],
+"“Before we talk renewal, here's the year: 1,200 hours saved, 94% weekly usage, and the audit passed with zero findings. For next year you mentioned expanding to Kampala. Let's shape the renewal around that.”",
+"Start renewal conversations 90 days out. At 30 days, surprises become your problem.",
+["Milestone","Long-Term Value","Upsell"]);
+
+C("Feedback",G10,"S","R",
+"Ask for honest feedback. It builds the relationship and surfaces expansion and churn risks early.",
+"After onboarding, mid-contract, and after a lost deal.",
+"You ask but never act on it.",
+["Ask specific questions.","Act on the answers visibly.","Report back on what changed."],
+"“You're 60 days in. On a scale of 1 to 10, how likely are you to recommend us, and what's the one thing that would make it a 10?”",
+"Ask lost deals too: “What made you choose the other option?” It's the best sales training you'll get.",
+["Thank You","Renewal"]);
+
+C("Thank You",G10,"S","C",
+"Thank the buyer after signing, with a recap of what happens next.",
+"Right after the signature.",
+"Never.",
+["Thank them sincerely and personally.","Recap what happens next and who's involved.","Introduce their onboarding or customer success contact."],
+"“Thank you for trusting us, Grace. Here's what happens next: on Monday you get your login, Wednesday is kickoff with Tom, your onboarding manager, and I'll check in at day 30. If anything feels off, call me directly.”",
+"The handoff from sales to customer success is where many customers feel abandoned. Stay visible for the first 30 days.",
+["Next Step","Handwritten Note"]);
+
+C("Handwritten Note",G10,"S","CR",
+"Send a short handwritten note at a meaningful moment.",
+"After a big deal, at go-live, or on a customer anniversary.",
+"You use it to sell.",
+["Keep it short and specific.","Mention something real from the journey.","Don't pitch anything."],
+"“Grace, congratulations on going live. I know the data migration meant some late nights; your team handled it brilliantly. Proud to be working with you. — Daniel”",
+"In a world of automated emails, a physical note gets kept on desks.",
+["Thank You","Loyalty"]);
+
+C("Milestone",G10,"S","TR",
+"Celebrate achievements in the account and use them to plan the next stage.",
+"100 days live, the 1,000th ticket, go-live, a goal reached.",
+"The milestone is meaningless to the customer.",
+["Track milestones that matter to them.","Celebrate with data.","Ask about the next goal."],
+"“Your team just closed its 1,000th ticket on the platform, with average resolution down to four hours. Nice work. What's next: getting that under two hours, or bringing the billing team on board?”",
+"Milestones are natural moments for expansion and referral asks.",
+["Upsell","Referral Ask","Gamification"]);
+
+C("Loyalty",G10,"K","R",
+"Reward long-term customers openly and fairly.",
+"Multi-year renewals and early adopters.",
+"“Loyalty” means lock-in through hidden traps.",
+["Recognise their tenure.","Offer a real benefit: a price lock, beta access, an advisory board seat.","Tie it to the renewal or expansion."],
+"“You've been with us since our first year. As a thank-you, we'd like to invite you to our customer advisory board and keep your current pricing locked for another two years if you renew on the three-year plan.”",
+"Make loyal customers feel like insiders. Status and roadmap input often matter more than a discount.",
+["Renewal","Early-Bird"]);
+
+C("Legacy",G10,"A","R",
+"Connect long-term use to the impact the buyer wants to leave behind.",
+"Executive sponsors and transformation projects.",
+"It sounds grandiose for a small, tactical tool.",
+["Ask what they want to be remembered for.","Link the platform to that impact.","Propose the next phase."],
+"“When you started, you said you wanted the finance team running on systems instead of heroics. Two years in, month-end runs itself. What would finish that story: bringing the subsidiaries onto the same platform?”",
+"Senior buyers think about their legacy. Help them tell the story of the change they led.",
+["Dream Outcome","Renewal"]);
+
+const STAGES=[["D","Discovery"],["M","Demo"],["T","Trial / POC"],["P","Proposal"],["N","Negotiation"],["C","Contract & IT"],["R","Renewal & growth"]];
+const STAGE=Object.fromEntries(STAGES);
+const LVL={S:"Starter",K:"Skilled",A:"Advanced"};
+const FAMS=[G1,G2,G3,G4,G5,G6,G7,G8,G9,G10];
+const SAYS=[
+ ["“We need to think about it.”","Usually a hidden concern. Surface it, then pin a date.",["Columbo","What Would It Take","Summary","When Would Be a Good Time"]],
+ ["“It's too expensive.”","Find out if it's the total or the timing, then re-anchor on value.",["Value Stack","ROI","Flexible Payment","Takeaway","Cost of Waiting"]],
+ ["“Can you do a discount?”","Never give without getting. Trade price for term, timing or proof.",["Sharp Angle","Discount","Barter","Takeaway"]],
+ ["“I need to run it by my boss / CFO.”","Arm your champion to sell in the room you're not in.",["ROI","Video","Case Study","Collaborative"]],
+ ["“Send me a proposal.”","Make the proposal a decision document, not a brochure.",["Summary","Needs-Based","Collaborative","Next Step"]],
+ ["“Spreadsheets work fine for us.”","Make the cost of the status quo visible.",["Challenger","Provocative","Ben Franklin","Socratic"]],
+ ["“Maybe next quarter.”","Price the delay, tie to their calendar, and book the date now.",["Cost of Waiting","Seasonal","Event-Based","When Would Be a Good Time"]],
+ ["“We're also looking at a competitor.”","Compare on total value and be honest about gaps.",["Long-Term Value","Candid","Case Study","Education"]],
+ ["“Security / IT needs to review it.”","Send the security pack before they ask and get the IT contact.",["Seal of Approval","Collaborative","Next Step","Objection-Based"]],
+ ["“My team won't adopt another tool.”","Lower the risk and show a fast first win.",["Feel-Felt-Found","Gratification","Money-Back Guarantee","Partnership"]],
+ ["Trial ending, buyer gone quiet","Remind them of the success criteria and make it easy to decide.",["Free Trial","Milestone","Video","Last Chance"]],
+ ["Ghosted after the demo","Take the pressure off and give them an easy way to reply.",["Negative Reverse","Reverse","Video","Automated Follow-Up"]]
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const byName=Object.fromEntries(CL.map(c=>[c.n,c]));
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const done=load("scp-done",{}), notes=load("scp-notes",{});
+let st={q:"",fam:"all",lvl:"all",stage:"all",view:"cards",say:0};
+try{const v=localStorage.getItem("scp-view");if(v==="book"||v==="cards")st.view=v}catch(e){}
+
+function stageChips(c){return `<span class="stg" aria-label="Deal stages">${STAGES.map(([k,l])=>`<span class="${c.st.includes(k)?"on":""}" title="${l}">${k}</span>`).join("")}</span>`}
+
+function filtered(){
+  const q=st.q.trim().toLowerCase();
+  return CL.filter(c=>(st.fam==="all"||c.g===st.fam)&&(st.lvl==="all"||c.lv===st.lvl)&&(st.stage==="all"||c.st.includes(st.stage))&&
+    (!q||[c.n,c.g,c.w,c.u,c.x,c.s,c.t,c.h.join(" ")].join(" ").toLowerCase().includes(q)));
+}
+
+function lesson(c,px){
+  const k=slug(c.n);
+  return `<div class="lesson">
+   <div class="meta"><span class="label">${esc(c.g)}</span><span class="lvl ${c.lv}">${LVL[c.lv]}</span>${stageChips(c)}</div>
+   <h2 ${px==="p"?'id="pTitle"':""}>${esc(c.n)} close</h2>
+   <p class="what">${esc(c.w)}</p>
+   <div class="split"><div class="box go"><div class="label">Use it when</div><p>${esc(c.u)}</p></div><div class="box no"><div class="label">Skip it when</div><p>${esc(c.x)}</p></div></div>
+   <div><div class="label">How to run it</div><ol class="steps">${c.h.map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></div>
+   <div><div class="label">Say it like this</div><div class="script"><button class="copy" data-copy="${esc(k)}">Copy</button><span class="script-text">${esc(c.s)}</span></div></div>
+   <div class="tip"><div class="label">Pro tip</div><p>${esc(c.t)}</p></div>
+   <div><div class="label">Pairs well with</div><div class="pairs">${c.p.filter(n=>byName[n]).map(n=>`<button class="pick" data-open="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>
+   <div class="notes"><div class="row"><label class="label" for="${px}-n-${k}">Your notes for your deals</label><span class="saved" id="${px}-s-${k}">${notes[k]?"Saved on this device":""}</span></div>
+     <textarea id="${px}-n-${k}" data-note="${esc(k)}" placeholder="Your own version of the script, a deal where you used it, what the buyer said…">${esc(notes[k]||"")}</textarea></div>
+   <label class="chk"><input type="checkbox" id="${px}-d-${k}" data-done="${esc(k)}" ${done[k]?"checked":""}> I've practised this close</label>
+  </div>`;
+}
+
+function render(){
+  const arr=filtered();
+  const parts=[];
+  if(st.stage!=="all")parts.push(STAGE[st.stage]);
+  $("#title").textContent=st.fam!=="all"?st.fam:(st.stage!=="all"?`Closes for ${STAGE[st.stage]}`:"All closes");
+  $("#shown").textContent=`${arr.length} of ${CL.length}`;
+  const out=$("#out");
+  if(!arr.length){out.innerHTML=`<div class="grid"><div class="empty"><h3>No close matches</h3><p>Try a shorter search or press Reset.</p></div></div>`}
+  else if(st.view==="cards"){
+    out.innerHTML=`<div class="grid">${arr.map(c=>`<button class="card" data-open="${esc(c.n)}">
+      <span class="top"><span class="label">${esc(c.g)}</span><span class="lvl ${c.lv}">${LVL[c.lv]}</span></span>
+      <h3>${esc(c.n)}</h3><p>${esc(c.w)}</p>
+      <span class="top">${stageChips(c)}${done[slug(c.n)]?'<span class="done-mark">✓ Practised</span>':""}</span></button>`).join("")}</div>`;
+  } else {
+    let html="",last="";
+    arr.forEach(c=>{
+      if(c.g!==last){last=c.g;const i=FAMS.indexOf(c.g)+1;html+=`<div class="chapter"><div class="label">Chapter ${i}</div><h2>${esc(c.g)}</h2></div>`}
+      html+=`<article>${lesson(c,"b")}</article>`;
+    });
+    out.innerHTML=`<div class="book">${html}</div>`;
+  }
+  document.querySelectorAll("#famList button").forEach(b=>b.classList.toggle("on",b.dataset.fam===st.fam));
+  document.querySelectorAll(".stage").forEach(b=>b.classList.toggle("on",b.dataset.stage===st.stage));
+  $("#vCards").classList.toggle("on",st.view==="cards");$("#vBook").classList.toggle("on",st.view==="book");
+  progress();
+}
+function progress(){const n=CL.filter(c=>done[slug(c.n)]).length;$("#pCount").textContent=`${n} / ${CL.length}`;$("#pBar").style.width=`${n/CL.length*100}%`}
+
+let lastFocus=null,current=null;
+function openLesson(name){
+  const c=byName[name];if(!c)return;current=c;
+  if($("#ov").hidden)lastFocus=document.activeElement;
+  const i=CL.indexOf(c);
+  $("#panel").innerHTML=`<div class="panel-top"><div class="navbtns"><button class="ghost" data-step="-1" ${i?"":"disabled"}>← Prev</button><button class="ghost" data-step="1" ${i<CL.length-1?"":"disabled"}>Next →</button></div><button class="x" id="xBtn" aria-label="Close">×</button></div>${lesson(c,"p")}`;
+  $("#ov").hidden=false;$("#panel").scrollTop=0;document.body.style.overflow="hidden";$("#xBtn").focus();
+}
+function closeLesson(){$("#ov").hidden=true;document.body.style.overflow="";current=null;render();if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+
+function renderSay(){
+  document.querySelectorAll(".say").forEach((b,i)=>b.classList.toggle("on",i===st.say));
+  const [q,why,picks]=SAYS[st.say];
+  $("#answer").innerHTML=`<div class="label">Reach for</div><div class="quote">${esc(q)}</div><p>${esc(why)}</p><div class="picks">${picks.map(n=>`<button class="pick" data-open="${esc(n)}">${esc(n)}</button>`).join("")}</div>`;
+}
+
+/* build static UI */
+$("#fCount").textContent=CL.length;
+$("#pipe").innerHTML=STAGES.map(([k,l])=>`<button class="stage" data-stage="${k}"><span class="label">${k}</span><strong>${l}</strong><small>${CL.filter(c=>c.st.includes(k)).length} closes</small></button>`).join("");
+$("#says").innerHTML=SAYS.map((s,i)=>`<button class="say" data-say="${i}">${esc(s[0])}</button>`).join("");
+FAMS.forEach(f=>$("#fam").insertAdjacentHTML("beforeend",`<option>${esc(f)}</option>`));
+$("#famList").innerHTML=`<button data-fam="all"><span>All closes</span><span>${CL.length}</span></button>`+FAMS.map(f=>`<button data-fam="${esc(f)}"><span>${esc(f)}</span><span>${CL.filter(c=>c.g===f).length}</span></button>`).join("");
+
+/* events */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-open],[data-stage],[data-say],[data-fam],[data-copy],[data-step]");
+  if(!t)return;
+  if(t.dataset.open){openLesson(t.dataset.open)}
+  else if(t.dataset.stage){st.stage=st.stage===t.dataset.stage?"all":t.dataset.stage;render()}
+  else if(t.dataset.say){st.say=+t.dataset.say;renderSay()}
+  else if(t.dataset.fam){st.fam=t.dataset.fam;$("#fam").value=st.fam;render()}
+  else if(t.dataset.step&&current){const i=CL.indexOf(current)+ +t.dataset.step;if(CL[i])openLesson(CL[i].n)}
+  else if(t.dataset.copy){
+    const txt=t.parentElement.querySelector(".script-text");
+    const ok=()=>{t.textContent="Copied";setTimeout(()=>t.textContent="Copy",1400)};
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(txt);const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent="Selected"};
+    try{navigator.clipboard.writeText(txt.textContent).then(ok,fallback)}catch(err){fallback()}
+  }
+});
+document.addEventListener("input",e=>{
+  const k=e.target.dataset&&e.target.dataset.note;if(!k)return;
+  notes[k]=e.target.value;if(!notes[k])delete notes[k];save("scp-notes",notes);
+  document.querySelectorAll(`[id$="-s-${k}"]`).forEach(s=>s.textContent=notes[k]?"Saved on this device":"");
+});
+document.addEventListener("change",e=>{
+  const k=e.target.dataset&&e.target.dataset.done;if(!k)return;
+  done[k]=e.target.checked;if(!done[k])delete done[k];save("scp-done",done);progress();
+  if(st.view==="cards"&&$("#ov").hidden)render();
+});
+$("#q").addEventListener("input",e=>{st.q=e.target.value;render()});
+$("#fam").addEventListener("change",e=>{st.fam=e.target.value;render()});
+$("#lvl").addEventListener("change",e=>{st.lvl=e.target.value;render()});
+$("#vCards").onclick=()=>{st.view="cards";try{localStorage.setItem("scp-view","cards")}catch(e){}render()};
+$("#vBook").onclick=()=>{st.view="book";try{localStorage.setItem("scp-view","book")}catch(e){}render()};
+$("#reset").onclick=()=>{st={...st,q:"",fam:"all",lvl:"all",stage:"all"};$("#q").value="";$("#fam").value="all";$("#lvl").value="all";render()};
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov"||e.target.id==="xBtn")closeLesson()});
+document.addEventListener("keydown",e=>{
+  if($("#ov").hidden)return;
+  if(e.key==="Escape")closeLesson();
+  if(e.target.tagName==="TEXTAREA")return;
+  if(e.key==="ArrowRight"&&current){const n=CL[CL.indexOf(current)+1];if(n)openLesson(n.n)}
+  if(e.key==="ArrowLeft"&&current){const n=CL[CL.indexOf(current)-1];if(n)openLesson(n.n)}
+});
+renderSay();render();
 </script>
-</body></html>
+
+</body>
+</html>
