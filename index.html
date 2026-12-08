@@ -160,6 +160,24 @@ select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;backgro
 .x{border:1px solid var(--line);background:var(--bg);border-radius:50%;width:36px;height:36px;font-size:20px;line-height:1}
 .navbtns{display:flex;gap:6px}
 
+/* track */
+.track{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
+.track p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:60ch}
+.track .seg button{padding:10px 16px}
+.product{margin-top:14px;border:1px solid var(--accent);border-radius:var(--r);background:var(--surface);padding:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.product h2{font-size:24px;margin-top:4px}
+.product p{margin:8px 0 0;color:var(--muted)}
+.product ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px}
+.prices{display:grid;gap:8px;align-content:start}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.price b{font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{display:block;color:var(--muted);font-size:12.5px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.links a{color:var(--accent);font-weight:600}
+.fin-tag{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.script .fin-tag{position:static}
+@media (max-width:900px){.product{grid-template-columns:1fr}}
+
 /* rules */
 .rules{border-top:1px solid var(--line);padding-block:36px 56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .rules h3{font-size:17px;margin:6px 0 4px}
@@ -200,7 +218,36 @@ select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;backgro
   </div>
 </header>
 
-<section class="wrap" aria-label="Filter by deal stage">
+<section class="wrap">
+  <div class="track">
+    <div><div class="label">Choose your track</div><p id="trackNote"></p></div>
+    <div class="seg" role="group" aria-label="Track"><button id="tGen">General SaaS</button><button id="tFin">Selling finance software</button></div>
+  </div>
+  <div class="product" id="product" hidden>
+    <div>
+      <div class="label">Example product in this track</div>
+      <h2>TRAVIS by Travis Guardian</h2>
+      <p>An offline personal-CFO app built in Kenya. It combines double-entry accounting with plain-language advice, for salaried professionals, families and chamas, side hustlers and small businesses from a mama mboga stall to a logistics company.</p>
+      <ul>
+        <li>Business and Personal modules in one app</li>
+        <li>M-Pesa, chama and side-hustle tracking</li>
+        <li>30/60/90-day cash-flow forecasting</li>
+        <li>Automatic P&amp;L and cash-flow reports, plus savings suggestions</li>
+        <li>Fully offline on Android, iOS, Windows and Mac: no cloud, no bank login, data stays on the device</li>
+      </ul>
+      <div class="links" style="margin-top:12px"><a href="https://trv.co.ke" target="_blank" rel="noopener">Open the app: trv.co.ke</a><span aria-hidden="true">·</span><a href="https://travisguardian.vercel.app" target="_blank" rel="noopener">Company site</a></div>
+    </div>
+    <div class="prices">
+      <div class="label">Pricing to quote</div>
+      <div class="price"><span>Free mode<small>Start here, upgrade when it proves itself</small></span><b>KES 0</b></div>
+      <div class="price"><span>Personal<small>Monthly, stop any time</small></span><b>KES 200<span class="label"> /mo</span></b></div>
+      <div class="price"><span>Business<small>Monthly, stop any time</small></span><b>KES 250<span class="label"> /mo</span></b></div>
+      <div class="price"><span>One-time licence<small>Optional. Set up manually by an admin, so connect the buyer with the admin to schedule it</small></span><b>KES 999</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Filter by deal stage" style="margin-top:28px">
   <div class="label" style="margin-bottom:8px">Where is your deal? Tap a stage</div>
   <div class="pipe-wrap"><div class="pipe" id="pipe"></div></div>
 </section>
@@ -1157,6 +1204,122 @@ C("Legacy",G10,"A","R",
 "“When you started, you said you wanted the finance team running on systems instead of heroics. Two years in, month-end runs itself. What would finish that story: bringing the subsidiaries onto the same platform?”",
 "Senior buyers think about their legacy. Help them tell the story of the change they led.",
 ["Dream Outcome","Renewal"]);
+/* ---------- FINANCE TRACK (example product: TRAVIS) ---------- */
+const FIN={
+"Assumptive":["A small-business owner has watched you record a day of M-Pesa sales in TRAVIS and said “this is what I need.”","“You've seen your M-Pesa sales land in the P&L automatically, and that's the report you've been building in a notebook. Let's get you set up now: is this for the shop, so the Business plan at KES 250 a month, or do you want your personal money in there too?”"],
+"Alternative":["Choosing between the monthly plan and the one-time licence.","“Two good ways to start: KES 250 a month for Business, which you can stop any time, or the one-time KES 999 licence, which pays for itself in four months and then it's yours. Which suits you better?”"],
+"Now-or-Never":["Only when you have a real, dated reason: a launch price ending, or the start of a month the buyer wants tracked from day one.","“If you want this month's figures in TRAVIS from the 1st, we should activate today. Starting mid-month means your first P&L is half empty. Shall I send your activation code now?”"],
+"Summary":["After a call where the buyer listed their money problems.","“So you want three things: see where M-Pesa money goes each month, track your chama contributions, and know if you'll be short before rent is due. TRAVIS does all three offline, and it's KES 200 a month for Personal. Have I missed anything? If not, let's activate it.”"],
+"Sharp Angle":["The buyer asks for something extra: a longer free period, help importing old records, or the one-time price.","Buyer: “Can you help me enter last month's records?”\nYou: “If I set up last month's records with you on a call, are you happy to start the Business plan today?”"],
+"Takeaway":["A business owner says KES 250 a month is too much.","“If budget is tight, the Personal plan is KES 200 and covers your own money, chama and side hustle. You'd lose the separate business P&L and cash-flow report for the shop, though. Would you rather keep it simple or keep the business view?”"],
+"Columbo":["The buyer says “let me think about it” after the demo.","“Sure, I'll send you the link. One last thing: is it the price, or is it trusting an app with your money details? Many people worry about the second one.”"],
+"Ben Franklin":["A careful buyer comparing TRAVIS with their notebook or Excel sheet.","“Let's be fair to the notebook: it's free and you know it well. On the other side: TRAVIS reads your M-Pesa activity, builds your P&L by itself, and warns you 30 days before a cash shortfall. For KES 200 a month, which side wins for you?”"],
+"Puppy Dog":["Anyone unsure. Free mode lets them use it with their own money first.","“Don't decide today. Start in free mode, record this week's M-Pesa and cash spending, and look at the report on Sunday. If it shows you something you didn't know, then upgrade.”"],
+"Porcupine":["Feature questions such as “Does it work with M-Pesa?” or “Does it need internet?”","Buyer: “Does it need internet?”\nYou: “No, it works fully offline. Is connectivity a problem where you run the business?”\nBuyer: “Yes, in the market it's bad.”\nYou: “Then it fits; you can record sales right at the stall.”"],
+"Trial":["During the demo, after showing the forecast or the P&L.","“If every Sunday you could see exactly how much the shop made this week, without counting receipts, would that change how you buy stock?”"],
+"Open-Ended":["Discovery with any personal or business buyer.","“Tell me about the last time money ran out before the month ended. What happened, and when did you notice?”"],
+"Negative Reverse":["A buyer who downloaded free mode weeks ago and went quiet.","“Maybe tracking every shilling isn't a priority right now, and that's okay. Should I stop following up, or is there something that stopped you using it?”"],
+"Socratic":["Buyers who think they already know where their money goes.","“How much did you spend on M-Pesa transaction fees last month?” … “And on airtime and data?” … “If you don't know those numbers, how sure are you about the bigger ones?”"],
+"Feel-Felt-Found":["“I don't want an app that has my financial information.”","“I understand. A lot of people feel that way after hearing about loan apps and data leaks. What they found with TRAVIS is that it's fully offline: no bank login, no cloud, the data stays on your phone or laptop.”"],
+"Objection-Based":["One clear concern remains, often privacy or price.","“So if the data staying on your own device settles the privacy question, is there anything else stopping you from starting the Personal plan today?”"],
+"What Would It Take":["A stalled business buyer.","“What would you need to see in the next week to feel sure TRAVIS is worth KES 250 a month for the business?”"],
+"If I Could, Would You":["The buyer wants a different payment option.","“If I can arrange the one-time KES 999 licence for you instead of the monthly plan, would you go ahead today?”"],
+"When Would Be a Good Time":["“After salary” or “next month.”","“Makes sense to start fresh after salary. Salary lands on the 28th? I'll message you on the 27th with the activation link so you track the whole month from day one.”"],
+"Does This Make Sense":["After explaining pricing.","“So it's KES 200 a month for Personal, or KES 999 once and you never pay again. If you'll use it for longer than five months, the one-time option is cheaper. How does that fit how you like to pay?”"],
+"Limited-Time Offer":["Only with a real, dated promotion approved by you.","“For this launch month, anyone who takes the one-time licence gets [real bonus, e.g. a setup call]. That ends on [date]. Want me to book yours?”"],
+"Exclusive Deal":["Chamas, SACCO groups or business associations.","“For chama groups, we can offer [real group terms] if five or more members join together. Would your treasurer like to bring it to the next meeting?”"],
+"Inventory Scarcity":["Real limits only, such as the number of one-time licences the admin can set up each day, or setup call slots.","“The one-time licence is activated manually by our admin, and there are [real number] setup slots this week. Want me to hold Thursday for you?”"],
+"Price Increase":["Only when a price change is real and announced.","“Pricing changes on [date]. If you activate before then, your current rate stays the same.”"],
+"Event-Based":["Month end, school fees season, KRA filing deadlines, the start of the financial year.","“School fees are due in January. If you start tracking now, TRAVIS's 30-day forecast will show you by mid-December whether you're on track or need to adjust.”"],
+"Competitor-Fear":["Business owners who see peers running cleaner books.","“Lenders and SACCOs increasingly ask for records before giving a loan. The businesses with a clean P&L ready get answers faster. Would having that ready help you next time?”"],
+"Seasonal":["December, January and school-fees seasons, when money pressure is highest.","“December spending sneaks up on everyone, and January is the hardest month. Starting now means you'll see exactly where the holiday money went, and plan January before it hits.”"],
+"First-Time Buyer":["Someone who has never paid for a finance app.","“Here's exactly what happens: you message us on WhatsApp, you get your activation code, and you open TRAVIS. Record today's spending and you'll see your first report tonight. Nothing is linked to your bank.”"],
+"Last Chance":["One honest reminder before a real offer ends.","“Hi Wanjiru, a quick reminder: the launch bonus ends tomorrow. If now isn't the right time, no problem, the monthly plan will still be there.”"],
+"Early-Bird":["New features or modules, offered to existing users first.","“We're adding [new feature] next month. Users who move to the one-time licence before then get it included at no extra cost.”"],
+"Empathy":["A stressed buyer: debt, a struggling business, family pressure.","“It sounds like you're carrying the family's finances and the shop at the same time, and you only find out there's a problem when the money's gone. Let's start with the forecast so you see trouble coming, not after.”"],
+"Success Story":["Use only real users who have agreed to be mentioned.","“A [real user: e.g. salon owner in Kasarani] started with TRAVIS in [month]. Within the first month she found [real result]. Would a view like that help you?” (Replace with a true story.)"],
+"Future-Pacing":["Personal users and small-business owners.","“Imagine it's the 25th of next month. Instead of guessing whether rent is covered, you open TRAVIS and the forecast already shows you'll be KES 4,000 short, so you adjust this week, not on the 30th. How does that feel?”"],
+"FOMO":["Business owners who want to grow or get a loan.","“The owners who keep proper records are the ones who can walk into a SACCO with a P&L. Without records, you're asking on trust. Do you want that option when the next opportunity comes?”"],
+"Pain–Agitation–Solution":["People who suspect money is leaking but haven't measured it.","“You said money disappears and you're not sure where. Small daily spends, fees and airtime add up to thousands a month, and you only notice at month end. TRAVIS sorts every transaction into categories so you see the leak in your first week.”"],
+"Dream Outcome":["Buyers with a clear goal: a plot, a car, growing the business, clearing debt.","“You want to buy a plot within two years. TRAVIS's savings view and forecast show how much you can safely set aside each month to get there. Shall we set that goal up now?”"],
+"Personal Story":["When you've lived the problem yourself.","“I started building TRAVIS because I kept getting to the 20th with no idea where my salary went. Does that sound familiar?” (Use only if true.)"],
+"Visualisation":["During a demo, using the buyer's own example numbers.","“Give me three things you spent on today. … There: food, fare and an M-Pesa transfer to your sister, already categorised. That's your real day, inside TRAVIS.”"],
+"Gratification":["Anyone who needs a quick win to believe it's worth it.","“Record just today's spending, which takes two minutes, and TRAVIS shows you a category breakdown immediately. You'll see your first insight before you put the phone down.”"],
+"Expert Recommendation":["Accountants, chama treasurers or business mentors who recommend it.","“[Accountant or mentor name] recommends TRAVIS to clients who need cleaner records before tax time. Would you like me to connect you with them?” (Use only with permission.)"],
+"Celebrity Endorsement":["Only if a known person publicly uses and endorses TRAVIS.","“[Known person] uses TRAVIS for their business and has talked about it publicly.” (If you don't have this yet, use Industry Leader or User Review instead.)"],
+"Data-Driven":["Use only your real user data, or the buyer's own numbers.","“Let's use your numbers: if you spend KES 150 a day on things you don't track, that's about KES 4,500 a month. TRAVIS Personal is KES 200. Finding even a tenth of that pays for it twice over.”"],
+"Case Study":["Business buyers, once you have documented users.","“Here's a one-page story of [real business], who used TRAVIS for three months: what they tracked, what they found, what changed.” (Build this from a real user.)"],
+"Media Mention":["Once TRAVIS has real press coverage or an award.","“TRAVIS was featured in [publication] for [reason].” (Leave out until it's true.)"],
+"Analyst Report":["Rarely relevant for a consumer finance app. Use public research about money habits instead.","“[Source] found that many Kenyan households don't track monthly spending. TRAVIS is built to fix exactly that.” (Cite a real source.)"],
+"User Review":["Buyers who check reviews before downloading.","“Have a look at what users say on [app store or page]. You'll also see one or two requests for features we're still adding. We read all of them.”"],
+"Best Seller":["Choosing a plan, once you know which one most users pick.","“Most business owners go for [the plan most users actually choose], because it [real reason]. Want to start there?”"],
+"Industry Leader":["Positioning TRAVIS clearly in its own niche.","“TRAVIS is built specifically for how Kenyans handle money: M-Pesa, chamas, side hustles, and areas with poor connectivity. Most finance apps were built for bank accounts and assume you're always online.”"],
+"Seal of Approval":["Privacy-conscious buyers. TRAVIS's strength here is its design, not a certificate.","“We don't ask you to trust our servers, because there aren't any holding your data. TRAVIS runs offline, with no bank login and no cloud, so your records never leave your device.”"],
+"Discount":["The buyer wants a lower price. The one-time licence is your best “discount”.","“The monthly plan doesn't come down, but if you pay once for the KES 999 licence, it costs less than five months of Personal and you never pay again. Want me to connect you with the admin to set it up?”"],
+"Bundle":["Business owners who also need to track personal money.","“Your business and personal money are mixed right now. TRAVIS has both modules in one app, so you can keep them separate and see both clearly.”"],
+"Freebie":["Something genuinely free to tip the decision, such as a setup call.","“If you start Business today, I'll do a 20-minute WhatsApp call with you to set up your categories and first week of records, free.”"],
+"Flexible Payment":["Buyers who can't pay KES 999 at once.","“If KES 999 at once is a lot this month, start with KES 250 monthly for Business. You can switch to the one-time licence whenever you're ready.”"],
+"Money-Back Guarantee":["Use only if you actually offer one. Otherwise, free mode plays the same role.","“You don't have to risk anything: start in free mode, and only pay when you've seen it work for your money.”"],
+"Value Stack":["The buyer thinks KES 250 is a lot for an app.","“For KES 250 a month, about KES 8 a day, you get M-Pesa and cash tracking, a business P&L, a cash-flow report, a 30/60/90-day forecast and savings suggestions, all offline. A bookkeeper would charge far more for just the P&L.”"],
+"Cost of Waiting":["“I'll start next month.”","“Every month without records is a month you can't look back on. If the business loses even KES 3,000 a month to untracked spending, waiting one month costs more than a whole year of TRAVIS Business.”"],
+"ROI":["Business owners who think in returns.","“Business costs KES 3,000 a year. If TRAVIS helps you find KES 500 a month in fees, stock waste or untracked spending, that's KES 6,000 back, double what you paid. Does that seem realistic for your business?”"],
+"Customization":["“My business is different.”","“TRAVIS lets you set your own categories: stock, transport, staff, rent, whatever you use. Let's set up the five you use most right now.”"],
+"Barter":["Early users willing to help you grow.","“If you're happy for us to share your story after three months, we'll [real offer, e.g. give you the one-time licence at a reduced rate].”"],
+"Consultative":["A buyer who isn't sure what they need.","“From what you've said, your main problem isn't recording; it's not knowing what's coming. So I'd focus on the 30-day forecast first. The Personal plan covers that; you don't need Business yet.”"],
+"Relationship":["Buyers you know personally, through your chama, church or community.","“You know me, and you know I wouldn't push you into something useless. I think TRAVIS will genuinely help with the shop. Want to start with free mode this week?”"],
+"Partnership":["Chamas, SACCOs and business groups.","“Here's the plan: we'll help each member set up TRAVIS, and your treasurer can see contribution records clearly. You bring the members, we'll support every one of them for the first month.”"],
+"Trust-Based":["Buyers wary of finance apps after bad experiences.","“Here's everything upfront: KES 200 or 250 a month, or KES 999 once. No hidden fees, no loans, no bank login, and your data stays on your device. What else would you like to know?”"],
+"Long-Term Value":["Choosing between monthly and the one-time licence.","“Over two years, Business monthly costs KES 6,000. The one-time licence is KES 999. If you plan to use it long term, the licence is the clear winner.”"],
+"Education":["Buyers who don't understand P&L or cash flow.","“A P&L simply tells you if the shop made money this month. Cash flow tells you if you'll have cash when you need it. Most businesses fail from cash flow, not losses. TRAVIS gives you both automatically. Want me to show you yours?”"],
+"Needs-Based":["Matching the plan to what the buyer actually said.","“You said you need M-Pesa tracking, chama records and a warning before you run short. Personal covers all three at KES 200. You don't need Business unless you start selling.”"],
+"Collaborative":["A buyer who wants to involve a spouse or business partner.","“Let's plan it together: you and your partner try free mode this week, we talk on Saturday about what you saw, and then decide on the plan. Does that work?”"],
+"Referral":["Leads referred by an existing user.","“Akinyi told me you've been having the same trouble tracking chama money she had. Want me to show you how she set hers up?”"],
+"Empowerment":["Buyers who want to decide on their own.","“You have everything: free mode, the prices, and my number. Try it your way. If it helps, upgrade; if not, no hard feelings.”"],
+"Demo":["Any first meeting.","“You told me your big three are M-Pesa tracking, knowing your real profit, and not running out of cash. Let me show you those three in TRAVIS, using today's numbers. Two minutes each.”"],
+"Free Trial":["Free mode users who haven't upgraded.","“You've been on free mode for two weeks. Let's look at what it's shown you. If the reports have been useful, the full version is KES 200 a month for Personal.”"],
+"Automated Follow-Up":["WhatsApp or SMS follow-ups after someone downloads free mode.","“Day 3: Hi Brian, quick tip: record your M-Pesa transactions every evening for one week and TRAVIS will show you your top three spending categories. Reply ‘upgrade’ when you're ready for the full version.”"],
+"Chatbot":["A WhatsApp auto-reply for common questions, handing over to a person for purchases.","“Hi, thanks for messaging TRAVIS! Reply 1 for pricing, 2 for how offline works, 3 to get your activation code, or 4 to talk to a person about the one-time licence.”"],
+"Video":["Short WhatsApp or TikTok videos showing the app in use.","“Here's a 60-second video: I record a day of mama mboga sales in TRAVIS and show the profit at the end. Have a look and tell me if your business works like that.”"],
+"Social Media Proof":["Buyers who found you on social media.","“Check the comments on our [platform] posts; you'll see real users asking questions and sharing results.” (Point only to genuine posts.)"],
+"Interactive":["Letting the buyer try it during the conversation.","“Here, take my phone. Record the last thing you bought with M-Pesa. … Now tap reports. That's your spending, live, offline.”"],
+"Data-Driven Personalization":["Free mode users whose usage shows they need more.","“You've recorded over 100 transactions this month and you're tracking a business. The Business plan gives you a proper P&L and cash-flow report for that. Want to upgrade?”"],
+"Gamification":["Getting new users to build the tracking habit.","“Challenge: record every transaction for seven days straight. On day eight, TRAVIS's report will show you something you didn't know about your money. Then decide.”"],
+"Algorithmic":["Using TRAVIS's forecast and savings suggestions to show value.","“TRAVIS's forecast is based on your own records. It's showing you'll be short around the 24th. Here's why: rent and school fees land in the same week. It's not guessing; it's your pattern.”"],
+"Silent":["After stating the price.","“It's KES 250 a month for Business, or KES 999 once. Which would you like?”\n[Wait.]"],
+"Challenger":["Buyers who say “I know where my money goes.”","“Most people think they lose money on big expenses. In reality, it's usually the small daily ones: fees, airtime, fare, snacks. Let's test it: track one week in TRAVIS and see if your guess was right.”"],
+"Reverse":["Pressured or suspicious buyers.","“Honestly, if a notebook works for you, keep it. TRAVIS is for people who want the forecast and reports done for them. Which one are you?”"],
+"Humorous":["Friendly conversations.","“Your M-Pesa statement knows more about your money than you do. TRAVIS just helps you catch up.”"],
+"Direct":["Buyers who've clearly seen value.","“You've seen it work. Shall I send you the activation code now?”"],
+"No-Nonsense":["Busy business owners.","“Price: KES 250 a month, or KES 999 once. Works offline. Data stays on your phone. Message us on WhatsApp for the code. That's it.”"],
+"Contrarian":["Buyers expecting a hard sell to the biggest option.","“Don't take the one-time licence yet. Do one month on the monthly plan, make sure you actually use it, then switch to the licence if you love it.”"],
+"Provocative":["Comfortable buyers.","“If someone asked you right now how much profit the business made last month, could you answer to the nearest thousand?”"],
+"Candid":["Technical or careful buyers.","“To be clear: TRAVIS doesn't connect to your bank, because that's how it keeps your data private. That means you record or import transactions yourself. If you want automatic bank syncing, we're not the right fit.”"],
+"Let’s Make History":["Chamas or business groups with big goals.","“Imagine your chama being the first in the area where every member knows their exact numbers. Clean records, no arguments about contributions. Let's start with five members this month.”"],
+"Next Step":["Every conversation.","“Next step: I'll send your activation code on WhatsApp now, and we'll check in on Friday to look at your first week's report together. Okay?”"],
+"Referral Ask":["Happy users after their first good month.","“I'm glad TRAVIS showed you where the extra KES 3,000 was going. Who else in your chama or family is always asking where their money went? I'll send them a free mode link from you.”"],
+"Upsell":["Personal users who start a side hustle or business.","“You've started tracking the side hustle in Personal. The Business plan, at just KES 50 more a month, gives it its own P&L and cash-flow report. Want to switch?”"],
+"Renewal":["Monthly users who might cancel.","“This month TRAVIS helped you spot the airtime spending and keep the rent covered. Want to keep going, or switch to the one-time licence so you never have to think about monthly payments again?”"],
+"Feedback":["After a user's first month.","“You've used TRAVIS for a month. What's the one thing that would make it more useful for you?”"],
+"Thank You":["Right after someone pays.","“Thank you for choosing TRAVIS, Mercy! Your activation code is on its way. Record today's spending tonight, and I'll check in on Friday to see how it's going.”"],
+"Handwritten Note":["Business users or groups who bought the one-time licence. A personal WhatsApp voice note works too.","“Brian, congratulations on your first full month of clean records for the shop. That's real discipline. Proud to have you with TRAVIS.”"],
+"Milestone":["One month of tracking, first positive cash flow, a savings goal reached.","“You've tracked every shilling for 30 days. Your report shows a KES 6,000 improvement on last month. What's the next goal, building an emergency fund?”"],
+"Loyalty":["Long-term monthly users.","“You've been with TRAVIS for six months. As a thank-you, [real loyalty benefit].”"],
+"Legacy":["Parents and family heads.","“You said you want your children to grow up understanding money better than you did. Keeping clear family records in TRAVIS, and showing them, is how that starts.”"]
+};
+const FIN_SAYS=[
+ ["“I don't trust apps with my money details.”","Lead with how it's built: offline, no bank login, data on the device.",["Seal of Approval","Feel-Felt-Found","Trust-Based","Candid"]],
+ ["“My M-Pesa statement is enough.”","A statement lists transactions; it doesn't tell you profit, patterns or what's coming.",["Challenger","Socratic","Education","Visualisation"]],
+ ["“I use a notebook / Excel.”","Compare fairly, then show what the notebook can't do: the forecast.",["Ben Franklin","Reverse","Gratification","Interactive"]],
+ ["“KES 250 a month is too much.”","Break it into a daily cost, compare to the leaks, offer the one-time licence.",["Value Stack","ROI","Discount","Takeaway"]],
+ ["“Monthly or one-time, which is better?”","Help them choose based on how long they'll use it.",["Alternative","Long-Term Value","Contrarian","Does This Make Sense"]],
+ ["“Let me start after salary.”","Agree, and lock the date with a WhatsApp reminder.",["When Would Be a Good Time","Event-Based","Cost of Waiting"]],
+ ["“I'll try the free version first.”","Great; give it a goal and a check-in date.",["Puppy Dog","Gamification","Free Trial","Next Step"]],
+ ["“Will it work without internet?”","Yes. Turn it into a strength for where they work.",["Porcupine","Industry Leader","Direct"]],
+ ["“I need to ask my spouse / partner.”","Include them: plan a joint try-out.",["Collaborative","Summary","Video"]],
+ ["Chama treasurer interested","Sell to the group, support every member.",["Partnership","Exclusive Deal","Let’s Make History"]],
+ ["Free mode user gone quiet","Low-pressure check-in that shows what they're missing.",["Negative Reverse","Automated Follow-Up","Data-Driven Personalization"]],
+ ["Monthly user thinking of cancelling","Review the value delivered, then offer the one-time switch.",["Renewal","Milestone","Feedback"]]
+];
 
 const STAGES=[["D","Discovery"],["M","Demo"],["T","Trial / POC"],["P","Proposal"],["N","Negotiation"],["C","Contract & IT"],["R","Renewal & growth"]];
 const STAGE=Object.fromEntries(STAGES);
@@ -1184,7 +1347,12 @@ const byName=Object.fromEntries(CL.map(c=>[c.n,c]));
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const done=load("scp-done",{}), notes=load("scp-notes",{});
-let st={q:"",fam:"all",lvl:"all",stage:"all",view:"cards",say:0};
+let st={q:"",fam:"all",lvl:"all",stage:"all",view:"cards",say:0,track:"gen"};
+try{const t=localStorage.getItem("scp-track");if(t==="fin"||t==="gen")st.track=t}catch(e){}
+const fin=()=>st.track==="fin";
+const U=c=>fin()&&FIN[c.n]?FIN[c.n][0]:c.u;
+const S=c=>fin()&&FIN[c.n]?FIN[c.n][1]:c.s;
+const SAYL=()=>fin()?FIN_SAYS:SAYS;
 try{const v=localStorage.getItem("scp-view");if(v==="book"||v==="cards")st.view=v}catch(e){}
 
 function stageChips(c){return `<span class="stg" aria-label="Deal stages">${STAGES.map(([k,l])=>`<span class="${c.st.includes(k)?"on":""}" title="${l}">${k}</span>`).join("")}</span>`}
@@ -1192,7 +1360,7 @@ function stageChips(c){return `<span class="stg" aria-label="Deal stages">${STAG
 function filtered(){
   const q=st.q.trim().toLowerCase();
   return CL.filter(c=>(st.fam==="all"||c.g===st.fam)&&(st.lvl==="all"||c.lv===st.lvl)&&(st.stage==="all"||c.st.includes(st.stage))&&
-    (!q||[c.n,c.g,c.w,c.u,c.x,c.s,c.t,c.h.join(" ")].join(" ").toLowerCase().includes(q)));
+    (!q||[c.n,c.g,c.w,U(c),c.x,S(c),c.t,c.h.join(" ")].join(" ").toLowerCase().includes(q)));
 }
 
 function lesson(c,px){
@@ -1201,9 +1369,9 @@ function lesson(c,px){
    <div class="meta"><span class="label">${esc(c.g)}</span><span class="lvl ${c.lv}">${LVL[c.lv]}</span>${stageChips(c)}</div>
    <h2 ${px==="p"?'id="pTitle"':""}>${esc(c.n)} close</h2>
    <p class="what">${esc(c.w)}</p>
-   <div class="split"><div class="box go"><div class="label">Use it when</div><p>${esc(c.u)}</p></div><div class="box no"><div class="label">Skip it when</div><p>${esc(c.x)}</p></div></div>
+   <div class="split"><div class="box go"><div class="label">Use it when</div><p>${esc(U(c))}</p></div><div class="box no"><div class="label">Skip it when</div><p>${esc(c.x)}</p></div></div>
    <div><div class="label">How to run it</div><ol class="steps">${c.h.map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></div>
-   <div><div class="label">Say it like this</div><div class="script"><button class="copy" data-copy="${esc(k)}">Copy</button><span class="script-text">${esc(c.s)}</span></div></div>
+   <div><div class="label">Say it like this${fin()?'<span class="fin-tag">Finance · TRAVIS</span>':""}</div><div class="script"><button class="copy" data-copy="${esc(k)}">Copy</button><span class="script-text">${esc(S(c))}</span></div></div>
    <div class="tip"><div class="label">Pro tip</div><p>${esc(c.t)}</p></div>
    <div><div class="label">Pairs well with</div><div class="pairs">${c.p.filter(n=>byName[n]).map(n=>`<button class="pick" data-open="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>
    <div class="notes"><div class="row"><label class="label" for="${px}-n-${k}">Your notes for your deals</label><span class="saved" id="${px}-s-${k}">${notes[k]?"Saved on this device":""}</span></div>
@@ -1252,14 +1420,14 @@ function closeLesson(){$("#ov").hidden=true;document.body.style.overflow="";curr
 
 function renderSay(){
   document.querySelectorAll(".say").forEach((b,i)=>b.classList.toggle("on",i===st.say));
-  const [q,why,picks]=SAYS[st.say];
+  const L=SAYL();if(st.say>=L.length)st.say=0;const [q,why,picks]=L[st.say];
   $("#answer").innerHTML=`<div class="label">Reach for</div><div class="quote">${esc(q)}</div><p>${esc(why)}</p><div class="picks">${picks.map(n=>`<button class="pick" data-open="${esc(n)}">${esc(n)}</button>`).join("")}</div>`;
 }
 
 /* build static UI */
 $("#fCount").textContent=CL.length;
 $("#pipe").innerHTML=STAGES.map(([k,l])=>`<button class="stage" data-stage="${k}"><span class="label">${k}</span><strong>${l}</strong><small>${CL.filter(c=>c.st.includes(k)).length} closes</small></button>`).join("");
-$("#says").innerHTML=SAYS.map((s,i)=>`<button class="say" data-say="${i}">${esc(s[0])}</button>`).join("");
+function buildSays(){$("#says").innerHTML=SAYL().map((s,i)=>`<button class="say" data-say="${i}">${esc(s[0])}</button>`).join("")}
 FAMS.forEach(f=>$("#fam").insertAdjacentHTML("beforeend",`<option>${esc(f)}</option>`));
 $("#famList").innerHTML=`<button data-fam="all"><span>All closes</span><span>${CL.length}</span></button>`+FAMS.map(f=>`<button data-fam="${esc(f)}"><span>${esc(f)}</span><span>${CL.filter(c=>c.g===f).length}</span></button>`).join("");
 
@@ -1303,7 +1471,13 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowRight"&&current){const n=CL[CL.indexOf(current)+1];if(n)openLesson(n.n)}
   if(e.key==="ArrowLeft"&&current){const n=CL[CL.indexOf(current)-1];if(n)openLesson(n.n)}
 });
-renderSay();render();
+function setTrack(t){st.track=t;st.say=0;try{localStorage.setItem("scp-track",t)}catch(e){}
+  $("#tGen").classList.toggle("on",t==="gen");$("#tFin").classList.toggle("on",t==="fin");
+  $("#product").hidden=t!=="fin";
+  $("#trackNote").textContent=t==="fin"?"Scripts, situations and buyer objections rewritten for selling a finance app, using TRAVIS as the worked example. Steps and tips stay the same.":"Scripts and situations for selling any SaaS product. Switch to the finance track for money-app examples.";
+  buildSays();renderSay();render();if(current)openLesson(current.n)}
+$("#tGen").onclick=()=>setTrack("gen");$("#tFin").onclick=()=>setTrack("fin");
+setTrack(st.track);
 </script>
 
 </body>
