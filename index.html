@@ -3,11 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- PWA Manifest -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2d3a1f">
+
+<!-- iOS Safari -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CloserKE">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+<!-- Favicon.io Icons -->
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="shortcut icon" href="./favicon.ico">
 <title>The SaaS Closing Playbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<!-- Fonts used by the install popup -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500&display=swap">
 <style>
 /* Layout: pipeline strip of deal stages on top, a "buyer just said" finder, then a practice board (cards) or a read-through book, with a slide-in lesson panel. */
 :root{
@@ -200,6 +216,144 @@ select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;backgro
   .seg button{padding:10px 11px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* ============================================
+   CUSTOM INSTALL POPUP
+   ============================================ */
+
+.install-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 18, 8, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.install-popup-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.install-popup {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  max-width: 320px;
+  width: 85%;
+  padding: 28px 24px 32px;
+  text-align: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--gold-soft);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.install-popup-overlay.show .install-popup {
+  transform: scale(1);
+}
+
+.install-popup-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--moss);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--gold-soft);
+  font-family: var(--f-display);
+}
+
+.install-popup h3 {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--moss);
+  margin-bottom: 8px;
+}
+
+.install-popup p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.install-buttons {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+}
+
+.install-btn {
+  background: var(--sienna);
+  color: #fff;
+  border: none;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--f-body);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.install-btn:hover {
+  background: var(--sienna-soft);
+  transform: translateY(-1px);
+}
+
+.install-btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border-dark);
+  color: var(--muted);
+}
+
+.install-btn.secondary:hover {
+  border-color: var(--moss);
+  color: var(--moss);
+  background: transparent;
+}
+
+.install-note {
+  font-size: 10px;
+  color: var(--muted2);
+  margin-top: 16px;
+  font-family: var(--f-mono);
+}
+
+.install-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+}
+
+/* CloserKE tokens, scoped to the install popup so they don't clash with the playbook's own */
+#installPopup{
+  --moss:#2d3a1f;--sienna:#c4581a;--sienna-soft:#e07340;--gold-soft:#e8c456;--cream:#f8f4ec;
+  --muted:#7a7060;--muted2:#9a9080;--border-dark:rgba(45,58,31,0.3);
+  --f-display:'Syne',sans-serif;--f-body:'Instrument Sans',sans-serif;--f-mono:'Fira Code',monospace;
+  --radius:6px;--radius-lg:12px;
+}
 </style>
 </head>
 <body>
@@ -1505,5 +1659,74 @@ $("#tGen").onclick=()=>setTrack("gen");$("#tFin").onclick=()=>setTrack("fin");
 setTrack(st.track);
 </script>
 
+  <!-- Custom Install Popup -->
+<div id="installPopup" class="install-popup-overlay">
+  <button class="install-close" onclick="closeInstallPopup()">✕</button>
+  <div class="install-popup">
+    <div class="install-popup-icon">CK</div>
+    <h3>Install CloserKE</h3>
+    <p>Get the app on your home screen for fast access, offline training, and a better experience.</p>
+    <div class="install-buttons">
+      <button class="install-btn" id="installAppBtn">
+        📲 Install Now
+      </button>
+      <button class="install-btn secondary" onclick="closeInstallPopup()">
+        Maybe Later
+      </button>
+    </div>
+    <div class="install-note">
+      💡 Works offline • No data used after install
+    </div>
+  </div>
+</div>
+
+<script>
+/* Install lifecycle: capture the browser's install prompt, show the custom popup, handle install and dismissal */
+let deferredPrompt = null;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+function recentlyDismissed(){ try{ const t = +localStorage.getItem('installDismissedAt'); return t && Date.now() - t < 3*24*60*60*1000; }catch(e){ return false; } }
+function showInstallPopup(){
+  if (isStandalone() || recentlyDismissed()) return;
+  document.getElementById('installPopup').classList.add('show');
+}
+function closeInstallPopup(){
+  document.getElementById('installPopup').classList.remove('show');
+  try{ localStorage.setItem('installDismissedAt', Date.now()); }catch(e){}
+}
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(showInstallPopup, 3000);
+});
+document.getElementById('installAppBtn').addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('installPopup').classList.remove('show');
+    if (choice.outcome !== 'accepted') { try{ localStorage.setItem('installDismissedAt', Date.now()); }catch(e){} }
+  } else if (isIOS) {
+    document.querySelector('#installPopup .install-popup p').textContent = 'On iPhone or iPad: tap the Share button in Safari, then choose “Add to Home Screen”.';
+  }
+});
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  document.getElementById('installPopup').classList.remove('show');
+});
+/* iOS has no install prompt event, so offer the popup with instructions instead */
+if (isIOS && !isStandalone()) setTimeout(showInstallPopup, 3000);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('installPopup').classList.contains('show')) closeInstallPopup(); });
+</script>
+
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW failed:', err));
+  });
+}
+</script> 
 </body>
 </html>
