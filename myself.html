@@ -3,664 +3,306 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0e0e" />
-  <meta name="description" content="REBUILD MODE — a self-guided practice cockpit for turning avoidance into honest reps." />
-  <title>REBUILD MODE</title>
+  <meta name="theme-color" content="#111716" />
+  <meta name="description" content="REBUILD MODE is an offline-first guided practice machine for turning avoidance into honest reps." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111716'/%3E%3Cpath d='M14 36 30 18l6 12 14-8-16 26-6-12-14 8Z' fill='%23d5f36a'/%3E%3C/svg%3E" />
+  <title>REBUILD MODE — guided practice machine</title>
   <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg: #0b0e0e;
-  --panel: #121717;
-  --panel-2: #171e1e;
-  --panel-3: #1c2524;
-  --ink: #f2f4ef;
-  --muted: #98a39f;
-  --faint: #64706c;
-  --line: rgba(219, 236, 224, 0.12);
-  --acid: #d6fb54;
-  --acid-dim: #9fbd35;
-  --orange: #ff855e;
-  --blue: #8fc7ff;
-  --danger: #ff6b67;
-  --shadow: 0 18px 50px rgba(0,0,0,.25);
-  font-family: 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: var(--bg); }
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .28;
-  background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
-}
-button, input, textarea { font: inherit; }
-button { cursor: pointer; }
-button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
-
-.app-shell { max-width: 1440px; margin: 0 auto; padding: 24px 34px 64px; position: relative; }
-.topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 62px; }
-.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
-.brand-mark { width: 30px; height: 30px; position: relative; display: grid; place-items: center; }
-.brand-mark::before, .brand-mark::after { content: ''; position: absolute; background: var(--acid); }
-.brand-mark::before { width: 30px; height: 5px; transform: rotate(-42deg); }
-.brand-mark::after { width: 5px; height: 30px; transform: rotate(42deg); opacity: .6; }
-.brand-name { letter-spacing: .16em; font-size: 13px; font-weight: 700; }
-.topbar-right { display: flex; gap: 10px; align-items: center; }
-.kicker { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--faint); }
-.icon-btn, .ghost-btn, .primary-btn, .outline-btn { border: 1px solid var(--line); color: var(--ink); background: transparent; border-radius: 5px; transition: .2s ease; }
-.icon-btn { width: 38px; height: 38px; display: grid; place-items: center; }
-.icon-btn:hover, .ghost-btn:hover, .outline-btn:hover { border-color: rgba(214,251,84,.55); color: var(--acid); }
-
-.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(330px, .7fr); gap: 48px; margin-bottom: 58px; align-items: end; }
-.hero h1 { margin: 12px 0 18px; font-size: clamp(48px, 7vw, 100px); line-height: .9; letter-spacing: -.075em; max-width: 760px; }
-.hero h1 em { color: var(--acid); font-style: normal; }
-.hero-lede { max-width: 600px; color: var(--muted); font-size: 16px; line-height: 1.65; margin: 0; }
-.hero-note { border-left: 2px solid var(--acid); padding: 14px 0 14px 18px; align-self: end; }
-.hero-note p { font-size: 19px; line-height: 1.3; margin: 6px 0 0; letter-spacing: -.025em; }
-
-.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 32px; }
-.stat { padding: 18px 18px 16px 0; border-right: 1px solid var(--line); margin-right: 18px; }
-.stat:last-child { border-right: 0; margin-right: 0; }
-.stat-num { display: block; font-size: 30px; font-weight: 600; letter-spacing: -.06em; }
-.stat-label { display: block; color: var(--faint); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; margin-top: 3px; }
-
-.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 16px; }
-.section-head h2 { font-size: 22px; letter-spacing: -.04em; margin: 0; }
-.section-head .kicker { color: var(--acid-dim); }
-.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 20px; align-items: start; }
-.stack { display: grid; gap: 20px; }
-.card { background: rgba(18,23,23,.88); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 8px; padding: 22px; position: relative; overflow: hidden; }
-.card::after { content: ''; position: absolute; width: 160px; height: 160px; right: -110px; bottom: -110px; background: var(--acid); opacity: .025; border-radius: 50%; pointer-events: none; }
-.card.urgent { border-color: rgba(214,251,84,.28); }
-.card-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 18px; }
-.card h3 { margin: 3px 0 0; font-size: 20px; letter-spacing: -.04em; }
-.card p { color: var(--muted); line-height: 1.55; margin: 9px 0 0; }
-
-.mission-card { min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; }
-.mission-quote { font-size: clamp(25px, 3vw, 38px); line-height: 1.03; letter-spacing: -.06em; max-width: 640px; margin: 35px 0; }
-.mission-quote strong { color: var(--acid); font-weight: 600; }
-.mission-bottom { display: flex; justify-content: space-between; gap: 16px; align-items: end; }
-.mission-source { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--faint); letter-spacing: .05em; max-width: 240px; }
-.primary-btn { background: var(--acid); color: #10150d; border-color: var(--acid); padding: 12px 18px; font-weight: 700; }
-.primary-btn:hover { background: #edff9d; border-color: #edff9d; transform: translateY(-1px); }
-.outline-btn, .ghost-btn { padding: 11px 14px; font-size: 13px; }
-.ghost-btn { border-color: transparent; color: var(--muted); padding-left: 0; }
-.ghost-btn:hover { border-color: transparent; }
-
-.progress-wrap { margin-top: 18px; }
-.progress-meta { display: flex; justify-content: space-between; color: var(--faint); font-family: 'DM Mono', monospace; font-size: 10px; }
-.progress-track { height: 7px; background: var(--panel-3); border-radius: 10px; margin-top: 8px; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 10px; background: var(--acid); width: 0%; transition: width .35s ease; }
-
-.checkin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
-.range-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.range-row label { color: var(--muted); font-size: 13px; }
-.range-value { color: var(--acid); font-family: 'DM Mono', monospace; font-size: 11px; }
-input[type=range] { appearance: none; width: 100%; height: 3px; margin: 12px 0 2px; background: var(--panel-3); border-radius: 4px; }
-input[type=range]::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--acid); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--acid); }
-input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--acid); border: 2px solid var(--bg); }
-.checkin-footer { margin-top: 19px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.saved { color: var(--acid); font-family: 'DM Mono', monospace; font-size: 10px; opacity: 0; transition: opacity .2s; }
-.saved.show { opacity: 1; }
-.trend-line { color: var(--faint); font-family: 'DM Mono', monospace; font-size: 10px; margin-top: 6px; }
-
-.practice-tabs { display: flex; gap: 4px; margin-bottom: 18px; background: var(--panel-3); padding: 4px; border-radius: 5px; }
-.practice-tab { border: 0; background: transparent; color: var(--muted); padding: 9px 10px; border-radius: 3px; flex: 1; font-size: 11px; letter-spacing: .02em; }
-.practice-tab.active { color: var(--bg); background: var(--acid); font-weight: 700; }
-.practice-panel { min-height: 270px; display: flex; flex-direction: column; }
-.practice-panel h3 { font-size: 25px; margin-bottom: 6px; }
-.practice-panel p { margin-top: 0; }
-.timer-display { font-family: 'DM Mono', monospace; font-size: clamp(48px, 7vw, 70px); text-align: center; letter-spacing: -.09em; color: var(--acid); margin: 24px 0 17px; }
-.timer-actions { display: flex; justify-content: center; gap: 8px; }
-.practice-foot { border-top: 1px solid var(--line); margin-top: auto; padding-top: 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.practice-foot span { font-size: 11px; color: var(--faint); }
-.breath-visual { display: flex; align-items: center; gap: 20px; margin: 26px 0 20px; }
-.breath-orb { width: 90px; height: 90px; flex: 0 0 auto; border-radius: 50%; background: rgba(214,251,84,.12); border: 1px solid var(--acid); transform: scale(.62); transition: transform 3.5s ease-in-out, background .5s ease; box-shadow: 0 0 50px rgba(214,251,84,.08); }
-.breath-orb.expand { transform: scale(1); background: rgba(214,251,84,.25); }
-.breath-copy { font-family: 'DM Mono', monospace; color: var(--acid); font-size: 12px; line-height: 1.5; }
-.ground-status { display: flex; justify-content: space-between; color: var(--acid); font-family: 'DM Mono', monospace; font-size: 10px; margin: 17px 0 9px; }
-
-.task-row { display: flex; gap: 10px; }
-.text-input { flex: 1; min-width: 0; background: var(--panel-3); color: var(--ink); border: 1px solid var(--line); padding: 12px 13px; border-radius: 4px; }
-.text-input::placeholder, textarea::placeholder { color: var(--faint); }
-.quick-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-.quick-chip { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 99px; padding: 7px 10px; font-size: 11px; }
-.quick-chip:hover, .quick-chip.selected { color: var(--bg); background: var(--acid); border-color: var(--acid); }
-.task-picked { background: rgba(214,251,84,.09); border-left: 2px solid var(--acid); padding: 10px 12px; margin-top: 15px; color: var(--ink); font-size: 13px; display: none; }
-.task-picked.show { display: block; }
-.launch-panel { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 17px; }
-.launch-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.launch-clock { font-family: 'DM Mono', monospace; font-size: 27px; color: var(--acid); }
-
-.urge-card { background: var(--acid); color: #10150d; }
-.urge-card::after { background: #10150d; opacity: .08; }
-.urge-card .kicker, .urge-card p { color: rgba(16,21,13,.62); }
-.urge-card h3 { color: #10150d; }
-.urge-card .outline-btn { color: #10150d; border-color: rgba(16,21,13,.35); }
-.urge-card .outline-btn:hover { color: #10150d; border-color: #10150d; }
-.urge-progress { display: flex; gap: 5px; margin: 18px 0 15px; }
-.urge-dot { width: 23px; height: 4px; background: rgba(16,21,13,.18); border-radius: 4px; }
-.urge-dot.on { background: #10150d; }
-.urge-step-title { font-size: 24px; letter-spacing: -.05em; margin: 0; }
-.urge-step-copy { color: rgba(16,21,13,.7) !important; max-width: 440px; }
-.urge-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-
-.reality-list { display: grid; gap: 8px; }
-.reality-item { border: 1px solid var(--line); background: var(--panel-2); border-radius: 5px; overflow: hidden; }
-.reality-trigger { width: 100%; display: flex; justify-content: space-between; gap: 16px; text-align: left; background: transparent; color: var(--ink); border: 0; padding: 14px; font-size: 13px; }
-.reality-trigger span:last-child { color: var(--acid); transition: transform .2s; }
-.reality-answer { max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease; color: var(--muted); font-size: 13px; line-height: 1.55; padding: 0 14px; }
-.reality-item.open .reality-answer { max-height: 120px; padding: 0 14px 14px; }
-.reality-item.open .reality-trigger span:last-child { transform: rotate(45deg); }
-
-.log-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
-.log-btn { padding: 12px; border-radius: 4px; background: var(--panel-3); border: 1px solid var(--line); color: var(--muted); text-align: left; min-height: 72px; transition: .2s ease; }
-.log-btn:hover { border-color: rgba(214,251,84,.45); color: var(--ink); }
-.log-btn.done { border-color: var(--acid); background: rgba(214,251,84,.1); color: var(--acid); }
-.log-icon { display: block; font-family: 'DM Mono', monospace; font-size: 15px; margin-bottom: 8px; }
-.log-label { display: block; font-size: 11px; line-height: 1.25; }
-
-.quote-card { padding: 28px 22px; }
-.quote-card blockquote { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -.04em; max-width: 650px; }
-.quote-card cite { display: block; margin-top: 15px; color: var(--acid-dim); font-family: 'DM Mono', monospace; font-size: 10px; font-style: normal; text-transform: uppercase; letter-spacing: .1em; }
-
-.safety { border: 1px solid rgba(255,107,103,.28); background: rgba(255,107,103,.04); padding: 18px; border-radius: 6px; margin-top: 20px; }
-.safety h4 { margin: 0 0 7px; color: var(--orange); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-.safety p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-.footer { margin-top: 34px; display: flex; justify-content: space-between; gap: 20px; color: var(--faint); font-family: 'DM Mono', monospace; font-size: 10px; line-height: 1.5; }
-
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); background: var(--acid); color: #10150d; font-size: 13px; font-weight: 700; padding: 12px 16px; border-radius: 4px; opacity: 0; pointer-events: none; transition: .25s ease; z-index: 10; box-shadow: var(--shadow); }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-@media (max-width: 900px) {
-  .app-shell { padding: 20px 20px 50px; }
-  .hero { grid-template-columns: 1fr; gap: 26px; margin-bottom: 42px; }
-  .hero-note { max-width: 540px; }
-  .dashboard-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 620px) {
-  .app-shell { padding: 16px 14px 42px; }
-  .topbar { margin-bottom: 44px; }
-  .topbar-right .kicker { display: none; }
-  .hero h1 { font-size: clamp(48px, 16vw, 76px); }
-  .hero-lede { font-size: 14px; }
-  .stats-strip { grid-template-columns: repeat(2, 1fr); }
-  .stat { border-bottom: 1px solid var(--line); padding: 14px 10px 14px 0; margin-right: 10px; }
-  .stat:nth-child(2) { border-right: 0; margin-right: 0; }
-  .stat:nth-child(3), .stat:nth-child(4) { border-bottom: 0; }
-  .card { padding: 17px; }
-  .mission-quote { font-size: 31px; margin: 28px 0; }
-  .mission-bottom { align-items: flex-start; flex-direction: column; }
-  .checkin-grid { grid-template-columns: 1fr; gap: 13px; }
-  .checkin-footer { align-items: flex-start; flex-direction: column-reverse; }
-  .log-grid { grid-template-columns: repeat(2,1fr); }
-  .footer { flex-direction: column; gap: 8px; }
-  .task-row { flex-direction: column; }
-  .task-row .primary-btn { width: 100%; }
-}
+:root{--bg:#111716;--bg-deep:#0b0f0e;--panel:#17201e;--panel-raised:#1c2825;--panel-soft:#202f2b;--line:rgba(229,244,226,.12);--line-strong:rgba(229,244,226,.22);--ink:#eff5e9;--muted:#a9b8af;--faint:#6e8178;--lime:#d5f36a;--lime-soft:#b9d85c;--orange:#f2a477;--red:#fb7773;--blue:#a3d5ff;--shadow:0 22px 70px rgba(0,0,0,.28);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--bg)}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.27;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000 0%,transparent 72%)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.app-shell{max-width:1440px;margin:0 auto;padding:24px 42px 62px;position:relative}.topbar{height:42px;display:flex;justify-content:space-between;align-items:center;margin-bottom:72px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.brand-mark{position:relative;width:30px;height:30px;display:grid;place-items:center}.brand-mark:before,.brand-mark:after,.brand-mark i{content:"";position:absolute;display:block;background:var(--lime)}.brand-mark:before{width:30px;height:5px;transform:rotate(-42deg)}.brand-mark:after{width:5px;height:30px;transform:rotate(42deg);opacity:.54}.brand-mark i{width:8px;height:8px;transform:rotate(45deg);background:var(--bg)}.brand-name{font-size:12px;font-weight:800;letter-spacing:.18em}.topbar-actions{display:flex;align-items:center;gap:16px}.offline-pill,.live-tag,.tiny-label,.section-note,.eyebrow{font-size:10px;line-height:1.2;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--faint)}.offline-pill{display:flex;gap:8px;align-items:center;color:var(--lime-soft)}.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(213,243,106,.09)}.icon-button{width:38px;height:38px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink);font-size:18px}.icon-button:hover{border-color:var(--lime);color:var(--lime)}.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(315px,.55fr);gap:74px;align-items:end;margin-bottom:65px}.eyebrow{color:var(--faint)}.eyebrow.lime{color:var(--lime-soft)}.eyebrow.orange{color:var(--orange)}.hero h1{font-size:clamp(62px,9vw,140px);line-height:.84;letter-spacing:-.085em;max-width:850px;margin:16px 0 28px;font-weight:700}.hero h1 em{font-style:normal;color:var(--lime)}.hero-lede{max-width:650px;color:var(--muted);font-size:16px;line-height:1.65;margin:0}.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px}.button{border:1px solid var(--line-strong);border-radius:5px;padding:12px 16px;font-size:13px;font-weight:750;transition:transform .2s ease,background .2s ease,border-color .2s ease;color:var(--ink);background:transparent}.button:hover{transform:translateY(-1px);border-color:var(--lime)}.button-primary{background:var(--lime);border-color:var(--lime);color:#132015}.button-primary:hover{background:#e5ff95;border-color:#e5ff95}.button-secondary{background:transparent;color:var(--ink)}.button-secondary:hover{background:rgba(213,243,106,.08)}.text-link,.text-button{color:var(--lime);text-decoration:none;background:none;border:0;padding:0;font-size:12px;font-weight:700}.text-link:hover,.text-button:hover{text-decoration:underline;text-underline-offset:4px}.hero-card{border-left:2px solid var(--lime);padding:4px 0 5px 22px;min-height:148px;display:flex;flex-direction:column;justify-content:space-between}.hero-card-top,.hero-card-foot,.panel-top,.protocol-head,.protocol-footer,.section-heading,.guided-actions,.launch-box,.practice-foot,.ladder-intro,.ladder-session,.ladder-foot,.sound-actions{display:flex;justify-content:space-between;gap:16px;align-items:center}.rule-index{color:var(--lime);font-size:12px;font-weight:700}.hero-card p{font-size:23px;line-height:1.2;letter-spacing:-.04em;max-width:380px;margin:20px 0}.tiny-label{font-size:9px}.signal-word{text-transform:uppercase;color:var(--lime);font-size:10px;letter-spacing:.12em;font-weight:700}.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:72px}.stat{padding:20px 20px 18px 0;border-right:1px solid var(--line);margin-right:20px}.stat:last-child{border-right:0;margin-right:0}.stat-number{display:block;font-size:32px;letter-spacing:-.07em}.stat-label{display:block;color:var(--faint);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:5px}.section-block,.workspace{margin-bottom:74px}.section-heading{align-items:end;margin-bottom:18px}.section-heading h2{font-size:27px;line-height:1.05;letter-spacing:-.055em;margin:6px 0 0}.section-note{color:var(--lime-soft);font-size:10px}.today-grid{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:18px}.card{background:rgba(23,32,30,.9);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:8px;padding:25px;position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:220px;height:220px;right:-160px;bottom:-160px;background:var(--lime);opacity:.03;border-radius:50%;pointer-events:none}.protocol-card{min-height:500px;background:linear-gradient(135deg,rgba(29,42,38,.97),rgba(23,32,30,.93))}.protocol-head{align-items:flex-start}.protocol-head h3,.guided-panel h3,.task-card h3,.recommendation-card h3,.practice-card h3,.sound-card h3,.ladder-card h3,.evidence-card h3,.thought-card h3,.safety-card h3{margin:7px 0 0;font-size:25px;line-height:1.04;letter-spacing:-.05em}.protocol-orb{width:66px;height:66px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--lime) 0deg,rgba(213,243,106,.09) 0deg);position:relative;flex:0 0 auto}.protocol-orb:after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--panel)}.protocol-orb span{position:relative;z-index:1;font-size:11px;color:var(--lime);font-weight:700}.protocol-copy,.guided-panel>p,.task-card>p,.recommendation-card>p,.practice-pane>p,.sound-card>p,.ladder-intro p,.ladder-session p,.evidence-card>p,.thought-card>p,.safety-card p{color:var(--muted);line-height:1.55;font-size:13px}.protocol-copy{max-width:530px;margin:18px 0 22px}.protocol-steps{display:grid;gap:7px}.protocol-step{display:grid;grid-template-columns:42px 1fr auto;align-items:center;text-align:left;gap:13px;width:100%;border:1px solid transparent;background:rgba(255,255,255,.025);border-radius:5px;color:var(--ink);padding:13px 12px;transition:.2s ease}.protocol-step:hover,.protocol-step.active{background:rgba(213,243,106,.08);border-color:rgba(213,243,106,.25)}.step-number{color:var(--lime);font-size:11px;font-weight:700}.protocol-step strong{display:block;font-size:13px}.protocol-step small{display:block;color:var(--faint);font-size:11px;margin-top:3px}.step-status{color:var(--faint);font-size:9px;font-weight:700;letter-spacing:.12em}.protocol-step.active .step-status{color:var(--lime)}.protocol-footer{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;color:var(--faint);font-size:11px}.guided-panel{min-height:500px}.guided-panel>p{max-width:520px;margin:9px 0 24px}.live-tag{color:var(--lime);font-size:9px;padding:6px 8px;border:1px solid rgba(213,243,106,.26);border-radius:3px}.checkin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:21px 24px}.range-control{display:block}.range-control>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;color:var(--muted)}.range-control b{font-weight:600}.range-control output{font-size:11px;color:var(--lime);font-weight:700}.range-control input{appearance:none;width:100%;height:4px;display:block;margin:13px 0 1px;background:var(--panel-soft);border-radius:20px}.range-control input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--lime);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--lime)}.range-control input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--bg)}.safety-inline{display:flex;gap:10px;margin-top:21px;padding:12px;border:1px solid rgba(242,164,119,.28);background:rgba(242,164,119,.06);border-radius:5px}.safety-inline p{font-size:11px;line-height:1.45;color:var(--muted);margin:0}.safety-inline span{color:var(--orange)}.guided-actions{justify-content:flex-start;margin-top:28px}.saved-note{color:var(--lime);font-size:10px;letter-spacing:.12em;opacity:0;transition:.2s}.saved-note.show{opacity:1}.activation-grid,.practice-grid,.evidence-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,.7fr);gap:18px}.task-card,.recommendation-card{min-height:385px}.task-card>p{max-width:650px;margin:10px 0 21px}.task-input-row{display:flex;gap:8px}.text-input{min-width:0;flex:1;border:1px solid var(--line);border-radius:5px;padding:12px 13px;background:var(--panel-soft);color:var(--ink);font-size:13px}.text-input::placeholder{color:var(--faint)}.quick-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chip{border:1px solid var(--line);border-radius:99px;padding:7px 10px;background:transparent;color:var(--muted);font-size:11px}.chip:hover,.chip.selected{color:var(--bg);background:var(--lime);border-color:var(--lime)}.chosen-task{margin-top:17px;padding:11px 13px;border-left:2px solid var(--lime);background:rgba(213,243,106,.08);font-size:12px;color:var(--ink)}.launch-box{border-top:1px solid var(--line);margin-top:22px;padding-top:17px;align-items:end}.launch-box strong{display:block;color:var(--lime);font-variant-numeric:tabular-nums;font-size:30px;letter-spacing:-.08em;margin-top:4px}.button-row{display:flex;gap:8px;flex-wrap:wrap}.microcopy{font-size:11px!important;color:var(--faint)!important;margin-bottom:0!important}.recommendation-card{background:linear-gradient(145deg,rgba(39,55,48,.95),rgba(23,32,30,.95));display:flex;flex-direction:column}.recommendation-mark{font-size:52px;color:var(--lime);margin-top:30px;line-height:1}.recommendation-card h3{max-width:360px}.recommendation-card>p{max-width:380px}.recommendation-next{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr auto;gap:7px 16px}.recommendation-next .tiny-label{grid-column:1/-1}.recommendation-next strong{font-size:14px}.practice-section{position:relative}.practice-grid{grid-template-columns:minmax(0,1.1fr) minmax(300px,.6fr)}.practice-card{min-height:405px}.practice-tabs{display:flex;gap:5px;background:var(--panel-soft);padding:4px;border-radius:5px;margin-bottom:25px}.practice-tab{flex:1;border:0;background:transparent;border-radius:3px;padding:9px;color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:700}.practice-tab.active{background:var(--lime);color:var(--bg)}.practice-pane h3{font-size:31px}.practice-pane>p{max-width:570px}.practice-timer{font-variant-numeric:tabular-nums;text-align:center;font-size:76px;letter-spacing:-.1em;color:var(--lime);margin:25px 0 8px}.timer-track{height:5px;background:var(--panel-soft);border-radius:6px;overflow:hidden;margin-bottom:19px}.timer-track span{display:block;width:0;height:100%;background:var(--lime);transition:width .3s}.centered{justify-content:center}.practice-foot{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;color:var(--faint);font-size:11px}.breath-stage{display:flex;align-items:center;gap:22px;margin:25px 0}.breath-orb{width:92px;height:92px;border-radius:50%;border:1px solid var(--lime);background:rgba(213,243,106,.12);transform:scale(.65);transition:transform 2.5s ease-in-out,background .4s;box-shadow:0 0 55px rgba(213,243,106,.09);flex:0 0 auto}.breath-orb.expand{transform:scale(1);background:rgba(213,243,106,.28)}.breath-stage strong{display:block;font-size:18px;color:var(--lime)}.breath-stage small{display:block;margin-top:5px;color:var(--muted)}.ground-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:21px 0}.ground-item{min-height:93px;border:1px solid var(--line);border-radius:5px;background:var(--panel-soft);color:var(--muted);padding:10px;text-align:left}.ground-item b{display:block;color:var(--lime);font-size:18px;margin-bottom:10px}.ground-item span{font-size:10px;line-height:1.25}.ground-item.done{border-color:var(--lime);background:rgba(213,243,106,.09);color:var(--ink)}.sound-card{min-height:405px}.sound-presets{display:grid;gap:7px;margin:22px 0}.sound-preset{display:flex;gap:11px;align-items:center;border:1px solid var(--line);background:var(--panel-soft);border-radius:5px;color:var(--muted);text-align:left;padding:11px}.sound-preset:hover,.sound-preset.active{border-color:rgba(213,243,106,.5);color:var(--ink)}.sound-preset.active{background:rgba(213,243,106,.08)}.tone-icon{color:var(--lime);font-size:21px}.sound-preset b,.sound-preset small{display:block}.sound-preset b{font-size:12px}.sound-preset small{font-size:10px;color:var(--faint);margin-top:2px}.sound-controls{border-top:1px solid var(--line);padding-top:16px}.sound-actions{margin-top:16px}.sound-status{font-size:10px;color:var(--faint);letter-spacing:.12em}.sound-status.on{color:var(--lime)}.sound-note{display:flex;gap:9px;margin-top:22px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;line-height:1.45;color:var(--faint)}.sound-note>span:first-child{color:var(--lime)}.ladder-card{padding:28px 28px 21px}.ladder-intro{align-items:flex-start}.ladder-intro>div:first-child{max-width:700px}.ladder-intro p{margin-bottom:0}.ladder-badge{min-width:125px;text-align:right}.ladder-badge span{display:block;color:var(--lime);font-size:10px;letter-spacing:.12em;font-weight:700}.ladder-badge strong{display:block;font-size:28px;letter-spacing:-.06em;margin-top:5px}.ladder-track{display:flex;align-items:center;margin:37px 0 31px}.ladder-node{position:relative;width:86px;border:0;background:none;color:var(--faint);padding:0;text-align:center}.ladder-node span{display:grid;place-items:center;margin:0 auto 10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);font-size:10px}.ladder-node b,.ladder-node small{display:block}.ladder-node b{font-size:11px}.ladder-node small{font-size:9px;margin-top:4px;color:var(--faint)}.ladder-node.active,.ladder-node.unlocked{color:var(--ink)}.ladder-node.active span,.ladder-node.unlocked span{background:var(--lime);border-color:var(--lime);color:var(--bg)}.ladder-node.locked{opacity:.52}.ladder-line{height:1px;background:var(--line);flex:1}.ladder-session{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;align-items:end}.ladder-session h3{margin-top:7px}.ladder-session p{max-width:650px;margin-bottom:0}.lesson-actions{text-align:right}.lesson-duration{display:block;color:var(--lime);font-size:27px;letter-spacing:-.07em;margin-bottom:9px}.ladder-foot{padding-top:14px;color:var(--faint);font-size:11px}.evidence-card,.thought-card{min-height:300px}.evidence-list{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:20px}.evidence-item{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel-soft);border-radius:5px;color:var(--muted);padding:11px;text-align:left}.evidence-item span{font-size:10px;color:var(--lime)}.evidence-item b{font-size:11px}.evidence-item i{font-style:normal;font-size:16px;color:var(--faint)}.evidence-item.done{color:var(--lime);border-color:var(--lime);background:rgba(213,243,106,.09)}.thought-card{background:var(--lime);color:var(--bg)}.thought-card:after{background:var(--bg);opacity:.07}.thought-card .eyebrow,.thought-card .tiny-label{color:rgba(17,23,22,.6)}.thought-card h3{font-size:31px;max-width:540px}.thought-card>p{color:rgba(17,23,22,.72);font-size:14px;max-width:540px}.thought-card .button-secondary{color:var(--bg);border-color:rgba(17,23,22,.34);margin-top:17px}.thought-card .button-secondary:hover{border-color:var(--bg);background:rgba(17,23,22,.08)}.thought-progress{position:absolute;right:25px;bottom:25px;font-size:10px;letter-spacing:.12em}.safety-card{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:18px;border:1px solid rgba(242,164,119,.28);background:rgba(242,164,119,.055);border-radius:7px;padding:20px;margin-top:12px}.safety-icon{width:32px;height:32px;border:1px solid var(--orange);border-radius:50%;display:grid;place-items:center;color:var(--orange);font-weight:800}.safety-card h3{font-size:18px}.safety-card p{max-width:900px;margin:8px 0 0;font-size:12px}.safety-card>.text-link{white-space:nowrap;color:var(--orange)}.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:9px;letter-spacing:.14em;margin-top:29px}.data-dialog{width:min(480px,calc(100% - 30px));border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);padding:24px}.data-dialog::backdrop{background:rgba(5,8,7,.72);backdrop-filter:blur(5px)}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start}.dialog-head h2{font-size:29px;letter-spacing:-.06em;margin:7px 0 0}.data-dialog>p{font-size:13px;color:var(--muted);line-height:1.55}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 27px}.danger-button{border:0;border-top:1px solid var(--line);padding-top:17px;background:none;color:var(--red);font-size:11px}.toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,22px);opacity:0;pointer-events:none;background:var(--lime);color:var(--bg);border-radius:4px;padding:12px 16px;font-size:12px;font-weight:750;box-shadow:var(--shadow);transition:.25s ease}.toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}@media(max-width:1000px){.app-shell{padding:22px 24px 52px}.hero{gap:40px}.hero h1{font-size:clamp(58px,10vw,105px)}.today-grid,.activation-grid,.practice-grid,.evidence-grid{grid-template-columns:1fr}.recommendation-card{min-height:280px}.ground-grid{grid-template-columns:repeat(5,1fr)}}@media(max-width:650px){.app-shell{padding:16px 14px 40px}.topbar{margin-bottom:52px}.offline-pill{display:none}.hero{grid-template-columns:1fr;margin-bottom:50px}.hero h1{font-size:clamp(58px,18vw,86px)}.hero-lede{font-size:14px}.hero-card{min-height:130px}.stats-strip{grid-template-columns:repeat(2,1fr);margin-bottom:52px}.stat{padding:15px 10px 15px 0;margin-right:10px;border-bottom:1px solid var(--line)}.stat:nth-child(2n){border-right:0;margin-right:0}.stat:nth-child(n+3){border-bottom:0}.section-heading{align-items:flex-start;flex-direction:column;gap:8px}.section-heading h2{font-size:24px}.card{padding:18px}.protocol-card,.guided-panel{min-height:auto}.protocol-orb{width:57px;height:57px}.checkin-grid{grid-template-columns:1fr;gap:17px}.task-input-row{flex-direction:column}.task-input-row .button{width:100%}.launch-box{align-items:flex-start;flex-direction:column;gap:15px}.practice-timer{font-size:65px}.ground-grid{grid-template-columns:repeat(2,1fr)}.ground-item:last-child{grid-column:span 2}.ladder-card{padding:19px}.ladder-intro{align-items:flex-start;flex-direction:column;gap:16px}.ladder-badge{text-align:left}.ladder-track{margin:27px -4px 25px}.ladder-node{width:50px}.ladder-node b,.ladder-node small{font-size:8px}.ladder-node span{width:27px;height:27px}.ladder-session{align-items:flex-start;flex-direction:column;gap:18px}.lesson-actions{text-align:left}.evidence-list{grid-template-columns:1fr}.safety-card{grid-template-columns:34px 1fr}.safety-card>.text-link{grid-column:2}.footer{flex-direction:column;gap:7px}.dialog-actions .button{width:100%}}
 
   </style>
 </head>
 <body>
-  <main class="app-shell">
+  <div class="app-shell" id="top">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Rebuild Mode home">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
         <span class="brand-name">REBUILD MODE</span>
       </a>
-      <div class="topbar-right">
-        <span class="kicker">self-guided / no performance</span>
-        <button class="icon-btn" id="shuffleMission" aria-label="Change daily mission" title="Change mission">↻</button>
+      <div class="topbar-actions">
+        <span class="offline-pill"><span class="pulse-dot"></span> OFFLINE BY DESIGN</span>
+        <button class="icon-button" id="openData" aria-label="Open data controls" title="Data controls">↗</button>
       </div>
     </header>
 
-    <section class="hero" id="top">
-      <div>
-        <div class="kicker" id="dateKicker">Nairobi time / loading</div>
-        <h1>You are not<br><em>behind.</em><br>You are in reps.</h1>
-        <p class="hero-lede">A practice cockpit for the days your brain offers a thousand reasons to stay the same. No motivational theatre. No pretending the economy is easy. Just the next honest move, then another.</p>
-      </div>
-      <div class="hero-note">
-        <div class="kicker">Today's operating rule</div>
-        <p id="operatingRule">Do not wait for confidence. Make one move that confidence can follow.</p>
-      </div>
-    </section>
-
-    <section class="stats-strip" aria-label="Your progress">
-      <div class="stat"><span class="stat-num" id="streakStat">0</span><span class="stat-label">day streak</span></div>
-      <div class="stat"><span class="stat-num" id="repsStat">0</span><span class="stat-label">honest reps</span></div>
-      <div class="stat"><span class="stat-num" id="minutesStat">0</span><span class="stat-label">minutes reclaimed</span></div>
-      <div class="stat"><span class="stat-num" id="winsStat">0</span><span class="stat-label">recovery wins</span></div>
-    </section>
-
-    <div class="dashboard-grid">
-      <div class="stack">
-        <section class="card mission-card urgent" id="mission">
-          <div>
-            <div class="card-head"><div><div class="kicker">01 / daily mission</div><h3>Pick the move that makes tomorrow lighter.</h3></div><span class="kicker" id="missionDate">TODAY</span></div>
-            <div class="mission-quote" id="missionText">Your job is not to fix your whole life before lunch. Your job is to <strong>stop negotiating with the first five minutes.</strong></div>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow" id="dateKicker">TUESDAY · LOCAL TIME</p>
+          <h1 id="hero-title">Become easier<br>to <em>start.</em></h1>
+          <p class="hero-lede">A guided practice machine for the part of you that keeps protecting the present by postponing the future. No performance. No pretending. Just the next small move, taken with you.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="continueButton">Begin today’s protocol <span>→</span></button>
+            <a class="text-link" href="#meditation">Explore the meditation ladder</a>
           </div>
-          <div class="mission-bottom">
-            <div class="mission-source" id="missionSource">A smaller life is often built one avoided thing at a time.</div>
-            <button class="primary-btn" id="missionDone">Mark mission done</button>
+        </div>
+        <aside class="hero-card">
+          <div class="hero-card-top"><span class="eyebrow">OPERATING RULE</span><span class="rule-index">01</span></div>
+          <p id="operatingRule">Do not wait for confidence. Make one move that confidence can follow.</p>
+          <div class="hero-card-foot"><span class="tiny-label">TODAY’S SIGNAL</span><span class="signal-word" id="signalWord">unmeasured</span></div>
+        </aside>
+      </section>
+
+      <section class="stats-strip" aria-label="Your local progress">
+        <div class="stat"><span class="stat-number" id="streakStat">0</span><span class="stat-label">days in motion</span></div>
+        <div class="stat"><span class="stat-number" id="repsStat">0</span><span class="stat-label">honest reps</span></div>
+        <div class="stat"><span class="stat-number" id="minutesStat">0</span><span class="stat-label">minutes reclaimed</span></div>
+        <div class="stat"><span class="stat-number" id="winsStat">0</span><span class="stat-label">recovery wins</span></div>
+      </section>
+
+      <section class="workspace" id="today" aria-labelledby="today-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE MACHINE</p><h2 id="today-title">Today is a sequence, not a score.</h2></div>
+          <span class="section-note" id="protocolLabel">0 / 4 steps complete</span>
+        </div>
+        <div class="today-grid">
+          <div class="protocol-card card">
+            <div class="protocol-head"><div><span class="eyebrow lime">YOUR NEXT REP</span><h3 id="protocolTitle">Let’s find the honest starting point.</h3></div><div class="protocol-orb" id="protocolOrb"><span>0%</span></div></div>
+            <p class="protocol-copy" id="protocolCopy">First we take a neutral reading. Not a verdict—just enough signal to choose a practice that fits the nervous system you have today.</p>
+            <div class="protocol-steps" id="protocolSteps">
+              <button class="protocol-step active" data-step="checkin"><span class="step-number">01</span><span><strong>Read the room</strong><small>Check in without performing</small></span><span class="step-status">NOW</span></button>
+              <button class="protocol-step" data-step="task"><span class="step-number">02</span><span><strong>Shrink the move</strong><small>Choose a task your body can enter</small></span><span class="step-status">NEXT</span></button>
+              <button class="protocol-step" data-step="practice"><span class="step-number">03</span><span><strong>Train the state</strong><small>Use breath, ground, or sit</small></span><span class="step-status">LATER</span></button>
+              <button class="protocol-step" data-step="evidence"><span class="step-number">04</span><span><strong>Close the loop</strong><small>Leave evidence for tomorrow</small></span><span class="step-status">LATER</span></button>
+            </div>
+            <div class="protocol-footer"><span id="protocolFooter">You can do this in under 15 minutes.</span><button class="text-button" id="protocolReset">Reset today</button></div>
           </div>
-          <div class="progress-wrap"><div class="progress-meta"><span>today's rebuild</span><span id="dayProgressLabel">0 / 4 reps</span></div><div class="progress-track"><div class="progress-fill" id="dayProgress"></div></div></div>
-        </section>
 
-        <section class="card" id="checkin">
-          <div class="card-head"><div><div class="kicker">02 / honest check-in</div><h3>Report from the inside, not the performance.</h3><p>No shame score. This is data, not a verdict.</p></div></div>
-          <div class="checkin-grid">
-            <div class="range-item"><div class="range-row"><label for="mood">Mood</label><span class="range-value" id="moodValue">5 / 10</span></div><input id="mood" data-label="Mood" type="range" min="0" max="10" value="5" /></div>
-            <div class="range-item"><div class="range-row"><label for="anxiety">Anxiety</label><span class="range-value" id="anxietyValue">5 / 10</span></div><input id="anxiety" data-label="Anxiety" type="range" min="0" max="10" value="5" /></div>
-            <div class="range-item"><div class="range-row"><label for="craving">Craving / urge</label><span class="range-value" id="cravingValue">3 / 10</span></div><input id="craving" data-label="Craving" type="range" min="0" max="10" value="3" /></div>
-            <div class="range-item"><div class="range-row"><label for="energy">Energy</label><span class="range-value" id="energyValue">4 / 10</span></div><input id="energy" data-label="Energy" type="range" min="0" max="10" value="4" /></div>
-            <div class="range-item"><div class="range-row"><label for="sleep">Sleep quality</label><span class="range-value" id="sleepValue">4 / 10</span></div><input id="sleep" data-label="Sleep" type="range" min="0" max="10" value="4" /></div>
-            <div class="range-item"><div class="range-row"><label for="money">Money pressure</label><span class="range-value" id="moneyValue">8 / 10</span></div><input id="money" data-label="Money pressure" type="range" min="0" max="10" value="8" /></div>
-            <div class="range-item"><div class="range-row"><label for="avoidance">Avoidance</label><span class="range-value" id="avoidanceValue">7 / 10</span></div><input id="avoidance" data-label="Avoidance" type="range" min="0" max="10" value="7" /></div>
+          <div class="guided-panel card" id="guidedPanel">
+            <div class="panel-top"><span class="eyebrow" id="guidedEyebrow">STEP 01 / HONEST CHECK-IN</span><span class="live-tag">LOCAL</span></div>
+            <h3 id="guidedTitle">What is true right now?</h3>
+            <p id="guidedDescription">Slide the dials to describe your state. Higher is not always better; accurate is better.</p>
+            <div class="checkin-grid" id="checkinGrid">
+              <label class="range-control"><span><b>Mood</b><output id="moodValue">5</output></span><input id="mood" type="range" min="0" max="10" value="5" /></label>
+              <label class="range-control"><span><b>Energy</b><output id="energyValue">4</output></span><input id="energy" type="range" min="0" max="10" value="4" /></label>
+              <label class="range-control"><span><b>Anxiety</b><output id="anxietyValue">5</output></span><input id="anxiety" type="range" min="0" max="10" value="5" /></label>
+              <label class="range-control"><span><b>Avoidance</b><output id="avoidanceValue">7</output></span><input id="avoidance" type="range" min="0" max="10" value="7" /></label>
+              <label class="range-control"><span><b>Sleep quality</b><output id="sleepValue">4</output></span><input id="sleep" type="range" min="0" max="10" value="4" /></label>
+              <label class="range-control"><span><b>Urge / pressure</b><output id="cravingValue">3</output></span><input id="craving" type="range" min="0" max="10" value="3" /></label>
+            </div>
+            <div class="safety-inline" id="safetyInline" hidden><span>↳</span><p>Your signal looks heavy. This machine can stay with you for a minute, but it is not a crisis service. Consider contacting a trusted person or qualified professional now.</p></div>
+            <div class="guided-actions"><button class="button button-primary" id="saveCheckin">Save reading & continue <span>→</span></button><span class="saved-note" id="checkinSaved">SAVED LOCALLY</span></div>
           </div>
-          <div class="checkin-footer"><div><span class="saved" id="checkinSaved">CHECK-IN SAVED</span><div class="trend-line" id="trendLine">No previous check-in yet. Start the record.</div></div><button class="outline-btn" id="saveCheckin">Save today's data</button></div>
-        </section>
+        </div>
+      </section>
 
-        <section class="card" id="task">
-          <div class="card-head"><div><div class="kicker">03 / make it smaller</div><h3>Turn the mountain into a door handle.</h3><p>Choose a move so tiny your excuses feel embarrassed to object.</p></div></div>
-          <div class="task-row"><input class="text-input" id="taskInput" type="text" placeholder="e.g. open the doc and write the ugly first line" /><button class="primary-btn" id="chooseTask">Choose this rep</button></div>
-          <div class="quick-actions" id="quickActions"><button class="quick-chip">Send one honest message</button><button class="quick-chip">Open the document</button><button class="quick-chip">Walk outside for 5 minutes</button><button class="quick-chip">Put the substance / trigger out of reach</button></div>
-          <div class="task-picked" id="taskPicked"></div>
-          <div class="launch-panel"><div class="launch-row"><div><div class="kicker">the launch window</div><div class="launch-clock" id="launchClock">05:00</div></div><div class="timer-actions"><button class="outline-btn" id="launchStart">Start five</button><button class="ghost-btn" id="launchReset">Reset</button></div></div><p>Start the rep. You are allowed to stop when the timer ends. Stopping after starting is not failure; never starting was the old pattern.</p></div>
-        </section>
-
-        <section class="card urge-card" id="urge">
-          <div class="card-head"><div><div class="kicker">04 / when the urge arrives</div><h3>You do not have to win forever. Interrupt the next 10 minutes.</h3></div><span class="kicker">5 steps</span></div>
-          <div class="urge-progress" id="urgeProgress"><span class="urge-dot on"></span><span class="urge-dot"></span><span class="urge-dot"></span><span class="urge-dot"></span><span class="urge-dot"></span></div>
-          <h4 class="urge-step-title" id="urgeTitle">Name the wave.</h4><p class="urge-step-copy" id="urgeCopy">Say: “I am having an urge. An urge is a body event, not an instruction.” Rate it honestly. You are observing, not obeying.</p>
-          <div class="urge-controls"><button class="outline-btn" id="urgeNext">I did this — next step</button><button class="ghost-btn" id="urgeReset">Reset flow</button></div>
-        </section>
-      </div>
-
-      <div class="stack">
-        <section class="card" id="practice">
-          <div class="card-head"><div><div class="kicker">05 / practice console</div><h3>Do not just read about calm. Train it.</h3></div><span class="kicker" id="practiceStatus">READY</span></div>
-          <div class="practice-tabs" role="tablist"><button class="practice-tab active" data-practice="focus">FOCUS RESET</button><button class="practice-tab" data-practice="breath">BREATH</button><button class="practice-tab" data-practice="ground">GROUND</button></div>
-          <div class="practice-panel" id="focusPanel"><div class="kicker">A five-minute wall against avoidance</div><h3>Put the phone down. Begin badly.</h3><p>Pick one visible action. The timer is not here to make you productive; it is here to prove that starting is survivable.</p><div class="timer-display" id="focusClock">05:00</div><div class="timer-actions"><button class="primary-btn" id="focusStart">Start focus</button><button class="outline-btn" id="focusReset">Reset</button></div><div class="practice-foot"><span id="focusHint">The first minute is the rep.</span><span>+ 5 min on complete</span></div></div>
-          <div class="practice-panel" id="breathPanel" hidden><div class="kicker">Physiological sigh / 3 rounds</div><h3>Longer out than in.</h3><p>Two small inhales through the nose, then one long exhale. Let the exhale do the talking.</p><div class="breath-visual"><div class="breath-orb" id="breathOrb"></div><div class="breath-copy" id="breathCopy">Press start.<br>Nothing to perform.</div></div><div class="timer-actions"><button class="primary-btn" id="breathStart">Start 3 rounds</button><button class="outline-btn" id="breathPause">Pause</button><button class="outline-btn" id="breathReset">Reset</button></div><div class="practice-foot"><span id="breathRound">0 / 3 rounds</span><span>+ 1 practice on complete</span></div></div>
-          <div class="practice-panel" id="groundPanel" hidden><div class="kicker">5–4–3–2–1 orientation</div><h3>Come back to the room.</h3><p>Press start, then use your senses. Tap each line after you actually notice it. The room is allowed to be ordinary. Ordinary is safe enough for this minute.</p><div class="ground-status"><span id="groundStatus">READY</span><span id="groundHint">0 / 5 noticed</span></div><div class="log-grid" id="groundGrid"><button class="log-btn"><span class="log-icon">5</span><span class="log-label">things you can see</span></button><button class="log-btn"><span class="log-icon">4</span><span class="log-label">things you can feel</span></button><button class="log-btn"><span class="log-icon">3</span><span class="log-label">sounds you can hear</span></button><button class="log-btn"><span class="log-icon">2</span><span class="log-label">smells you notice</span></button><button class="log-btn"><span class="log-icon">1</span><span class="log-label">slow breath you choose</span></button></div><div class="timer-actions"><button class="primary-btn" id="groundStart">Start grounding</button><button class="outline-btn" id="groundPause">Pause</button><button class="outline-btn" id="groundReset">Reset</button></div><div class="practice-foot"><span>+ 1 practice on complete</span></div></div>
-        </section>
-
-        <section class="card" id="reality">
-          <div class="card-head"><div><div class="kicker">06 / answer the voice</div><h3>Your brain is protective. It is not always correct.</h3><p>Tap the thought. Get the counter-move. Then do one thing.</p></div></div>
-          <div class="reality-list">
-            <div class="reality-item"><button class="reality-trigger"><span>“I need to prepare a little more.”</span><span>＋</span></button><div class="reality-answer">Preparation has crossed into avoidance when it never produces contact with reality. Send the rough message. Feedback is the missing tutorial.</div></div>
-            <div class="reality-item"><button class="reality-trigger"><span>“Everyone will see that I am a fraud.”</span><span>＋</span></button><div class="reality-answer">Most people are busy starring in their own documentary. Your job is not to look impressive; it is to be useful and keep showing up.</div></div>
-            <div class="reality-item"><button class="reality-trigger"><span>“The economy is impossible, so why bother?”</span><span>＋</span></button><div class="reality-answer">The economy can be brutal and your next move can still matter. Blame it accurately, then use the next 15 minutes to become harder to trap.</div></div>
-            <div class="reality-item"><button class="reality-trigger"><span>“Everyone is buying cars and launching products except me.”</span><span>＋</span></button><div class="reality-answer">Their highlight reel is not a balance sheet for your life. Let them drive. You have one useful rep to make, and comparison cannot make it for you.</div></div>
-            <div class="reality-item"><button class="reality-trigger"><span>“I already messed up today.”</span><span>＋</span></button><div class="reality-answer">A bad morning is not a legally binding contract. Reset at the next breath. No dramatic comeback montage required.</div></div>
+      <section class="section-block" id="activation" aria-labelledby="activation-title">
+        <div class="section-heading"><div><p class="eyebrow">STEP 02 / ACTIVATION</p><h2 id="activation-title">Make the mountain enterable.</h2></div><span class="section-note">A smaller move is still a move.</span></div>
+        <div class="activation-grid">
+          <div class="card task-card">
+            <div class="panel-top"><span class="eyebrow lime">TASK SHRINKER</span><span class="tiny-label">5 MIN LAUNCH</span></div>
+            <h3>What is the smallest visible action?</h3>
+            <p>Not “fix my career.” Try “open the application and find the deadline.” The body trusts what it can see.</p>
+            <div class="task-input-row"><input id="taskInput" class="text-input" type="text" placeholder="e.g. open the doc and write one ugly line" /><button class="button button-primary" id="chooseTask">Choose</button></div>
+            <div class="quick-chips" id="quickChips"><button class="chip">Open the document</button><button class="chip">Send one honest message</button><button class="chip">Walk outside for 5 minutes</button><button class="chip">Put the trigger out of reach</button></div>
+            <div class="chosen-task" id="chosenTask" hidden></div>
+            <div class="launch-box"><div><span class="eyebrow">LAUNCH WINDOW</span><strong id="launchClock">05:00</strong></div><div class="button-row"><button class="button button-secondary" id="launchStart">Start five</button><button class="text-button" id="launchReset">Reset</button></div></div>
+            <p class="microcopy">You are allowed to stop when the timer ends. Starting is the rep.</p>
           </div>
-        </section>
+          <div class="card recommendation-card">
+            <div class="panel-top"><span class="eyebrow">ADAPTIVE READ</span><span class="tiny-label">LOCAL LOGIC</span></div>
+            <div class="recommendation-mark" id="recommendationMark">↘</div>
+            <h3 id="recommendationTitle">Start with the reading.</h3>
+            <p id="recommendationCopy">The machine will shape the next step after you save your check-in. No streak can tell you what you need today; your current state gets a vote.</p>
+            <div class="recommendation-next"><span class="tiny-label">NEXT BEST PRACTICE</span><strong id="recommendationPractice">Honest check-in</strong><button class="text-button" id="goToPractice">Open practice →</button></div>
+          </div>
+        </div>
+      </section>
 
-        <section class="card" id="log">
-          <div class="card-head"><div><div class="kicker">07 / log the evidence</div><h3>Track the reps, not the fantasy version of you.</h3><p>Tap what happened today. Small evidence compounds.</p></div></div>
-          <div class="log-grid" id="logGrid"><button class="log-btn" data-log="practice"><span class="log-icon">01</span><span class="log-label">I did a practice</span></button><button class="log-btn" data-log="action"><span class="log-icon">02</span><span class="log-label">I took the tiny action</span></button><button class="log-btn" data-log="urge"><span class="log-icon">03</span><span class="log-label">I interrupted an urge</span></button><button class="log-btn" data-log="exposure"><span class="log-icon">04</span><span class="log-label">I let myself be seen</span></button><button class="log-btn" data-log="money"><span class="log-icon">05</span><span class="log-label">I faced one money fact</span></button><button class="log-btn" data-log="sleep"><span class="log-icon">06</span><span class="log-label">I protected my sleep</span></button></div>
-        </section>
+      <section class="section-block practice-section" id="practice" aria-labelledby="practice-title">
+        <div class="section-heading"><div><p class="eyebrow">STEP 03 / TRAIN THE STATE</p><h2 id="practice-title">Practice is how the nervous system learns.</h2></div><span class="section-note">Choose one. Finish gently.</span></div>
+        <div class="practice-grid">
+          <div class="card practice-card">
+            <div class="practice-tabs" role="tablist">
+              <button class="practice-tab active" data-practice="sit" role="tab">SIT</button>
+              <button class="practice-tab" data-practice="breath" role="tab">BREATH</button>
+              <button class="practice-tab" data-practice="ground" role="tab">GROUND</button>
+            </div>
+            <div class="practice-pane" id="sitPane">
+              <span class="eyebrow lime">BEGINNER ATTENTION</span><h3>Stay for one minute.</h3><p>Feel the breath where it is easiest. When attention wanders, notice “thinking” and return. That return is the training.</p>
+              <div class="practice-timer" id="sitClock">01:00</div>
+              <div class="timer-track"><span id="sitProgress"></span></div>
+              <div class="button-row centered"><button class="button button-primary" id="sitStart">Start sit</button><button class="button button-secondary" id="sitReset">Reset</button></div>
+              <div class="practice-foot"><span id="sitHint">No special state required.</span><span>+ 1 session</span></div>
+            </div>
+            <div class="practice-pane" id="breathPane" hidden>
+              <span class="eyebrow lime">PHYSIOLOGICAL SIGH</span><h3>Longer out than in.</h3><p>Two small inhales through the nose, then one long exhale. Let the exhale do the talking. Three rounds is enough.</p>
+              <div class="breath-stage"><div class="breath-orb" id="breathOrb"></div><div><strong id="breathInstruction">Press start.</strong><small id="breathSubtext">Nothing to perform.</small></div></div>
+              <div class="button-row centered"><button class="button button-primary" id="breathStart">Start 3 rounds</button><button class="button button-secondary" id="breathReset">Reset</button></div>
+              <div class="practice-foot"><span id="breathRound">0 / 3 rounds</span><span>+ 1 session</span></div>
+            </div>
+            <div class="practice-pane" id="groundPane" hidden>
+              <span class="eyebrow lime">5–4–3–2–1 ORIENTATION</span><h3>Come back to the room.</h3><p>Use your senses, one category at a time. Tap a card after you actually notice it.</p>
+              <div class="ground-grid" id="groundGrid"><button class="ground-item"><b>5</b><span>things you can see</span></button><button class="ground-item"><b>4</b><span>things you can feel</span></button><button class="ground-item"><b>3</b><span>sounds you can hear</span></button><button class="ground-item"><b>2</b><span>smells you notice</span></button><button class="ground-item"><b>1</b><span>slow breath you choose</span></button></div>
+              <div class="button-row centered"><button class="button button-primary" id="groundStart">Start grounding</button><button class="button button-secondary" id="groundReset">Reset</button></div>
+              <div class="practice-foot"><span id="groundHint">0 / 5 noticed</span><span>+ 1 session</span></div>
+            </div>
+          </div>
+          <aside class="card sound-card">
+            <div class="panel-top"><span class="eyebrow">OPTIONAL SOUND BED</span><span class="tiny-label">NO CLAIMS / JUST SOUND</span></div>
+            <h3>Give attention a soft edge.</h3>
+            <p>These tones are locally generated with your device. They are not proven brain treatment, medical therapy, or a replacement for care. Use only if they feel comfortable.</p>
+            <div class="sound-presets" id="soundPresets"><button class="sound-preset active" data-tone="still"><span class="tone-icon">◌</span><span><b>Stillness</b><small>174 Hz / soft sine</small></span></button><button class="sound-preset" data-tone="focus"><span class="tone-icon">◒</span><span><b>Focus pulse</b><small>10 Hz modulation</small></span></button><button class="sound-preset" data-tone="low"><span class="tone-icon">◓</span><span><b>Low hum</b><small>40 Hz / grounding</small></span></button></div>
+            <div class="sound-controls"><label class="range-control"><span><b>Volume</b><output id="volumeValue">18%</output></span><input id="volumeRange" type="range" min="0" max="60" value="18" /></label><div class="sound-actions"><button class="button button-secondary" id="soundToggle">Play sound bed</button><span class="sound-status" id="soundStatus">OFF</span></div></div>
+            <div class="sound-note"><span>ⓘ</span><span>Stop if you feel dizzy, uncomfortable, or more activated. Silence is always a valid practice.</span></div>
+          </aside>
+        </div>
+      </section>
 
-        <section class="card quote-card"><blockquote id="quoteText">“You do not need to become a different person. You need to stop abandoning the person you keep saying you want to become.”</blockquote><cite id="quoteSource">Rebuild note / 001</cite></section>
-      </div>
-    </div>
+      <section class="section-block" id="meditation" aria-labelledby="meditation-title">
+        <div class="section-heading"><div><p class="eyebrow">THE LADDER</p><h2 id="meditation-title">Meditation, from “I can’t sit still” onward.</h2></div><span class="section-note" id="meditationProgressLabel">0 / 5 sessions</span></div>
+        <div class="ladder-card card">
+          <div class="ladder-intro"><div><span class="eyebrow lime">PROGRESSIVE CURRICULUM</span><h3>Do not chase advanced. Build capacity.</h3><p>Each level earns the next one through completed sessions, not identity or talent. If you miss a day, you do not go back to zero.</p></div><div class="ladder-badge"><span id="ladderLevel">LEVEL 01</span><strong id="ladderName">Arrive</strong></div></div>
+          <div class="ladder-track" id="ladderTrack">
+            <button class="ladder-node active" data-level="0"><span>01</span><b>Arrive</b><small>1 min · breath</small></button>
+            <span class="ladder-line"></span><button class="ladder-node" data-level="1"><span>02</span><b>Stay</b><small>3 min · return</small></button>
+            <span class="ladder-line"></span><button class="ladder-node" data-level="2"><span>03</span><b>Notice</b><small>5 min · body</small></button>
+            <span class="ladder-line"></span><button class="ladder-node" data-level="3"><span>04</span><b>Allow</b><small>10 min · open</small></button><span class="ladder-line"></span><button class="ladder-node" data-level="4"><span>05</span><b>Return</b><small>15 min · choose</small></button>
+          </div>
+          <div class="ladder-session"><div><span class="eyebrow">CURRENT LESSON</span><h3 id="lessonTitle">Arrive without fixing.</h3><p id="lessonCopy">Sit how you are. Feel one breath from beginning to end. Your only job is to notice when you leave and practice returning once.</p></div><div class="lesson-actions"><span class="lesson-duration" id="lessonDuration">01:00</span><button class="button button-primary" id="ladderStart">Begin lesson <span>→</span></button></div></div>
+          <div class="ladder-foot"><span id="lessonHint">Complete 1 session to unlock the next rung.</span><button class="text-button" id="ladderReset">Reset curriculum</button></div>
+        </div>
+      </section>
 
-    <section class="safety" id="safety"><h4>Important boundary</h4><p>REBUILD MODE is a self-guided support tool, not a psychiatrist, therapist, crisis service, or replacement for professional care. If substance use feels dangerous, anxiety is disrupting daily life, or you might hurt yourself or someone else, pause this app and contact a qualified mental-health professional, a trusted person nearby, or local emergency services. You deserve human support, not just an interface.</p></section>
-    <footer class="footer"><span>BUILT FOR THE NEXT HONEST MOVE.</span><span>LOCAL ONLY · YOUR DATA STAYS IN THIS BROWSER</span></footer>
-  </main>
+      <section class="section-block" id="evidence" aria-labelledby="evidence-title">
+        <div class="section-heading"><div><p class="eyebrow">STEP 04 / EVIDENCE</p><h2 id="evidence-title">Leave a breadcrumb for the person you are building.</h2></div><span class="section-note">Local history only.</span></div>
+        <div class="evidence-grid">
+          <div class="card evidence-card"><div class="panel-top"><span class="eyebrow lime">TODAY’S EVIDENCE</span><span class="tiny-label" id="evidenceCount">0 / 6</span></div><h3>What happened, not what you meant.</h3><p>Tap the things that became real today. No fake points—unmark anything that did not happen.</p><div class="evidence-list" id="evidenceList"><button class="evidence-item" data-evidence="practice"><span>01</span><b>I did a practice</b><i>○</i></button><button class="evidence-item" data-evidence="action"><span>02</span><b>I took the tiny action</b><i>○</i></button><button class="evidence-item" data-evidence="urge"><span>03</span><b>I interrupted an urge</b><i>○</i></button><button class="evidence-item" data-evidence="seen"><span>04</span><b>I let myself be seen</b><i>○</i></button><button class="evidence-item" data-evidence="money"><span>05</span><b>I faced one money fact</b><i>○</i></button><button class="evidence-item" data-evidence="sleep"><span>06</span><b>I protected my sleep</b><i>○</i></button></div></div>
+          <div class="card thought-card"><div class="panel-top"><span class="eyebrow">WHEN THE VOICE OBJECTS</span><span class="tiny-label">REFRAME → MOVE</span></div><h3 id="thoughtTitle">“I need to prepare a little more.”</h3><p id="thoughtCopy">Preparation has crossed into avoidance when it never produces contact with reality. Send the rough message. Feedback is the missing tutorial.</p><button class="button button-secondary" id="thoughtNext">Another thought ↗</button><div class="thought-progress" id="thoughtProgress">01 / 05</div></div>
+        </div>
+      </section>
+
+      <section class="safety-card" id="safety"><div class="safety-icon">!</div><div><p class="eyebrow orange">IMPORTANT BOUNDARY</p><h3>This machine can guide practice. It cannot be your clinician.</h3><p>REBUILD MODE is self-guided support—not psychiatry, therapy, diagnosis, or crisis care. If you may hurt yourself or someone else, substance use feels dangerous, or anxiety/depression is disrupting daily life, pause this app and contact emergency services, a qualified mental-health professional, or a trusted person nearby. Human support is not a failure of the system. It is part of the system.</p></div><a class="text-link" href="#top">Back to the next rep ↑</a></section>
+    </main>
+
+    <footer class="footer"><span>BUILT FOR THE NEXT HONEST MOVE.</span><span>LOCAL STORAGE · NO ACCOUNT · NO CLOUD SYNC</span><span id="footerVersion">v2.0 / offline core</span></footer>
+  </div>
+
+  <dialog class="data-dialog" id="dataDialog"><div class="dialog-head"><div><p class="eyebrow">YOUR DATA</p><h2>Portable by default.</h2></div><button class="icon-button" id="closeData" aria-label="Close">×</button></div><p>Your check-ins, sessions, and evidence live in this browser only. Export a backup if you want to move devices.</p><div class="dialog-actions"><button class="button button-primary" id="exportData">Export local backup</button><button class="button button-secondary" id="importDataButton">Import backup</button><input id="importData" type="file" accept="application/json" hidden /></div><button class="danger-button" id="clearData">Delete local data</button></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const STORAGE_KEY = 'rebuild-mode-v2';
+const today = new Intl.DateTimeFormat('en-CA', { year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
 
-const storageKey = 'rebuild-mode-v1';
-function getNairobiDate() {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Nairobi', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return `${values.year}-${values.month}-${values.day}`;
-}
-const todayKey = getNairobiDate();
 const defaultState = {
-  date: todayKey,
-  streak: 0,
-  lastCompletedDate: '',
-  reps: 0,
-  minutes: 0,
-  wins: 0,
-  missionDone: false,
-  checkin: { mood: 5, anxiety: 5, craving: 3, energy: 4, sleep: 4, money: 8, avoidance: 7 },
-  checkinHistory: {},
-  logs: {},
-  countedLogs: {},
-  winLogs: {},
-  selectedTask: '',
-  urgeStep: 0,
-  practiceDone: false,
-  quoteIndex: 0,
+  date: today, streak: 0, lastCompletedDate: '', reps: 0, minutes: 0, wins: 0,
+  protocol: { checkin:false, task:false, practice:false, evidence:false },
+  checkin: { mood:5, energy:4, anxiety:5, avoidance:7, sleep:4, craving:3 },
+  checkinHistory: {}, selectedTask:'', evidence:{}, sessions:0, completedMinutes:0,
+  level:0, lastPractice:'', thoughtIndex:0
 };
-let persistenceWarningShown = false;
 let state = loadState();
+let toastTimer;
+let activeProtocol = getActiveProtocol();
 
-function loadState() {
+function loadState(){
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (!saved || saved.date !== todayKey) {
-      return {
-        ...defaultState,
-        streak: saved?.streak || 0,
-        lastCompletedDate: saved?.lastCompletedDate || '',
-        reps: saved?.reps || 0,
-        minutes: saved?.minutes || 0,
-        wins: saved?.wins || 0,
-        checkinHistory: saved?.checkinHistory || {},
-      };
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(!saved || saved.date !== today){
+      return {...defaultState, streak:saved?.streak||0, lastCompletedDate:saved?.lastCompletedDate||'', reps:saved?.reps||0, minutes:saved?.minutes||0, wins:saved?.wins||0, sessions:saved?.sessions||0, completedMinutes:saved?.completedMinutes||0, level:saved?.level||0, checkinHistory:saved?.checkinHistory||{}};
     }
-    return {
-      ...defaultState,
-      ...saved,
-      checkin: { ...defaultState.checkin, ...(saved.checkin || {}) },
-      checkinHistory: saved.checkinHistory || {},
-      logs: saved.logs || {},
-      countedLogs: saved.countedLogs || {},
-      winLogs: saved.winLogs || {},
-    };
-  } catch (error) {
-    return { ...defaultState };
-  }
+    return {...defaultState,...saved,protocol:{...defaultState.protocol,...(saved.protocol||{})},checkin:{...defaultState.checkin,...(saved.checkin||{})},evidence:saved.evidence||{},checkinHistory:saved.checkinHistory||{}};
+  } catch(e){ return {...defaultState}; }
 }
-function saveState() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(state));
-  } catch (error) {
-    if (!persistenceWarningShown) {
-      persistenceWarningShown = true;
-      toast('Browser storage is unavailable. This session can still run, but may not persist.');
-    }
-  }
+function save(){ try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }catch(e){ toast('Local storage is unavailable for this session.'); } }
+function toast(message){ const el=$('#toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2400); }
+function formatDate(){ const d=new Intl.DateTimeFormat('en-KE',{weekday:'long',month:'short',day:'numeric'}).format(new Date()); $('#dateKicker').textContent=`${d.toUpperCase()} · LOCAL TIME`; }
+function getActiveProtocol(){ return Object.entries(state.protocol).find(([,done])=>!done)?.[0] || 'evidence'; }
+function dayDifference(a,b){ if(!a)return Infinity; return Math.round((new Date(`${b}T00:00:00Z`)-new Date(`${a}T00:00:00Z`))/86400000); }
+function renderStats(){ $('#streakStat').textContent=state.streak; $('#repsStat').textContent=state.reps; $('#minutesStat').textContent=state.minutes; $('#winsStat').textContent=state.wins; }
+function addRep(){ state.reps++; save(); renderStats(); }
+function completeProtocol(key){ if(state.protocol[key])return; state.protocol[key]=true; addRep(); if(key==='practice') {state.minutes += 1; state.wins++;} if(key==='task') state.wins++; if(key==='evidence') state.wins++; save(); renderAll(); }
+function renderProtocol(){
+  activeProtocol=getActiveProtocol();
+  const keys=Object.keys(state.protocol); const done=keys.filter(k=>state.protocol[k]).length; const pct=done/keys.length*100;
+  $('#protocolLabel').textContent=`${done} / 4 steps complete`; $('#protocolOrb').style.background=`conic-gradient(var(--lime) ${pct*3.6}deg,rgba(213,243,106,.09) 0deg)`; $('#protocolOrb span').textContent=`${Math.round(pct)}%`;
+  const copy={checkin:['Let’s find the honest starting point.','First we take a neutral reading. Not a verdict—just enough signal to choose a practice that fits the nervous system you have today.','You can do this in under 15 minutes.'],task:['Now make the move enterable.','You have a reading. Turn the biggest friction into one visible action, then give yourself a five-minute launch window.','The smallest honest move is enough.'],practice:['Train the state, not the fantasy.','Choose a practice that matches today’s signal. The point is not to feel amazing—it is to learn that you can return.','Finish gently. A short practice counts.'],evidence:['Leave a breadcrumb.','Close the loop by recording what actually happened. Evidence is how tomorrow’s brain learns that change is possible.','No fake points here.']};
+  const current=copy[activeProtocol]; $('#protocolTitle').textContent=current[0]; $('#protocolCopy').textContent=current[1]; $('#protocolFooter').textContent=current[2];
+  $$('.protocol-step').forEach(btn=>{const key=btn.dataset.step;btn.classList.toggle('active',key===activeProtocol);const status=btn.querySelector('.step-status');status.textContent=state.protocol[key]?'DONE':key===activeProtocol?'NOW':'LATER';});
 }
-function toast(message) {
-  const el = $('#toast');
-  if (!el) return;
-  el.textContent = message;
-  el.classList.add('show');
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => el.classList.remove('show'), 2400);
+function renderGuided(){
+  const c=state.checkin; Object.keys(c).forEach(key=>{const input=$(`#${key}`);const output=$(`#${key}Value`);if(input){input.value=c[key];output.textContent=c[key];}});
+  const distress=c.anxiety>=8 || c.craving>=8 || c.avoidance>=9; $('#safetyInline').hidden=!distress;
+  const label=distress?'heavy signal':c.energy<=3?'low battery':c.avoidance>=7?'protective mode':c.mood>=7?'open window':'steady enough'; $('#signalWord').textContent=label;
+  const recommendation=distress?['Lower the temperature.','Your signal is heavy. Start with grounding or contact a human before asking yourself to perform.','Grounding']:c.energy<=3?['Reduce the demand.','Low energy is not a moral failure. Use a tiny task and a longer exhale.','Breath']:c.avoidance>=7?['Make contact with reality.','Avoidance gets weaker after one visible action. Shrink it until your body can enter.','Focus reset']:['Build the capacity.','You have enough signal to practise returning. Use the ladder or a five-minute focus reset.','Meditation ladder'];
+  $('#recommendationTitle').textContent=recommendation[0];$('#recommendationCopy').textContent=recommendation[1];$('#recommendationPractice').textContent=recommendation[2];
+  $('#guidedEyebrow').textContent=state.protocol.checkin?'STEP 01 / CHECK-IN SAVED':'STEP 01 / HONEST CHECK-IN';
+  if(state.protocol.checkin){$('#guidedTitle').textContent='Your state has a place in the plan.';$('#guidedDescription').textContent='Adjust the dials any time. The next step is currently shaped by what you reported.';$('#saveCheckin').innerHTML='Update reading <span>↗</span>';}
 }
-function addRep(amount = 1) {
-  state.reps += amount;
-  saveState();
-  renderStats();
-  renderProgress();
+function renderTask(){ if(state.selectedTask){$('#chosenTask').hidden=false;$('#chosenTask').textContent=`TODAY’S REP → ${state.selectedTask}`;$('#taskInput').value=state.selectedTask;} }
+function renderEvidence(){ let count=Object.values(state.evidence).filter(Boolean).length;$('#evidenceCount').textContent=`${count} / 6`;$$('.evidence-item').forEach(btn=>{const done=!!state.evidence[btn.dataset.evidence];btn.classList.toggle('done',done);btn.querySelector('i').textContent=done?'✓':'○';}); }
+function renderMeditation(){ const levels=[['Arrive','01:00','Arrive without fixing.','Sit how you are. Feel one breath from beginning to end. Your only job is to notice when you leave and practice returning once.'],['Stay','03:00','Stay with one anchor.','Choose the breath at the nostrils or belly. Count one to five, then begin again. The beginning again is the lesson.'],['Notice','05:00','Notice the whole body.','Let attention move through contact points, temperature, breath, and tension. You are learning the room inside you.'],['Allow','10:00','Allow the weather.','Let thoughts, sensations, and sounds arrive without turning them into a task. Notice the urge to manage, then soften around it.'],['Return','15:00','Return by choice.','Open awareness to the whole field. When you disappear into thought, return because you chose to—not because you did it perfectly.']];
+  const level=Math.min(state.level,4), lesson=levels[level];$('#ladderLevel').textContent=`LEVEL ${String(level+1).padStart(2,'0')}`;$('#ladderName').textContent=lesson[0];$('#lessonDuration').textContent=lesson[1];$('#lessonTitle').textContent=lesson[2];$('#lessonCopy').textContent=lesson[3];$('#meditationProgressLabel').textContent=`${state.sessions} / 5 sessions`;
+  $$('.ladder-node').forEach((node,i)=>{node.classList.toggle('active',i===level);node.classList.toggle('unlocked',i<=level);node.classList.toggle('locked',i>level);});
+  $('#lessonHint').textContent=level<4?`Complete ${Math.max(1,level+1)} session${level?'s':''} to meet the next rung.`:'You have reached the long return. Keep practising without chasing a finish line.';
 }
-function addWin(amount = 1) {
-  state.wins += amount;
-  saveState();
-  renderStats();
-}
-function renderStats() {
-  $('#streakStat').textContent = state.streak;
-  $('#repsStat').textContent = state.reps;
-  $('#minutesStat').textContent = state.minutes;
-  $('#winsStat').textContent = state.wins;
-}
-function renderProgress() {
-  const count = [state.missionDone, state.practiceDone, state.logs.action, state.logs.urge].filter(Boolean).length;
-  $('#dayProgressLabel').textContent = `${count} / 4 reps`;
-  $('#dayProgress').style.width = `${Math.min(100, count * 25)}%`;
-}
-function dayDifference(fromKey, toKey) {
-  if (!fromKey) return Infinity;
-  const from = new Date(`${fromKey}T00:00:00Z`).getTime();
-  const to = new Date(`${toKey}T00:00:00Z`).getTime();
-  return Math.round((to - from) / 86400000);
-}
-function completeLog(name) {
-  const wasDone = Boolean(state.logs[name]);
-  state.logs[name] = true;
-  if (!state.countedLogs[name]) {
-    state.countedLogs[name] = true;
-    addRep();
-  }
-  if (name === 'urge' && !state.winLogs[name]) {
-    state.winLogs[name] = true;
-    addWin();
-  }
-  if (!wasDone) toast('Evidence logged. Keep moving.');
-  saveState();
-  renderLogs();
-  renderProgress();
-}
-function toggleLog(name) {
-  if (state.logs[name]) {
-    state.logs[name] = false;
-    saveState();
-    renderLogs();
-    renderProgress();
-    toast('Unmarked. No fake points here.');
-  } else {
-    completeLog(name);
-  }
-}
-function renderLogs() {
-  $$('.log-btn[data-log]').forEach((btn) => btn.classList.toggle('done', Boolean(state.logs[btn.dataset.log])));
-}
+function renderAll(){renderStats();renderProtocol();renderGuided();renderTask();renderEvidence();renderMeditation();}
 
-const missions = [
-  ['Your job is not to fix your whole life before lunch. Your job is to stop negotiating with the first five minutes.', 'A smaller life is often built one avoided thing at a time.'],
-  ['Do one thing your future self would call boring, obvious, and extremely useful.', 'The glamorous version of progress is mostly a montage. Real progress is usually a Tuesday.'],
-  ['You can be broke, anxious, and still take a clean next step. These facts can coexist.', 'Reality is not your enemy. It is the surface you push from.'],
-  ['Do not turn being seen into a courtroom. Let today be one low-stakes public rep.', 'Nobody is grading your potential. Use the day.'],
-  ['The matatu can be late, the job market can be rough, and your next rep can still leave on time.', 'Kenya is expensive enough. Do not make avoidance your second rent.'],
-];
-let missionIndex = Math.floor(Math.random() * missions.length);
-function renderMission() {
-  const emphasis = /(first five minutes|boring, obvious, and extremely useful|clean next step|low-stakes public rep|next rep)/g;
-  $('#missionText').innerHTML = missions[missionIndex][0].replace(emphasis, '<strong>$1</strong>');
-  $('#missionSource').textContent = missions[missionIndex][1];
-}
-function renderDate() {
-  const date = new Intl.DateTimeFormat('en-KE', { timeZone: 'Africa/Nairobi', weekday: 'long', month: 'short', day: 'numeric' }).format(new Date());
-  const time = new Intl.DateTimeFormat('en-KE', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-  $('#dateKicker').textContent = `${date} / Nairobi time / ${time}`;
-  $('#missionDate').textContent = todayKey;
-}
-$('#shuffleMission').addEventListener('click', () => {
-  missionIndex = (missionIndex + 1) % missions.length;
-  renderMission();
-  toast('New mission. Same responsibility.');
-});
-$('#missionDone').addEventListener('click', () => {
-  if (!state.missionDone) {
-    const gap = dayDifference(state.lastCompletedDate, todayKey);
-    state.streak = gap === 1 ? Math.max(1, state.streak + 1) : 1;
-    state.lastCompletedDate = todayKey;
-    state.missionDone = true;
-    addRep();
-    saveState();
-  }
-  $('#missionDone').textContent = 'Mission logged ✓';
-  $('#missionDone').disabled = true;
-  renderProgress();
-  toast('Mission logged. That is how identity changes.');
-});
+formatDate(); renderAll();
 
-// Check-in sliders and a tiny local trend record.
-function checkinSignal(data) {
-  return (data.mood + data.energy + data.sleep + (10 - data.anxiety) + (10 - data.craving) + (10 - data.money) + (10 - data.avoidance)) / 7;
-}
-function renderTrend() {
-  const previousKeys = Object.keys(state.checkinHistory).filter((key) => key !== todayKey).sort();
-  const previous = previousKeys.length ? state.checkinHistory[previousKeys[previousKeys.length - 1]] : null;
-  if (!previous) {
-    $('#trendLine').textContent = 'No previous check-in yet. Start the record.';
-    return;
-  }
-  const delta = checkinSignal(state.checkin) - checkinSignal(previous);
-  const direction = delta > .15 ? '↑ better signal' : delta < -.15 ? '↓ heavier signal' : '→ roughly steady';
-  $('#trendLine').textContent = `vs last check-in: ${direction} / ${Math.abs(delta).toFixed(1)} points`;
-}
-$$('input[type=range]').forEach((input) => {
-  const output = $(`#${input.id}Value`);
-  input.value = state.checkin[input.id] ?? input.value;
-  output.textContent = `${input.value} / 10`;
-  input.addEventListener('input', () => {
-    output.textContent = `${input.value} / 10`;
-    state.checkin[input.id] = Number(input.value);
-    renderTrend();
-  });
-});
-$('#saveCheckin').addEventListener('click', () => {
-  state.checkinHistory[todayKey] = { ...state.checkin };
-  const recentKeys = Object.keys(state.checkinHistory).sort().slice(-7);
-  state.checkinHistory = Object.fromEntries(recentKeys.map((key) => [key, state.checkinHistory[key]]));
-  saveState();
-  renderTrend();
-  const label = $('#checkinSaved');
-  label.classList.add('show');
-  setTimeout(() => label.classList.remove('show'), 2200);
-  toast('Check-in saved. Data, not drama.');
-});
+// Guided protocol navigation
+$('#continueButton').addEventListener('click',()=>{ const target=activeProtocol==='checkin'?'guidedPanel':activeProtocol==='task'?'activation':activeProtocol==='practice'?'practice':'evidence'; document.getElementById(target).scrollIntoView({behavior:'smooth',block:'center'}); });
+$$('.protocol-step').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.step;const target=key==='checkin'?'guidedPanel':key==='task'?'activation':key==='practice'?'practice':'evidence';document.getElementById(target).scrollIntoView({behavior:'smooth',block:'center'});}));
+$('#protocolReset').addEventListener('click',()=>{if(confirm('Reset today’s protocol? Your lifetime history stays safe.')){state.protocol={checkin:false,task:false,practice:false,evidence:false};state.evidence={};state.selectedTask='';save();renderAll();toast('Today is open again. No drama.');}});
 
-// Task shrinking + launch timer.
-$$('.quick-chip').forEach((chip) => chip.addEventListener('click', () => {
-  $('#taskInput').value = chip.textContent;
-  $$('.quick-chip').forEach((chipItem) => chipItem.classList.remove('selected'));
-  chip.classList.add('selected');
-  chooseTask();
-}));
-function chooseTask() {
-  const text = $('#taskInput').value.trim();
-  if (!text) { toast('Name the rep first. Vague is where avoidance hides.'); return; }
-  state.selectedTask = text;
-  saveState();
-  $('#taskPicked').textContent = `TODAY'S REP → ${text}`;
-  $('#taskPicked').classList.add('show');
-  toast('Good. Smaller is not weaker. Smaller is executable.');
-}
-$('#chooseTask').addEventListener('click', chooseTask);
-if (state.selectedTask) {
-  $('#taskInput').value = state.selectedTask;
-  $('#taskPicked').textContent = `TODAY'S REP → ${state.selectedTask}`;
-  $('#taskPicked').classList.add('show');
-}
-let launchSeconds = 300;
-let launchTimer = null;
-function drawLaunch() { $('#launchClock').textContent = `${String(Math.floor(launchSeconds / 60)).padStart(2, '0')}:${String(launchSeconds % 60).padStart(2, '0')}`; }
-$('#launchStart').addEventListener('click', () => {
-  if (launchTimer) {
-    clearInterval(launchTimer); launchTimer = null; $('#launchStart').textContent = 'Resume five'; return;
-  }
-  if (!state.selectedTask) { toast('Choose one tiny action before pressing start.'); return; }
-  $('#launchStart').textContent = 'Pause';
-  launchTimer = setInterval(() => {
-    launchSeconds -= 1; drawLaunch();
-    if (launchSeconds <= 0) {
-      clearInterval(launchTimer); launchTimer = null;
-      state.minutes += 5; completeLog('action');
-      $('#launchStart').textContent = 'Start five'; launchSeconds = 300; drawLaunch();
-      toast('Five minutes reclaimed. You have evidence now.');
-    }
-  }, 1000);
-});
-$('#launchReset').addEventListener('click', () => { clearInterval(launchTimer); launchTimer = null; launchSeconds = 300; drawLaunch(); $('#launchStart').textContent = 'Start five'; });
+// Check-in
+$$('#checkinGrid input').forEach(input=>input.addEventListener('input',()=>{state.checkin[input.id]=Number(input.value);$(`#${input.id}Value`).textContent=input.value;renderGuided();}));
+$('#saveCheckin').addEventListener('click',()=>{state.checkinHistory[today]={...state.checkin};const recent=Object.keys(state.checkinHistory).sort().slice(-14);state.checkinHistory=Object.fromEntries(recent.map(k=>[k,state.checkinHistory[k]]));if(!state.protocol.checkin){state.protocol.checkin=true;addRep();}save();renderAll();$('#checkinSaved').classList.add('show');setTimeout(()=>$('#checkinSaved').classList.remove('show'),2200);toast('Reading saved locally. The next step is ready.');if(activeProtocol!=='checkin')document.getElementById('activation').scrollIntoView({behavior:'smooth',block:'center'});});
+$('#goToPractice').addEventListener('click',()=>document.getElementById('practice').scrollIntoView({behavior:'smooth',block:'center'}));
 
-// Practice tabs.
-const practicePanels = { focus: '#focusPanel', breath: '#breathPanel', ground: '#groundPanel' };
-$$('.practice-tab').forEach((tab) => tab.addEventListener('click', () => {
-  $$('.practice-tab').forEach((item) => item.classList.toggle('active', item === tab));
-  Object.entries(practicePanels).forEach(([key, selector]) => { $(selector).hidden = key !== tab.dataset.practice; });
-  $('#practiceStatus').textContent = tab.dataset.practice.toUpperCase();
-}));
+// Task shrinking + five minute launch
+$$('.chip').forEach(chip=>chip.addEventListener('click',()=>{$('#taskInput').value=chip.textContent;$$('.chip').forEach(c=>c.classList.remove('selected'));chip.classList.add('selected');chooseTask();}));
+function chooseTask(){const text=$('#taskInput').value.trim();if(!text){toast('Name the smallest visible move first.');return;}const wasChosen=state.protocol.task;state.selectedTask=text;state.protocol.task=true;save();renderTask();renderProtocol();if(!wasChosen)addRep();toast('Good. Smaller is executable. Start the window when ready.');}
+$('#chooseTask').addEventListener('click',chooseTask);$('#taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')chooseTask();});
+let launchTimer=null,launchRemaining=300;
+function updateLaunch(){const m=Math.floor(launchRemaining/60).toString().padStart(2,'0'),s=(launchRemaining%60).toString().padStart(2,'0');$('#launchClock').textContent=`${m}:${s}`;}
+$('#launchStart').addEventListener('click',()=>{if(launchTimer)return;$('#launchStart').textContent='Running…';launchTimer=setInterval(()=>{launchRemaining--;updateLaunch();if(launchRemaining<=0){clearInterval(launchTimer);launchTimer=null;state.minutes+=5;state.protocol.task=true;save();renderStats();renderProtocol();$('#launchStart').textContent='Start five';toast('Window complete. You made contact with reality.');}},1000);toast('Five minutes. Only the first visible action.');});
+$('#launchReset').addEventListener('click',()=>{clearInterval(launchTimer);launchTimer=null;launchRemaining=300;updateLaunch();$('#launchStart').textContent='Start five';});
 
-// Five-minute focus.
-let focusSeconds = 300;
-let focusTimer = null;
-function drawFocus() { $('#focusClock').textContent = `${String(Math.floor(focusSeconds / 60)).padStart(2, '0')}:${String(focusSeconds % 60).padStart(2, '0')}`; }
-$('#focusStart').addEventListener('click', () => {
-  if (focusTimer) { clearInterval(focusTimer); focusTimer = null; $('#focusStart').textContent = 'Resume focus'; return; }
-  $('#focusStart').textContent = 'Pause'; $('#focusHint').textContent = 'Stay with the next visible action.';
-  focusTimer = setInterval(() => {
-    focusSeconds -= 1; drawFocus();
-    if (focusSeconds <= 0) {
-      clearInterval(focusTimer); focusTimer = null; state.minutes += 5; state.practiceDone = true; addRep(); saveState(); renderProgress();
-      $('#focusStart').textContent = 'Start focus'; focusSeconds = 300; drawFocus(); $('#focusHint').textContent = 'Complete. You stayed.'; toast('Focus complete. The old loop lost one round.');
-    }
-  }, 1000);
-});
-$('#focusReset').addEventListener('click', () => { clearInterval(focusTimer); focusTimer = null; focusSeconds = 300; drawFocus(); $('#focusStart').textContent = 'Start focus'; $('#focusHint').textContent = 'The first minute is the rep.'; });
+// Practice tabs
+$$('.practice-tab').forEach(tab=>tab.addEventListener('click',()=>{$$('.practice-tab').forEach(t=>t.classList.toggle('active',t===tab));['sit','breath','ground'].forEach(key=>{$(`#${key}Pane`).hidden=tab.dataset.practice!==key;});}));
+function finishPractice(kind,minutes=1){state.sessions++;state.completedMinutes+=minutes;state.minutes+=minutes;state.lastPractice=kind;state.protocol.practice=true;state.wins++;if(state.sessions>=1)state.level=Math.min(4,Math.floor(state.sessions/1)-1);if(!state.protocol.practice)state.reps++;else state.reps++;save();renderAll();completeEvidence('practice',true);toast('Practice complete. The return counts.');}
+let sitTimer=null,sitRemaining=60;
+function updateSit(){const m=Math.floor(sitRemaining/60).toString().padStart(2,'0'),s=(sitRemaining%60).toString().padStart(2,'0');$('#sitClock').textContent=`${m}:${s}`;$('#sitProgress').style.width=`${(60-sitRemaining)/60*100}%`;}
+$('#sitStart').addEventListener('click',()=>{if(sitTimer)return;$('#sitStart').textContent='Sitting…';sitTimer=setInterval(()=>{sitRemaining--;updateSit();if(sitRemaining<=0){clearInterval(sitTimer);sitTimer=null;$('#sitStart').textContent='Start sit';$('#sitHint').textContent='You returned. That was the rep.';finishPractice('sit',1);}},1000);toast('Feel one breath. When you leave, return once.');});
+$('#sitReset').addEventListener('click',()=>{clearInterval(sitTimer);sitTimer=null;sitRemaining=60;updateSit();$('#sitStart').textContent='Start sit';$('#sitHint').textContent='No special state required.';});
+let breathTimer=null,breathRound=0,breathPhase=0;const breathPhases=[['Small inhale','top up gently',1000],['Small inhale','one more sip',1000],['Long exhale','let it all go',5000]];
+function breathTick(){const [title,sub,duration]=breathPhases[breathPhase];$('#breathInstruction').textContent=title;$('#breathSubtext').textContent=sub;$('#breathOrb').classList.toggle('expand',breathPhase<2);breathTimer=setTimeout(()=>{breathPhase=(breathPhase+1)%3;if(breathPhase===0){breathRound++;$('#breathRound').textContent=`${breathRound} / 3 rounds`;if(breathRound>=3){resetBreath(false);finishPractice('breath',1);return;}}breathTick();},duration);}
+$('#breathStart').addEventListener('click',()=>{if(breathTimer)return;breathRound=0;breathPhase=0;$('#breathRound').textContent='0 / 3 rounds';breathTick();toast('Two small inhales. One long exhale.');});
+function resetBreath(full=true){clearTimeout(breathTimer);breathTimer=null;breathRound=0;breathPhase=0;$('#breathRound').textContent='0 / 3 rounds';$('#breathInstruction').textContent='Press start.';$('#breathSubtext').textContent='Nothing to perform.';$('#breathOrb').classList.remove('expand');}
+$('#breathReset').addEventListener('click',()=>resetBreath());
+let groundStarted=false;
+$('#groundStart').addEventListener('click',()=>{groundStarted=true;$('#groundHint').textContent='Notice each card, at your pace.';toast('Let the room be ordinary. Ordinary is enough.');});
+$$('.ground-item').forEach(item=>item.addEventListener('click',()=>{if(!groundStarted){toast('Press start grounding first.');return;}item.classList.toggle('done');const count=$$('.ground-item.done').length;$('#groundHint').textContent=`${count} / 5 noticed`;if(count===5){state.protocol.practice=true;finishPractice('ground',1);}}));
+$('#groundReset').addEventListener('click',()=>{$$('.ground-item').forEach(i=>i.classList.remove('done'));groundStarted=false;$('#groundHint').textContent='0 / 5 noticed';});
 
-// Breathing with a real pause/resume state.
-let breathTimer = null;
-let breathTarget = 0;
-let breathRemaining = 0;
-let breathRound = 0;
-let breathPhase = '';
-let breathPaused = false;
-function scheduleBreath(ms, callback) { breathRemaining = ms; breathTarget = Date.now() + ms; breathTimer = setTimeout(callback, ms); }
-function resetBreath() { clearTimeout(breathTimer); breathTimer = null; breathTarget = 0; breathRemaining = 0; breathRound = 0; breathPhase = ''; breathPaused = false; $('#breathOrb').classList.remove('expand'); $('#breathCopy').innerHTML = 'Press start.<br>Nothing to perform.'; $('#breathRound').textContent = '0 / 3 rounds'; $('#breathStart').textContent = 'Start 3 rounds'; $('#breathPause').textContent = 'Pause'; }
-function startBreathCycle() {
-  if (breathRound >= 3) { state.practiceDone = true; addRep(); saveState(); renderProgress(); $('#breathCopy').innerHTML = 'Done.<br>Notice what changed.'; $('#breathStart').textContent = 'Start again'; return; }
-  breathRound += 1; breathPhase = 'inhale'; $('#breathRound').textContent = `${breathRound} / 3 rounds`; $('#breathCopy').innerHTML = `Round ${breathRound}:<br>two small inhales`; $('#breathOrb').classList.add('expand'); scheduleBreath(3500, () => { breathPhase = 'exhale'; $('#breathCopy').innerHTML = 'Long slow exhale…'; $('#breathOrb').classList.remove('expand'); scheduleBreath(4200, () => { breathTimer = null; breathPhase = ''; startBreathCycle(); }); });
-}
-$('#breathStart').addEventListener('click', () => { if (breathPaused) { breathPaused = false; $('#breathPause').textContent = 'Pause'; scheduleBreath(breathRemaining || 1000, breathPhase === 'inhale' ? () => { breathPhase = 'exhale'; $('#breathCopy').innerHTML = 'Long slow exhale…'; $('#breathOrb').classList.remove('expand'); scheduleBreath(4200, () => { breathTimer = null; breathPhase = ''; startBreathCycle(); }); } : () => { breathTimer = null; breathPhase = ''; startBreathCycle(); }); } else if (!breathTimer && breathRound >= 3) { resetBreath(); startBreathCycle(); } else if (!breathTimer) { startBreathCycle(); } });
-$('#breathPause').addEventListener('click', () => { if (breathTimer) { breathRemaining = Math.max(250, breathTarget - Date.now()); clearTimeout(breathTimer); breathTimer = null; breathPaused = true; $('#breathPause').textContent = 'Resume'; $('#breathCopy').innerHTML = 'Paused.<br>Your breath can be imperfect.'; } else if (breathPaused) { $('#breathStart').click(); } });
-$('#breathReset').addEventListener('click', resetBreath);
+// Meditation ladder timer
+let lessonTimer=null,lessonRemaining=60;
+$('#ladderStart').addEventListener('click',()=>{const durations=[60,180,300,600,900];lessonRemaining=durations[state.level];$('#ladderStart').textContent='In progress…';$('#ladderStart').disabled=true;lessonTimer=setInterval(()=>{lessonRemaining--;$('#lessonDuration').textContent=`${Math.floor(lessonRemaining/60).toString().padStart(2,'0')}:${(lessonRemaining%60).toString().padStart(2,'0')}`;if(lessonRemaining<=0){clearInterval(lessonTimer);lessonTimer=null;$('#ladderStart').disabled=false;$('#ladderStart').textContent='Begin lesson';state.sessions++;state.completedMinutes+=durations[state.level]/60;state.minutes+=durations[state.level]/60;state.wins++;state.reps++;state.protocol.practice=true;state.level=Math.min(4,state.sessions);save();renderAll();completeEvidence('practice',true);toast('Lesson complete. The next rung is available when you are ready.');}},1000);toast('Nothing to achieve. Practise staying for the next breath.');});
+$('#ladderReset').addEventListener('click',()=>{if(confirm('Reset meditation progress? This resets the ladder only.')){state.sessions=0;state.completedMinutes=0;state.level=0;save();renderMeditation();toast('Ladder reset. Begin again without punishment.');}});
+$$('.ladder-node').forEach(node=>node.addEventListener('click',()=>{const i=Number(node.dataset.level);if(i<=state.level){state.level=i;save();renderMeditation();}else toast('Complete the current rung before reaching for the next one.');}));
 
-// Grounding: explicit start, pause, reset, and completion.
-let groundRunning = false;
-let groundPaused = false;
-let groundCompleted = false;
-function setGroundButtons(disabled) { $$('#groundGrid .log-btn').forEach((button) => { button.disabled = disabled; }); }
-$('#groundStart').addEventListener('click', () => { groundRunning = true; groundPaused = false; setGroundButtons(false); $('#groundStatus').textContent = 'ACTIVE'; $('#groundStart').textContent = 'Started'; });
-$('#groundPause').addEventListener('click', () => { if (!groundRunning) return; groundPaused = !groundPaused; setGroundButtons(groundPaused); $('#groundStatus').textContent = groundPaused ? 'PAUSED' : 'ACTIVE'; $('#groundPause').textContent = groundPaused ? 'Resume' : 'Pause'; });
-$('#groundReset').addEventListener('click', () => { groundRunning = false; groundPaused = false; groundCompleted = false; setGroundButtons(true); $$('#groundGrid .log-btn').forEach((button) => button.classList.remove('done')); $('#groundStatus').textContent = 'READY'; $('#groundHint').textContent = '0 / 5 noticed'; $('#groundStart').textContent = 'Start grounding'; $('#groundPause').textContent = 'Pause'; });
-setGroundButtons(true);
-$$('#groundGrid .log-btn').forEach((button) => button.addEventListener('click', () => {
-  if (!groundRunning || groundPaused) return;
-  button.classList.toggle('done');
-  const count = $$('#groundGrid .log-btn.done').length;
-  $('#groundHint').textContent = `${count} / 5 noticed`;
-  if (count === 5 && !groundCompleted) { groundCompleted = true; state.practiceDone = true; addRep(); saveState(); renderProgress(); $('#groundStatus').textContent = 'COMPLETE'; toast('Grounding complete. You are back in the room.'); }
-}));
+// Evidence
+function completeEvidence(name,force=false){const was=!!state.evidence[name];state.evidence[name]=force?true:!was;if(!was && state.evidence[name]){state.wins++;if(name==='urge')state.reps++;}save();renderEvidence();renderProtocol();}
+$$('.evidence-item').forEach(btn=>btn.addEventListener('click',()=>{completeEvidence(btn.dataset.evidence);toast(state.evidence[btn.dataset.evidence]?'Evidence logged.':'Unmarked. No fake points here.');}));
+const thoughts=[['“I need to prepare a little more.”','Preparation has crossed into avoidance when it never produces contact with reality. Send the rough message. Feedback is the missing tutorial.'],['“Everyone will see that I am a fraud.”','Most people are busy starring in their own documentary. Your job is not to look impressive; it is to be useful and keep showing up.'],['“The economy is impossible, so why bother?”','The economy can be brutal and your next move can still matter. Name the constraint accurately, then use the next 15 minutes to become harder to trap.'],['“I already messed up today.”','A bad morning is not a legally binding contract. Reset at the next breath. No dramatic comeback montage required.'],['“I need to feel motivated first.”','Motivation often arrives after contact, not before it. Choose a move small enough to begin while unconvinced.']];
+function renderThought(){const t=thoughts[state.thoughtIndex%thoughts.length];$('#thoughtTitle').textContent=t[0];$('#thoughtCopy').textContent=t[1];$('#thoughtProgress').textContent=`${String(state.thoughtIndex%thoughts.length+1).padStart(2,'0')} / ${String(thoughts.length).padStart(2,'0')}`;}
+$('#thoughtNext').addEventListener('click',()=>{state.thoughtIndex=(state.thoughtIndex+1)%thoughts.length;save();renderThought();});renderThought();
 
-// Urge interruption flow.
-const urgeSteps = [
-  ['Name the wave.', 'Say: “I am having an urge. An urge is a body event, not an instruction.” Rate it honestly. You are observing, not obeying.'],
-  ['Delay the decision.', 'Set a ten-minute boundary. You do not need to promise forever. You only need to postpone the automatic move long enough to choose.'],
-  ['Change your coordinates.', 'Stand up. Leave the room, shop, app, or person connected to the loop. Water on your face. Shoes on. Make the old route inconvenient.'],
-  ['Contact a human.', 'Text one safe person: “I am having an urge and I am choosing not to be alone with it for ten minutes.” Support beats secrecy.'],
-  ['Log the win.', 'Write what happened and what helped. The urge may return. That does not erase this interruption. You just practiced choice.'],
-];
-function renderUrge() { const step = urgeSteps[state.urgeStep]; $('#urgeTitle').textContent = step[0]; $('#urgeCopy').textContent = step[1]; $$('#urgeProgress .urge-dot').forEach((dot, index) => dot.classList.toggle('on', index <= state.urgeStep)); $('#urgeNext').textContent = state.urgeStep === urgeSteps.length - 1 ? 'Log the interruption' : 'I did this — next step'; }
-$('#urgeNext').addEventListener('click', () => { if (state.urgeStep < urgeSteps.length - 1) { state.urgeStep += 1; saveState(); renderUrge(); } else { state.urgeStep = 0; completeLog('urge'); renderUrge(); toast('Interruption logged. You chose a gap. Gaps become exits.'); } });
-$('#urgeReset').addEventListener('click', () => { state.urgeStep = 0; saveState(); renderUrge(); });
+// Offline sound bed using Web Audio API
+let audioContext=null,masterGain=null,oscillators=[],soundOn=false,currentTone='still';
+const toneConfig={still:{base:174,mod:0},focus:{base:220,mod:10},low:{base:110,mod:40}};
+function startSound(){if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();const cfg=toneConfig[currentTone];masterGain=audioContext.createGain();masterGain.gain.value=Number($('#volumeRange').value)/100;masterGain.connect(audioContext.destination);const left=audioContext.createOscillator(),right=audioContext.createOscillator();const leftPan=audioContext.createStereoPanner(),rightPan=audioContext.createStereoPanner();left.type='sine';right.type='sine';left.frequency.value=cfg.base;right.frequency.value=cfg.base+cfg.mod;leftPan.pan.value=-.42;rightPan.pan.value=.42;left.connect(leftPan).connect(masterGain);right.connect(rightPan).connect(masterGain);left.start();right.start();oscillators=[left,right];soundOn=true;$('#soundToggle').textContent='Stop sound bed';$('#soundStatus').textContent='ON';$('#soundStatus').classList.add('on');}
+function stopSound(){oscillators.forEach(o=>{try{o.stop();}catch(e){}});oscillators=[];soundOn=false;$('#soundToggle').textContent='Play sound bed';$('#soundStatus').textContent='OFF';$('#soundStatus').classList.remove('on');}
+$('#soundToggle').addEventListener('click',()=>{if(soundOn)stopSound();else startSound();});
+$('#volumeRange').addEventListener('input',()=>{$('#volumeValue').textContent=`${$('#volumeRange').value}%`;if(masterGain)masterGain.gain.value=Number($('#volumeRange').value)/100;});
+$$('.sound-preset').forEach(btn=>btn.addEventListener('click',()=>{currentTone=btn.dataset.tone;$$('.sound-preset').forEach(b=>b.classList.toggle('active',b===btn));if(soundOn){stopSound();startSound();}toast(`${btn.querySelector('b').textContent} selected. Sound only—no medical claims.`);}));
 
-// Reality checks and daily log cards.
-$$('.reality-trigger').forEach((trigger) => trigger.addEventListener('click', () => trigger.parentElement.classList.toggle('open')));
-$$('.log-btn[data-log]').forEach((button) => button.addEventListener('click', () => toggleLog(button.dataset.log)));
+// Data portability
+const dialog=$('#dataDialog');$('#openData').addEventListener('click',()=>dialog.showModal());$('#closeData').addEventListener('click',()=>dialog.close());$('#exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rebuild-mode-${today}.json`;a.click();URL.revokeObjectURL(a.href);toast('Local backup exported.');});$('#importDataButton').addEventListener('click',()=>$('#importData').click());$('#importData').addEventListener('change',async(e)=>{const file=e.target.files[0];if(!file)return;try{const imported=JSON.parse(await file.text());state={...defaultState,...imported,date:today,protocol:{...defaultState.protocol,...(imported.protocol||{})},checkin:{...defaultState.checkin,...(imported.checkin||{})},evidence:imported.evidence||{}};save();renderAll();dialog.close();toast('Backup imported locally.');}catch(err){toast('That backup could not be read.');}});$('#clearData').addEventListener('click',()=>{if(confirm('Delete all local Rebuild Mode data? This cannot be undone.')){localStorage.removeItem(STORAGE_KEY);location.reload();}});
 
-const quotes = [
-  ['“You do not need to become a different person. You need to stop abandoning the person you keep saying you want to become.”', 'Rebuild note / 001'],
-  ['“Blame the economy accurately. Then spend the next ten minutes becoming harder to trap.”', 'Rebuild note / 002'],
-  ['“The confident version of you is not waiting somewhere. You build them in public, with shaky hands.”', 'Rebuild note / 003'],
-];
-$('#quoteText').textContent = quotes[state.quoteIndex % quotes.length][0];
-$('#quoteSource').textContent = quotes[state.quoteIndex % quotes.length][1];
-
-renderMission(); renderDate(); renderStats(); renderProgress(); renderLogs(); renderUrge(); renderTrend(); drawLaunch(); drawFocus();
-if (state.missionDone) { $('#missionDone').textContent = 'Mission logged ✓'; $('#missionDone').disabled = true; }
 
   </script>
 </body>
