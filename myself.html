@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e0e" />
+  <meta name="description" content="REBUILD MODE — a self-guided practice cockpit for turning avoidance into honest reps." />
+  <title>REBUILD MODE</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Rebuild Mode home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">REBUILD MODE</span>
+      </a>
+      <div class="topbar-right">
+        <span class="kicker">self-guided / no performance</span>
+        <button class="icon-btn" id="shuffleMission" aria-label="Change daily mission" title="Change mission">↻</button>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <div class="kicker" id="dateKicker">Nairobi time / loading</div>
+        <h1>You are not<br><em>behind.</em><br>You are in reps.</h1>
+        <p class="hero-lede">A practice cockpit for the days your brain offers a thousand reasons to stay the same. No motivational theatre. No pretending the economy is easy. Just the next honest move, then another.</p>
+      </div>
+      <div class="hero-note">
+        <div class="kicker">Today's operating rule</div>
+        <p id="operatingRule">Do not wait for confidence. Make one move that confidence can follow.</p>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Your progress">
+      <div class="stat"><span class="stat-num" id="streakStat">0</span><span class="stat-label">day streak</span></div>
+      <div class="stat"><span class="stat-num" id="repsStat">0</span><span class="stat-label">honest reps</span></div>
+      <div class="stat"><span class="stat-num" id="minutesStat">0</span><span class="stat-label">minutes reclaimed</span></div>
+      <div class="stat"><span class="stat-num" id="winsStat">0</span><span class="stat-label">recovery wins</span></div>
+    </section>
+
+    <div class="dashboard-grid">
+      <div class="stack">
+        <section class="card mission-card urgent" id="mission">
+          <div>
+            <div class="card-head"><div><div class="kicker">01 / daily mission</div><h3>Pick the move that makes tomorrow lighter.</h3></div><span class="kicker" id="missionDate">TODAY</span></div>
+            <div class="mission-quote" id="missionText">Your job is not to fix your whole life before lunch. Your job is to <strong>stop negotiating with the first five minutes.</strong></div>
+          </div>
+          <div class="mission-bottom">
+            <div class="mission-source" id="missionSource">A smaller life is often built one avoided thing at a time.</div>
+            <button class="primary-btn" id="missionDone">Mark mission done</button>
+          </div>
+          <div class="progress-wrap"><div class="progress-meta"><span>today's rebuild</span><span id="dayProgressLabel">0 / 4 reps</span></div><div class="progress-track"><div class="progress-fill" id="dayProgress"></div></div></div>
+        </section>
+
+        <section class="card" id="checkin">
+          <div class="card-head"><div><div class="kicker">02 / honest check-in</div><h3>Report from the inside, not the performance.</h3><p>No shame score. This is data, not a verdict.</p></div></div>
+          <div class="checkin-grid">
+            <div class="range-item"><div class="range-row"><label for="mood">Mood</label><span class="range-value" id="moodValue">5 / 10</span></div><input id="mood" data-label="Mood" type="range" min="0" max="10" value="5" /></div>
+            <div class="range-item"><div class="range-row"><label for="anxiety">Anxiety</label><span class="range-value" id="anxietyValue">5 / 10</span></div><input id="anxiety" data-label="Anxiety" type="range" min="0" max="10" value="5" /></div>
+            <div class="range-item"><div class="range-row"><label for="craving">Craving / urge</label><span class="range-value" id="cravingValue">3 / 10</span></div><input id="craving" data-label="Craving" type="range" min="0" max="10" value="3" /></div>
+            <div class="range-item"><div class="range-row"><label for="energy">Energy</label><span class="range-value" id="energyValue">4 / 10</span></div><input id="energy" data-label="Energy" type="range" min="0" max="10" value="4" /></div>
+            <div class="range-item"><div class="range-row"><label for="sleep">Sleep quality</label><span class="range-value" id="sleepValue">4 / 10</span></div><input id="sleep" data-label="Sleep" type="range" min="0" max="10" value="4" /></div>
+            <div class="range-item"><div class="range-row"><label for="money">Money pressure</label><span class="range-value" id="moneyValue">8 / 10</span></div><input id="money" data-label="Money pressure" type="range" min="0" max="10" value="8" /></div>
+            <div class="range-item"><div class="range-row"><label for="avoidance">Avoidance</label><span class="range-value" id="avoidanceValue">7 / 10</span></div><input id="avoidance" data-label="Avoidance" type="range" min="0" max="10" value="7" /></div>
+          </div>
+          <div class="checkin-footer"><div><span class="saved" id="checkinSaved">CHECK-IN SAVED</span><div class="trend-line" id="trendLine">No previous check-in yet. Start the record.</div></div><button class="outline-btn" id="saveCheckin">Save today's data</button></div>
+        </section>
+
+        <section class="card" id="task">
+          <div class="card-head"><div><div class="kicker">03 / make it smaller</div><h3>Turn the mountain into a door handle.</h3><p>Choose a move so tiny your excuses feel embarrassed to object.</p></div></div>
+          <div class="task-row"><input class="text-input" id="taskInput" type="text" placeholder="e.g. open the doc and write the ugly first line" /><button class="primary-btn" id="chooseTask">Choose this rep</button></div>
+          <div class="quick-actions" id="quickActions"><button class="quick-chip">Send one honest message</button><button class="quick-chip">Open the document</button><button class="quick-chip">Walk outside for 5 minutes</button><button class="quick-chip">Put the substance / trigger out of reach</button></div>
+          <div class="task-picked" id="taskPicked"></div>
+          <div class="launch-panel"><div class="launch-row"><div><div class="kicker">the launch window</div><div class="launch-clock" id="launchClock">05:00</div></div><div class="timer-actions"><button class="outline-btn" id="launchStart">Start five</button><button class="ghost-btn" id="launchReset">Reset</button></div></div><p>Start the rep. You are allowed to stop when the timer ends. Stopping after starting is not failure; never starting was the old pattern.</p></div>
+        </section>
+
+        <section class="card urge-card" id="urge">
+          <div class="card-head"><div><div class="kicker">04 / when the urge arrives</div><h3>You do not have to win forever. Interrupt the next 10 minutes.</h3></div><span class="kicker">5 steps</span></div>
+          <div class="urge-progress" id="urgeProgress"><span class="urge-dot on"></span><span class="urge-dot"></span><span class="urge-dot"></span><span class="urge-dot"></span><span class="urge-dot"></span></div>
+          <h4 class="urge-step-title" id="urgeTitle">Name the wave.</h4><p class="urge-step-copy" id="urgeCopy">Say: “I am having an urge. An urge is a body event, not an instruction.” Rate it honestly. You are observing, not obeying.</p>
+          <div class="urge-controls"><button class="outline-btn" id="urgeNext">I did this — next step</button><button class="ghost-btn" id="urgeReset">Reset flow</button></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" id="practice">
+          <div class="card-head"><div><div class="kicker">05 / practice console</div><h3>Do not just read about calm. Train it.</h3></div><span class="kicker" id="practiceStatus">READY</span></div>
+          <div class="practice-tabs" role="tablist"><button class="practice-tab active" data-practice="focus">FOCUS RESET</button><button class="practice-tab" data-practice="breath">BREATH</button><button class="practice-tab" data-practice="ground">GROUND</button></div>
+          <div class="practice-panel" id="focusPanel"><div class="kicker">A five-minute wall against avoidance</div><h3>Put the phone down. Begin badly.</h3><p>Pick one visible action. The timer is not here to make you productive; it is here to prove that starting is survivable.</p><div class="timer-display" id="focusClock">05:00</div><div class="timer-actions"><button class="primary-btn" id="focusStart">Start focus</button><button class="outline-btn" id="focusReset">Reset</button></div><div class="practice-foot"><span id="focusHint">The first minute is the rep.</span><span>+ 5 min on complete</span></div></div>
+          <div class="practice-panel" id="breathPanel" hidden><div class="kicker">Physiological sigh / 3 rounds</div><h3>Longer out than in.</h3><p>Two small inhales through the nose, then one long exhale. Let the exhale do the talking.</p><div class="breath-visual"><div class="breath-orb" id="breathOrb"></div><div class="breath-copy" id="breathCopy">Press start.<br>Nothing to perform.</div></div><div class="timer-actions"><button class="primary-btn" id="breathStart">Start 3 rounds</button><button class="outline-btn" id="breathPause">Pause</button><button class="outline-btn" id="breathReset">Reset</button></div><div class="practice-foot"><span id="breathRound">0 / 3 rounds</span><span>+ 1 practice on complete</span></div></div>
+          <div class="practice-panel" id="groundPanel" hidden><div class="kicker">5–4–3–2–1 orientation</div><h3>Come back to the room.</h3><p>Press start, then use your senses. Tap each line after you actually notice it. The room is allowed to be ordinary. Ordinary is safe enough for this minute.</p><div class="ground-status"><span id="groundStatus">READY</span><span id="groundHint">0 / 5 noticed</span></div><div class="log-grid" id="groundGrid"><button class="log-btn"><span class="log-icon">5</span><span class="log-label">things you can see</span></button><button class="log-btn"><span class="log-icon">4</span><span class="log-label">things you can feel</span></button><button class="log-btn"><span class="log-icon">3</span><span class="log-label">sounds you can hear</span></button><button class="log-btn"><span class="log-icon">2</span><span class="log-label">smells you notice</span></button><button class="log-btn"><span class="log-icon">1</span><span class="log-label">slow breath you choose</span></button></div><div class="timer-actions"><button class="primary-btn" id="groundStart">Start grounding</button><button class="outline-btn" id="groundPause">Pause</button><button class="outline-btn" id="groundReset">Reset</button></div><div class="practice-foot"><span>+ 1 practice on complete</span></div></div>
+        </section>
+
+        <section class="card" id="reality">
+          <div class="card-head"><div><div class="kicker">06 / answer the voice</div><h3>Your brain is protective. It is not always correct.</h3><p>Tap the thought. Get the counter-move. Then do one thing.</p></div></div>
+          <div class="reality-list">
+            <div class="reality-item"><button class="reality-trigger"><span>“I need to prepare a little more.”</span><span>＋</span></button><div class="reality-answer">Preparation has crossed into avoidance when it never produces contact with reality. Send the rough message. Feedback is the missing tutorial.</div></div>
+            <div class="reality-item"><button class="reality-trigger"><span>“Everyone will see that I am a fraud.”</span><span>＋</span></button><div class="reality-answer">Most people are busy starring in their own documentary. Your job is not to look impressive; it is to be useful and keep showing up.</div></div>
+            <div class="reality-item"><button class="reality-trigger"><span>“The economy is impossible, so why bother?”</span><span>＋</span></button><div class="reality-answer">The economy can be brutal and your next move can still matter. Blame it accurately, then use the next 15 minutes to become harder to trap.</div></div>
+            <div class="reality-item"><button class="reality-trigger"><span>“Everyone is buying cars and launching products except me.”</span><span>＋</span></button><div class="reality-answer">Their highlight reel is not a balance sheet for your life. Let them drive. You have one useful rep to make, and comparison cannot make it for you.</div></div>
+            <div class="reality-item"><button class="reality-trigger"><span>“I already messed up today.”</span><span>＋</span></button><div class="reality-answer">A bad morning is not a legally binding contract. Reset at the next breath. No dramatic comeback montage required.</div></div>
+          </div>
+        </section>
+
+        <section class="card" id="log">
+          <div class="card-head"><div><div class="kicker">07 / log the evidence</div><h3>Track the reps, not the fantasy version of you.</h3><p>Tap what happened today. Small evidence compounds.</p></div></div>
+          <div class="log-grid" id="logGrid"><button class="log-btn" data-log="practice"><span class="log-icon">01</span><span class="log-label">I did a practice</span></button><button class="log-btn" data-log="action"><span class="log-icon">02</span><span class="log-label">I took the tiny action</span></button><button class="log-btn" data-log="urge"><span class="log-icon">03</span><span class="log-label">I interrupted an urge</span></button><button class="log-btn" data-log="exposure"><span class="log-icon">04</span><span class="log-label">I let myself be seen</span></button><button class="log-btn" data-log="money"><span class="log-icon">05</span><span class="log-label">I faced one money fact</span></button><button class="log-btn" data-log="sleep"><span class="log-icon">06</span><span class="log-label">I protected my sleep</span></button></div>
+        </section>
+
+        <section class="card quote-card"><blockquote id="quoteText">“You do not need to become a different person. You need to stop abandoning the person you keep saying you want to become.”</blockquote><cite id="quoteSource">Rebuild note / 001</cite></section>
+      </div>
+    </div>
+
+    <section class="safety" id="safety"><h4>Important boundary</h4><p>REBUILD MODE is a self-guided support tool, not a psychiatrist, therapist, crisis service, or replacement for professional care. If substance use feels dangerous, anxiety is disrupting daily life, or you might hurt yourself or someone else, pause this app and contact a qualified mental-health professional, a trusted person nearby, or local emergency services. You deserve human support, not just an interface.</p></section>
+    <footer class="footer"><span>BUILT FOR THE NEXT HONEST MOVE.</span><span>LOCAL ONLY · YOUR DATA STAYS IN THIS BROWSER</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/apps.js"></script>
+</body>
+</html>
